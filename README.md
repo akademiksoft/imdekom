@@ -1,5 +1,9 @@
 # ImDeKom
 
+**▶ [Generator](https://akademiksoft.github.io/imdekom/)** · **▶ [Manage Styles](https://akademiksoft.github.io/imdekom/manage.html)**
+
+(linkurile merg după ce GitHub Pages este pornit: Settings → Pages → Deploy from a branch → main / root)
+
 Generator de imagini pentru pen plotter (SVG, SVG pe straturi de culoare, PNG, JPG).
 
 - `index.html` — generatorul public (Generators), fără cod AI și fără Config.
