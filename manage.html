@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImDeKom v21.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v22.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -182,21 +182,20 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:8px;font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:80vw}
 #toast.show{opacity:1}
 @media (max-width:1100px){#gen-work{grid-template-columns:270px 1fr}.panel.right{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.manage{grid-template-columns:1fr}}
+.exp-list{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 8px;margin-top:8px;background:#fff}.exp-list label{display:flex;gap:8px;align-items:center;padding:4px 2px;border-bottom:1px solid #f0ebe3;cursor:pointer}.exp-list label:last-child{border-bottom:0}.exp-list .chip{margin-left:auto}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v21.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v22.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
     <button data-tab="manage">Manage Styles</button>
   </nav>
   <div class="sp"></div>
-  <span id="cfg-badge" class="small" style="color:#a89f92;font-weight:600"></span>
-  <button id="btn-config" style="background:#2c2925;border-color:#4a443d;color:#f4efe6">⚙ Config</button>
   <button id="btn-export-public" title="Build a standalone public version (Generators only, your styles included, no AI, no key)" style="background:#3b2a1f;border-color:#8a4b26;color:#f6d6bd">⇪ Export public vers.</button>
 </header>
 
@@ -284,30 +283,10 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
     <div class="manage">
       <div class="card">
         <h2>Add Style</h2>
-        <h4 style="margin-top:4px">A · Create with AI in the app</h4>
-        <p class="muted" style="margin:0">Upload <b>5 to 20</b> similar images. Claude studies them, writes a generator program dedicated to that style, renders it, compares the renders with your images and corrects itself in automatic rounds. You then preview and install the style. The images are only sent to Claude for this job and are never stored.</p>
-
-
-        <div class="fld" style="grid-template-columns:90px 1fr"><span>Style name</span><input type="text" id="as-name" placeholder="optional, Claude suggests one"></div>
-        <div class="fld" style="grid-template-columns:90px 1fr;align-items:start"><span style="padding-top:5px">What matters</span><textarea id="as-note" rows="2" placeholder="optional: e.g. keep the dense cross-hatching and the 3 inks; composition centred" style="font:inherit;border:1px solid var(--line);border-radius:6px;padding:5px 8px;resize:vertical"></textarea></div>
-        <div class="drop" id="as-drop">Drop 5–20 images here, or <button id="as-browse">browse…</button><input type="file" id="as-file" multiple accept="image/*" hidden><div class="small" style="margin-top:6px">JPG, PNG, WebP, GIF, BMP</div></div>
-        <div class="row"><span class="counter" id="as-count">0 / 20 images (minimum 5)</span><div class="sp"></div><button id="as-clear" class="ghost">Clear</button><button id="as-create" class="primary" disabled>Create style with AI</button></div>
-        <div class="thumbs" id="as-thumbs"></div>
-
-        <div id="ai-run" hidden>
-          <h4>Progress</h4>
-          <div id="ai-log" class="ailog"></div>
-          <div class="row" style="margin-top:6px"><span class="muted small mono" id="ai-usage"></span><div class="sp"></div><button id="ai-cancel" class="danger">Cancel</button></div>
-          <div id="ai-compare"></div>
-          <div id="ai-chat" hidden>
-            <h4>Talk to Claude about this style</h4>
-            <div id="chat-log" class="chatlog"></div>
-            <textarea id="chat-input" rows="3" placeholder="e.g. lines are too dense; make the circles bigger, use only 2 colours and leave more empty paper around the edges (Ctrl+Enter to send)"></textarea>
-            <div class="row" style="margin-top:6px"><label class="small row" style="gap:4px"><input type="checkbox" id="chat-renders" checked> attach current renders</label><button id="chat-img" class="small">+ images</button><input type="file" id="chat-file" multiple accept="image/*" hidden><span id="chat-imgcount" class="small muted"></span><div class="sp"></div><button id="chat-send" class="primary">Send</button></div>
-          </div>
-        </div>
-
-        <div id="as-error" class="note warn" hidden></div>
+        <h4 style="margin-top:4px">A · Install one style file</h4>
+        <p class="muted" style="margin:0 0 8px">One <span class="mono">.json</span> style, made in a Claude conversation or exported from another ImDeKom. You see previews before installing. A style file needs a <span class="mono">code</span> string with <span class="mono">function generate(ctx)</span> and a <span class="mono">paramDefs</span> list.</p>
+        <div class="drop" id="as-drop2" style="padding:14px">Drop a style file (.json) here, or <button id="as-file-btn">browse…</button><input type="file" id="as-stylefile" accept=".json,application/json" hidden></div>
+                <div id="as-error" class="note warn" hidden></div>
         <div id="as-result" hidden>
           <h4>Result</h4>
           <div class="row"><b id="as-title" style="font-size:15px"></b><span class="chip" id="as-ver"></span><span class="chip" id="as-state"></span></div>
@@ -315,12 +294,9 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
           <h4>Palette</h4><div class="row" id="as-palette"></div>
           <h4>Parameters</h4><div class="small" id="as-params"></div>
           <h4>Preview</h4><div class="previews" id="as-previews"></div>
-          <div class="row"><button id="as-reroll">Other previews</button><button id="as-refine">Refine with AI</button><button id="as-dl">Download style (.json)</button><button id="as-cancel" class="ghost">Discard</button><div class="sp"></div><button class="primary" id="as-save">Install style</button></div>
+          <div class="row"><button id="as-reroll">Other previews</button><button id="as-dl">Download style (.json)</button><button id="as-cancel" class="ghost">Discard</button><div class="sp"></div><button class="primary" id="as-save">Install style</button></div>
         </div>
-        <h4 style="margin-top:22px">B · Install a style file</h4>
-        <p class="muted" style="margin:0 0 8px">For <span class="mono">.json</span> styles made in a Claude conversation, by another AI, or exported from another ImDeKom. A file from another AI needs at least a <span class="mono">code</span> string with <span class="mono">function generate(ctx)</span> and a <span class="mono">paramDefs</span> list. After loading it you can press <b>Refine with AI</b> to ask for changes, before or after installing.</p>
-        <div class="drop" id="as-drop2" style="padding:14px">Drop a style file (.json) here, or <button id="as-file-btn">browse…</button><input type="file" id="as-stylefile" accept=".json,application/json" hidden></div>
-        <h4 style="margin-top:22px">C · Batch style files</h4>
+        <h4 style="margin-top:22px">B · Batch style files</h4>
         <p class="muted" style="margin:0 0 8px">Many styles at once: several <span class="mono">.json</span> files and/or <span class="mono">.zip</span> archives (folders and zips inside the zip are read too; library files are accepted). Each style is <b>installed</b> if it is new, <b>updated</b> if its version is higher than the one in the app, and <b>skipped</b> if the app already has the same or a newer version. If a batch holds several copies of a style, the highest version is used.</p>
         <div class="drop" id="as-drop3" style="padding:14px">Drop style files or .zip archives here, or <button id="as-batch-btn">browse…</button><input type="file" id="as-batchfile" accept=".json,.zip,application/json,application/zip" multiple hidden></div>
         <label class="small muted" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="as-batch-test" checked> test-run each style before installing (a style whose code fails is not installed)</label>
@@ -332,38 +308,37 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
           <h2>Style library</h2><span class="muted" id="lib-count"></span>
           <div class="sp"></div>
           <button id="lib-import">Import style / library</button>
-          <button id="lib-export">Export library</button>
+          <button id="lib-export">Export styles…</button>
         </div>
         <div id="lib-list"></div>
-        <div class="note">Styles are kept in this browser's storage. Export the library to back it up or move it to another computer.</div>
+        <div class="note">Styles are kept in this browser's storage. Use <b>Export styles…</b> to back them up or move them to another computer or browser.</div>
       </div>
     </div>
   </section>
 </main>
 <input type="file" id="file-lib" accept=".json,.zip,application/json,application/zip" multiple hidden>
-<div id="cfg-modal" class="modal" hidden>
+<div id="exp-modal" class="modal" hidden>
   <div class="modal-box">
-    <div class="row"><h2 style="margin:0;font-size:17px">Config</h2><div class="sp"></div><button id="cfg-close" class="ghost">✕</button></div>
-    <h4>Claude AI connection (used only by Add Style → Create with AI)</h4>
-    <div class="fld" style="grid-template-columns:130px 1fr"><span>Anthropic API key</span><div class="row"><input type="password" id="cfg-key" placeholder="sk-ant-..." style="flex:1" autocomplete="off"><button id="cfg-show" class="small" title="Show / hide">👁</button></div></div>
-    <div class="fld" style="grid-template-columns:130px 1fr"><span>Model</span><div class="row"><select id="cfg-model" style="flex:1"></select><button id="cfg-test">Test &amp; load models</button></div></div>
-    <div class="fld" style="grid-template-columns:130px 1fr"><span>Correction rounds</span><select id="cfg-rounds"><option value="0">0 (first draft only)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
-    <div class="fld" style="grid-template-columns:130px 1fr"><span>Max output tokens</span><select id="cfg-maxtok"><option value="16000">16,000</option><option value="32000">32,000</option><option value="64000">64,000</option></select></div>
-    <div id="cfg-status" class="note"></div>
-    <div class="note">Create a key at <b>console.anthropic.com → API Keys</b>. The key is saved in this browser (local storage), not in the app file, so every new ImDeKom version you open in this browser keeps using it. It is sent only to api.anthropic.com. Creating a style costs one API call plus one per correction round; generating images costs nothing.</div>
-    <div class="row" style="margin-top:12px"><button id="cfg-forget" class="danger">Remove key</button><div class="sp"></div><button id="cfg-cancel">Cancel</button><button id="cfg-save" class="primary">Save</button></div>
+    <div class="row"><h2 style="margin:0;font-size:17px">Export styles</h2><div class="sp"></div><button id="exp-close" class="ghost">✕</button></div>
+    <p class="muted" style="margin:6px 0 8px">Choose the styles to export. The file can be loaded in any ImDeKom at <b>Manage Styles → B · Batch style files</b>.</p>
+    <div class="row"><button id="exp-all" class="small">Select all</button><button id="exp-none" class="small">Select none</button><div class="sp"></div><span id="exp-count" class="small muted"></span></div>
+    <div id="exp-list" class="exp-list"></div>
+    <div class="fld" style="grid-template-columns:70px 1fr;margin-top:10px"><span>Format</span><select id="exp-fmt"><option value="zip">.zip with one .json per style (one style: a single .json)</option><option value="lib">one library .json with all chosen styles</option></select></div>
+    <div class="row" style="margin-top:12px"><div class="sp"></div><button id="exp-cancel">Cancel</button><button id="exp-go" class="primary">Export</button></div>
   </div>
 </div>
 <div id="toast"></div>
 
 <script>
 'use strict';
+/* v22: no AI any more; forget an API key saved by older versions */
+try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'maxTok'].forEach(k => localStorage.removeItem('imdecom.' + k)); } catch (e) { }
 
 /* =====================================================================
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '21.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '22.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -380,7 +355,7 @@ const OWN_SOURCE = (() => {
   if (css.indexOf(MARK) < 0) { css = ''; for (const st of document.querySelectorAll('style')) if ((st.textContent || '').indexOf(MARK) >= 0) { css = st.textContent; break; } }
   if (!css) for (const sh of document.styleSheets) { try { const t = [...sh.cssRules].map(r => r.cssText).join('\n'); if (t.indexOf('--accent') >= 0 && t.indexOf('.paperwrap') >= 0) { css = MARK + '\n' + t; break; } } catch (e) { } }
   const parts = [];
-  for (const sel of ['header.top', 'body > main', 'body > input[type=file]', '#cfg-modal', '#toast']) document.querySelectorAll(sel).forEach(n => { if (!parts.includes(n)) parts.push(n); });
+  for (const sel of ['header.top', 'body > main', 'body > input[type=file]', '#exp-modal', '#toast']) document.querySelectorAll(sel).forEach(n => { if (!parts.includes(n)) parts.push(n); });
   const body = parts.map(n => { const c = n.cloneNode(true); c.querySelectorAll('script').forEach(x => x.remove()); return c.outerHTML; }).join('\n');
   let js = document.currentScript ? document.currentScript.textContent : '';
   if (js.indexOf('const APP = {') < 0) for (const sc of document.querySelectorAll('script')) if ((sc.textContent || '').indexOf('const APP = {') >= 0) { js = sc.textContent; break; }
@@ -959,7 +934,7 @@ function rangeFor(def, v, frac = 0.15) {
 }
 const CODE_ENGINE = 'code';
 function paramDefs(st) { return st.engine === CODE_ENGINE ? (st.paramDefs || []) : (ENGINES[st.engine] ? ENGINES[st.engine].params : []); }
-function engineLabel(st) { return st.engine === CODE_ENGINE ? 'AI generator' : ENGINES[st.engine] ? ENGINES[st.engine].label : st.engine; }
+function engineLabel(st) { return st.engine === CODE_ENGINE ? 'Code generator' : ENGINES[st.engine] ? ENGINES[st.engine].label : st.engine; }
 function engineDesc(st) { return st.description || (ENGINES[st.engine] ? ENGINES[st.engine].desc : ''); }
 function makeParamsDefs(defs, over = {}, frac = 0.15) {
   const params = {}, ranges = {};
@@ -1571,8 +1546,7 @@ function renderLibrary() {
     const bDup = el('button', {}, 'Duplicate'); bDup.addEventListener('click', async () => { const c = clone(st); c.id = uid(); c.name = st.name + ' copy'; c.version = 1; c.created = new Date().toISOString(); c.source = st.source; await saveStyle(c); renderLibrary(); toast('Duplicated'); });
     const bExp = el('button', {}, 'Export'); bExp.addEventListener('click', () => download(new Blob([JSON.stringify({ format: 'imdecom-style', formatVersion: APP.styleFormat, app: APP.name, appVersion: APP.version, exported: new Date().toISOString(), style: st }, null, 1)], { type: 'application/json' }), `ImDeKom_style_${slug(st.name)}_v${st.version}.json`));
     const bDel = el('button', { class: 'danger' }, 'Delete'); bDel.addEventListener('click', () => armDanger(bDel, 'Confirm delete', async () => { await Store.del(st.id); await loadStyles(); renderLibrary(); toast('Style deleted'); }));
-    const bAI = el('button', { title: 'Tell Claude what to change in this style' }, 'Refine with AI'); bAI.addEventListener('click', () => refineWithAI(st));
-    acts.append(bOpen, bAI, bDup, bExp, bDel);
+    acts.append(bOpen, bDup, bExp, bDel);
     it.append(th, mid, acts); box.appendChild(it);
   }
   fillThumbsLazily(lazy);
@@ -1602,119 +1576,7 @@ async function importLibraryJSON(j) {
   toast(`Import: ${added} added, ${updated} updated, ${skipped} skipped`, 4000);
 }
 
-/*@AI-BEGIN*/
-/* ---------- Add Style: Claude builds the style from reference images ---------- */
-const AI = {
-  endpoint: 'https://api.anthropic.com/v1',
-  fallbackModels: ['claude-fable-5-2', 'claude-opus-5-5', 'claude-sonnet-5-5'],
-  get(k, d) { try { const v = localStorage.getItem('imdecom.' + k); return v === null ? d : v; } catch (e) { return AI.mem[k] !== undefined ? AI.mem[k] : d; } },
-  set(k, v) { AI.mem[k] = v; try { v === null ? localStorage.removeItem('imdecom.' + k) : localStorage.setItem('imdecom.' + k, v); } catch (e) { } },
-  mem: {},
-  headers(key) { return { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json', 'anthropic-dangerous-direct-browser-access': 'true' }; },
-  async listModels(key) {
-    const r = await fetch(AI.endpoint + '/models?limit=100', { headers: AI.headers(key) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
-    return (j.data || []).map(m => ({ id: m.id, name: m.display_name || m.id, created: m.created_at || '' }));
-  },
-  rankModels(list) { // most capable first: Fable/Mythos tier, then Opus, Sonnet, Haiku; newer first inside a tier
-    const tier = id => /fable|mythos/.test(id) ? 0 : /opus/.test(id) ? 1 : /sonnet/.test(id) ? 2 : /haiku/.test(id) ? 3 : 4;
-    return list.slice().sort((a, b) => tier(a.id) - tier(b.id) || String(b.created).localeCompare(String(a.created)) || b.id.localeCompare(a.id));
-  },
-  /* streaming Messages call; returns {text, stop, usage} */
-  async message({ key, model, system, messages, maxTokens, signal, onText }) {
-    // The AbortSignal is NOT passed to fetch: some hosts (e.g. app previews) proxy fetch through postMessage and cannot clone it.
-    let abortReject; const aborted = new Promise((_, rej) => { abortReject = rej; });
-    aborted.catch(() => { });
-    const onAbort = () => { const e = new Error('Cancelled'); e.name = 'AbortError'; abortReject(e); };
-    if (signal) { if (signal.aborted) onAbort(); else signal.addEventListener('abort', onAbort, { once: true }); }
-    const race = p => signal ? Promise.race([p, aborted]) : p;
-    const body = { model, max_tokens: maxTokens, system, messages, stream: true };
-    const r = await race(fetch(AI.endpoint + '/messages', { method: 'POST', headers: AI.headers(key), body: JSON.stringify(body) }));
-    if (!r.ok) { const j = await r.json().catch(() => ({})); const e = new Error((j.error && j.error.message) || ('HTTP ' + r.status)); e.status = r.status; throw e; }
-    let text = '', stop = null; const usage = { input: 0, output: 0 };
-    const handle = chunk => {
-      for (const line of chunk.split('\n')) {
-        if (!line.startsWith('data:')) continue; let ev; try { ev = JSON.parse(line.slice(5).trim()); } catch (e) { continue; }
-        if (ev.type === 'message_start' && ev.message && ev.message.usage) usage.input += ev.message.usage.input_tokens || 0;
-        else if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta') { text += ev.delta.text; onText && onText(text.length); }
-        else if (ev.type === 'message_delta') { if (ev.delta && ev.delta.stop_reason) stop = ev.delta.stop_reason; if (ev.usage) usage.output += ev.usage.output_tokens || 0; }
-        else if (ev.type === 'error') throw new Error((ev.error && ev.error.message) || 'Stream error');
-      }
-    };
-    const ctype = (r.headers && r.headers.get && r.headers.get('content-type')) || '';
-    if (r.body && typeof r.body.getReader === 'function') {
-      const reader = r.body.getReader(), dec = new TextDecoder(); let buf = '';
-      try {
-        for (;;) {
-          const { value, done } = await race(reader.read()); if (done) break;
-          buf += typeof value === 'string' ? value : dec.decode(value, { stream: true });
-          let k; while ((k = buf.indexOf('\n\n')) >= 0) { handle(buf.slice(0, k)); buf = buf.slice(k + 2); }
-        }
-      } catch (e) { try { reader.cancel(); } catch (x) { } throw e; }
-      if (buf.trim()) handle(buf);
-    } else {
-      const raw = await race(r.text());
-      if (/event-stream/.test(ctype) || /^\s*(event|data):/m.test(raw)) raw.split(/\n\n/).forEach(handle);
-      else { // non-streamed JSON message
-        const j = JSON.parse(raw);
-        text = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join(''); stop = j.stop_reason;
-        if (j.usage) { usage.input += j.usage.input_tokens || 0; usage.output += j.usage.output_tokens || 0; }
-        onText && onText(text.length);
-      }
-    }
-    if (signal && signal.aborted) onAbort();
-    return { text, stop, usage };
-  }
-};
-
-const AI_SYSTEM = `You are an expert generative artist and JavaScript engineer. You build drawing styles for ImDeKom, a pen-plotter image generator.
-
-The user gives you 5 to 20 reference images of one visual family. Your job: understand what makes them a family (composition, primitives, line types, density and spacing, how tones and fills are made, layering, palette, margins, scale, randomness) and write a generator program that produces NEW, different images that clearly belong to the same family. Every seed must give a different composition in the same style. Do not copy one reference; capture the family.
-
-The output is drawn by a pen plotter: ONLY polylines (strokes). There are no fills, gradients or raster effects. Solid areas and tones must be translated into hatching, cross-hatching, stippling with tiny marks, concentric outlines or line density. Photographs and illustrations must be reinterpreted as line work in the spirit of the references. One pen = one colour layer; a typical pen is 0.3-0.5 mm wide, so keep spacing between parallel lines >= 0.5 mm.
-
-PROGRAM API. Write plain JavaScript that defines  function generate(ctx) { ... }  (helper functions allowed, all in the same code).
-- Units are millimetres, origin top-left. ctx.W, ctx.H = paper size; ctx.area = {x0,y0,x1,y1}, the drawable area inside the margin (paper can be A5...A2 or custom, portrait or landscape: always scale your composition to ctx.area).
-- ctx.p = parameter values (from your paramDefs). ctx.nL = number of pens/colour layers in use (1..8); layer i uses palette[i]. The user can choose ANY number of colours from 1 to 8 for every style and any paper (A2, A3, A4, A5, portrait or landscape): the code must spread the drawing meaningfully over all ctx.nL layers (e.g. by regions, objects, bands or depth), not only over the colours of the references, and must scale to any ctx.area.
-- ctx.add(layerIndex, [[x,y],[x,y],...]) adds one polyline to a colour layer.
-- ctx.setInks(['#rrggbb', ...up to 8], '#rrggbb' paper) is optional: it proposes the inks (one per layer, in order) and the paper colour for this image, e.g. to pick one of several colour schemes at random. Check that it exists first: if (ctx.setInks) ctx.setInks(...). Keep inks readable on the paper colour.
-- ctx.rng: next() in [0,1), range(a,b), int(a,b) inclusive, pick(array), chance(p), shuffle(array). Seeded: use it for ALL randomness. Never use Math.random or Date.
-- ctx.noise: n2(x,y) simplex in [-1,1]; fbm(x,y,octaves=3,lacunarity=2,gain=0.5).
-- lib (also ctx.lib): clamp(v,a,b), lerp(a,b,t), TAU, DEG, makeRng(seed), makeNoise(rng), hatchPolygon(polygon,angleDeg,spacing) -> array of 2-point segments filling a simple polygon, circlePoly(cx,cy,r,step=0.7) -> closed polyline, rectPoly(x0,y0,x1,y1) -> closed polyline, clipPolyline(path,{x0,y0,x1,y1}) -> array of pieces inside the rectangle, joinSegments([[ax,ay,bx,by],...]) -> polylines, pathLen(path), simplifyRDP(path,tol).
-- After generate() the app mirrors (if symmetry is set), clips everything to ctx.area and optimises pen travel. If shapes must hide lines behind them (occlusion), do it yourself in code.
-- Sandbox: no DOM, no network, no imports. It must finish in under 10 seconds and stay under 1,500,000 points on A3. Sample curves at about 0.5-1 mm.
-
-PARAMETERS. Define 4 to 12 meaningful parameters that a user would want to tweak (density, scale, counts, angles, variation...). Each: {"k":"key","l":"Label (unit)","min":..,"max":..,"step":..,"d":default,"fixed":false,"toggle":false}. toggle:true means an on/off switch with values 0/1 (also set fixed:true). Defaults must reproduce the references' look on A3 portrait with a 15 mm margin. "ranges" gives, per key, the [lo,hi] interval in which random variation stays faithful to the style.
-
-PALETTE. Extract the actual ink colours of the references (1 to 8, most important first) and the paper colour. "pens" = how many of them a typical image uses.
-
-ANSWER FORMAT. Reply with ONE JSON object and nothing else (no markdown fences, no prose):
-{"reply":"short message to the user about what you made or changed (in the user's language if the user wrote to you; otherwise English)","name":"short evocative style name","description":"one sentence describing the style","notes":"3-6 sentences: what you observed in the references and how the code reproduces it","palette":[{"hex":"#rrggbb","name":"colour name"}],"background":"#rrggbb","pens":2,"penWidth":0.35,"symmetry":"none|v|h|both","paramDefs":[...],"params":{...},"ranges":{...},"code":"function generate(ctx){...}"}
-The code is a JSON string: escape quotes and newlines properly.`;
-
-function aiPromptFirst(n, name, note) {
-  return `Here ${n === 1 ? 'is 1 reference image' : 'are ' + n + ' reference images'} of one style family.` +
-    (name ? ` The user wants the style to be called "${name}".` : '') +
-    (note ? ` The user says what matters most: ${note}` : '') +
-    ` Study them closely, then write the ImDeKom style. Reply with the JSON object only.`;
-}
-function aiPromptRefine(round, total, seeds) {
-  return `Correction round ${round} of ${total}. Above are renders of your current style made by ImDeKom (A3 portrait, 15 mm margin, seeds ${seeds.join(' and ')}), shown with the ink colours on the paper colour. Compare them carefully with the reference images from the first message: overall composition and scale, the kinds of primitives, line spacing and density, how tones/areas are built, distribution of colours across layers, margins and empty space, amount of variation. Name to yourself the 3 biggest differences and fix them in the code and parameter defaults. Keep what already works. Reply with the complete updated JSON object only.`;
-}
-function aiPromptChat(text, seeds, nExtra, prefix) {
-  return (prefix || '') + (seeds ? `Above are renders of the current style made by ImDeKom (A3 portrait, 15 mm margin, seeds ${seeds.join(' and ')})${nExtra ? ', followed by ' + nExtra + ' image(s) the user attached' : ''}. ` : nExtra ? `Above are ${nExtra} image(s) the user attached. ` : '') +
-    'The user asks:\n"""' + text + '"""\nApply this to the style. Change only what the request implies and keep the rest. If the request is only a question, answer it in "reply" and return the style unchanged. Reply with the complete JSON object only, with your answer to the user in "reply" (in the user\'s language).';
-}
-function aiPromptFix(err) {
-  return `Your style could not be used: ${err}. Fix the problem and reply with the complete corrected JSON object only (valid JSON, code as a properly escaped string, function generate(ctx) defined).`;
-}
-function extractJSON(text) {
-  let t = text.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
-  const a = t.indexOf('{'), b = t.lastIndexOf('}');
-  if (a < 0 || b <= a) throw new Error('the reply contained no JSON object');
-  return JSON.parse(t.slice(a, b + 1));
-}
+/* ---------- style files from Claude conversations or other tools ---------- */
 function styleFromAI(o, meta) {
   if (!o || typeof o.code !== 'string') throw new Error('the JSON has no "code" string');
   if (!/function\s+generate\s*\(/.test(o.code)) throw new Error('the code does not define function generate(ctx)');
@@ -1747,295 +1609,7 @@ function styleFromAI(o, meta) {
   st.ranges = ranges;
   return st;
 }
-async function testRunStyle(st, seeds) {
-  const set = Object.assign(defaultSettings(st), { paper: 'A3', orient: 'portrait', margin: 15, optimize: false });
-  const scenes = [];
-  for (const sd of seeds) {
-    const sc = await generateSceneAsync(st, st.params, set, sd);
-    const pts = sc.layers.reduce((a, L) => a + L.paths.reduce((b, p) => b + p.length, 0), 0);
-    if (!pts) throw new Error(`seed ${sd} produced an empty drawing (no lines inside the drawable area)`);
-    scenes.push(sc);
-  }
-  return scenes;
-}
-function canvasToJpegB64(c, q = 0.86) { return c.toDataURL('image/jpeg', q).split(',')[1]; }
-async function fileToJpeg(file, maxSide = 1092) {
-  const url = URL.createObjectURL(file);
-  try {
-    const img = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('cannot read ' + file.name)); im.src = url; });
-    const iw = img.naturalWidth || 800, ih = img.naturalHeight || 800, k = Math.min(1, maxSide / Math.max(iw, ih));
-    const c = document.createElement('canvas'); c.width = Math.max(16, Math.round(iw * k)); c.height = Math.max(16, Math.round(ih * k));
-    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
-    return canvasToJpegB64(c);
-  } finally { URL.revokeObjectURL(url); }
-}
-const imgBlock = b64 => ({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: b64 } });
 
-/* ---------- UI: connection ---------- */
-function cfgBadge() {
-  const k = AI.get('apiKey', '');
-  $('#cfg-badge').textContent = k ? 'AI OK' : 'AI off';
-  $('#cfg-badge').style.color = k ? '#7fe08f' : '#e8b27a';
-}
-function fillModelSelect(list, want) {
-  const sel = $('#cfg-model');
-  sel.innerHTML = list.map((m, i) => `<option value="${esc(m.id)}">${esc(m.name)}${i === 0 ? ' (most capable)' : ''}</option>`).join('');
-  sel.value = list.some(m => m.id === want) ? want : list[0].id;
-}
-function openConfig() {
-  $('#cfg-key').value = AI.get('apiKey', ''); $('#cfg-key').type = 'password';
-  let list; try { list = JSON.parse(AI.get('models', 'null')); } catch (e) { list = null; }
-  fillModelSelect(list && list.length ? list : AI.fallbackModels.map(id => ({ id, name: id })), AI.get('model', ''));
-  $('#cfg-rounds').value = AI.get('rounds', '2'); $('#cfg-maxtok').value = AI.get('maxTokens', '32000');
-  const st = $('#cfg-status'); st.textContent = AI.get('apiKey', '') ? 'A key is saved.' : 'No key saved yet.'; st.className = 'note' + (AI.get('apiKey', '') ? '' : ' warn');
-  $('#cfg-modal').hidden = false; setTimeout(() => $('#cfg-key').focus(), 50);
-}
-function inEmbeddedPreview() {
-  let framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
-  return framed || !/^(file|https?):$/.test(location.protocol);
-}
-const PREVIEW_HINT = 'ImDeKom seems to be open inside a preview (for example the Claude app side panel), which blocks connections to Anthropic. Download the file and open it directly in Chrome, Edge or Firefox (double-click the .html file).';
-function explainError(e) {
-  const m = String(e && e.message || e);
-  if (/Failed to fetch|NetworkError|Load failed|processing action|blocked/i.test(m)) return m + '. ' + (inEmbeddedPreview() ? PREVIEW_HINT : 'The browser could not reach api.anthropic.com: check the internet connection, a firewall/VPN, or a browser extension that blocks requests.');
-  if (/401|authentication|invalid x-api-key/i.test(m)) return m + '. The API key is wrong or was revoked: create a new one at console.anthropic.com.';
-  if (/credit|billing|balance/i.test(m)) return m + '. Add credit to the Anthropic account (console.anthropic.com → Billing).';
-  return m;
-}
-async function testConfig() {
-  const key = $('#cfg-key').value.trim(), st = $('#cfg-status'); st.style.color = '';
-  if (!key) { st.textContent = 'Paste the API key first.'; st.className = 'note warn'; return false; }
-  st.textContent = 'Connecting…'; st.className = 'note';
-  let firstErr = null;
-  try {
-    const list = AI.rankModels(await AI.listModels(key));
-    if (list.length) { fillModelSelect(list, $('#cfg-model').value); AI.set('models', JSON.stringify(list.slice(0, 30))); }
-    st.textContent = `Connected. ${list.length} models available.`; st.style.color = 'var(--ok)'; return true;
-  } catch (e) { firstErr = e; }
-  // second check: a 1-token message with the selected / known models
-  const tries = [...new Set([$('#cfg-model').value, ...AI.fallbackModels].filter(Boolean))];
-  for (const model of tries) {
-    try {
-      st.textContent = `Model list unavailable (${firstErr.message}); trying ${model}…`;
-      await AI.message({ key, model, system: 'Reply with OK.', messages: [{ role: 'user', content: 'ping' }], maxTokens: 5 });
-      fillModelSelect(tries.map(id => ({ id, name: id })), model);
-      st.textContent = `Connected with ${model}.`; st.style.color = 'var(--ok)'; return true;
-    } catch (e) { if (!/model|not_found|404/i.test(e.message)) { firstErr = e; break; } firstErr = e; }
-  }
-  st.textContent = 'Connection failed: ' + explainError(firstErr); st.className = 'note warn'; return false;
-}
-function saveConfig() {
-  AI.set('apiKey', $('#cfg-key').value.trim() || null); AI.set('model', $('#cfg-model').value);
-  AI.set('rounds', $('#cfg-rounds').value); AI.set('maxTokens', $('#cfg-maxtok').value);
-  $('#cfg-modal').hidden = true; cfgBadge(); toast('Config saved');
-}
-
-/* ---------- UI: reference images ---------- */
-function renderAddFiles() {
-  const n = S.asFiles.length, ok = n >= 5 && n <= 20;
-  const c = $('#as-count'); c.textContent = `${n} / 20 images (minimum 5)`; c.className = 'counter ' + (n === 0 ? '' : ok ? 'ok' : 'bad');
-  $('#as-create').disabled = !ok || !!(S.aiSession && S.aiSession.busy);
-  const box = $('#as-thumbs'); box.innerHTML = '';
-  S.asFiles.forEach((f, i) => {
-    const t = el('div', { class: 't' }); const img = el('img', { src: f.url, alt: '' });
-    const x = el('button', { title: 'Remove' }, '✕'); x.addEventListener('click', () => { if (S.aiSession && S.aiSession.busy) return; URL.revokeObjectURL(f.url); S.asFiles.splice(i, 1); renderAddFiles(); });
-    t.append(img, x); box.appendChild(t);
-  });
-}
-function addFiles(list) {
-  if (S.aiSession && S.aiSession.busy) return;
-  const imgs = [...list].filter(f => /^image\//.test(f.type) || /\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name));
-  let dropped = 0;
-  for (const f of imgs) { if (S.asFiles.length >= 20) { dropped++; continue; } S.asFiles.push({ file: f, url: URL.createObjectURL(f) }); }
-  if (dropped) toast(`Maximum is 20 images; ${dropped} not added`, 3500);
-  if (imgs.length < list.length) toast('Some files were not images and were skipped', 3000);
-  renderAddFiles();
-}
-function clearAddFiles() { for (const f of S.asFiles) URL.revokeObjectURL(f.url); S.asFiles = []; renderAddFiles(); }
-
-/* ---------- UI: job log ---------- */
-function logStep(text, state = 'run') {
-  const d = el('div', { class: state }, `<span class="st">${state === 'run' ? '●' : state === 'ok' ? '✓' : '✕'}</span><span class="tx">${esc(text)}</span>`);
-  $('#ai-log').appendChild(d); $('#ai-log').scrollTop = 1e9;
-  return { set(t, st2) { if (t) d.querySelector('.tx').textContent = t; if (st2) { d.className = st2; d.querySelector('.st').textContent = st2 === 'ok' ? '✓' : st2 === 'err' ? '✕' : '●'; } } };
-}
-function showCompare(refUrls, renderUrls, caption) {
-  const box = $('#ai-compare'); box.innerHTML = '';
-  const g = el('div', { class: 'cmp' });
-  refUrls.slice(0, 2).forEach(u => g.appendChild(el('img', { src: u, title: 'reference' })));
-  renderUrls.forEach(u => g.appendChild(el('img', { src: u, title: 'render' })));
-  g.appendChild(el('div', { class: 'cap' }, esc(caption)));
-  box.appendChild(g);
-}
-
-/* ---------- the job: an AI session (creation + chat) ---------- */
-function makeSession({ model, meta, refUrls, prefix }) {
-  const sess = {
-    model, meta, refUrls: refUrls || [], messages: [], usage: { input: 0, output: 0, calls: 0 }, cur: null, ctrl: null, prefix: prefix || '', busy: false, revision: 0,
-    showUsage() { $('#ai-usage').textContent = `${model} · ${sess.usage.calls} call${sess.usage.calls === 1 ? '' : 's'} · ${sess.usage.input.toLocaleString()} in / ${sess.usage.output.toLocaleString()} out tokens`; },
-    async call(label) {
-      const key = AI.get('apiKey', ''); const st = logStep(label + '…'); let res;
-      try {
-        res = await AI.message({ key, model, system: AI_SYSTEM, messages: sess.messages, maxTokens: S.aiMaxTokens || +AI.get('maxTokens', '32000'), signal: sess.ctrl && sess.ctrl.signal, onText: len => st.set(`${label}… ${len.toLocaleString()} characters`) });
-      } catch (e) {
-        if (/max_tokens/i.test(e.message) && (S.aiMaxTokens || +AI.get('maxTokens', '32000')) > 16000) { S.aiMaxTokens = 16000; st.set(label + ': retrying with a smaller output limit', 'err'); return sess.call(label); }
-        st.set(`${label}: ${e.message}`, 'err'); throw e;
-      }
-      sess.usage.calls++; sess.usage.input += res.usage.input; sess.usage.output += res.usage.output; sess.showUsage();
-      sess.messages.push({ role: 'assistant', content: res.text });
-      st.set(`${label}: done`, 'ok');
-      return res;
-    },
-    // ask, parse, test-run; repair up to 2 times
-    async obtain(label) {
-      let res = await sess.call(label);
-      for (let attempt = 0; ; attempt++) {
-        const chk = logStep('Checking the generator');
-        try {
-          if (res.stop === 'max_tokens') throw new Error('the reply was cut off because it was too long; make the code more compact');
-          const o = extractJSON(res.text);
-          const st = styleFromAI(o, sess.meta);
-          const seeds = [11 + sess.revision * 3 + attempt, 2027 + sess.revision * 3 + attempt];
-          const scenes = await testRunStyle(st, seeds);
-          chk.set(`Generator runs (${scenes.map(s => s.layers.reduce((a, L) => a + L.paths.length, 0)).join(' / ')} paths, ${Math.round(Math.max(...scenes.map(s => s.ms)))} ms)`, 'ok');
-          sess.revision++;
-          sess.cur = { st, scenes, seeds, reply: String(o.reply || '').slice(0, 2000) };
-          return sess.cur;
-        } catch (e) {
-          if (sess.ctrl && sess.ctrl.signal.aborted) throw e;
-          chk.set('Problem: ' + e.message, 'err');
-          if (attempt >= 2) throw new Error('Claude could not produce a working generator: ' + e.message);
-          sess.messages.push({ role: 'user', content: [{ type: 'text', text: aiPromptFix(e.message) }] });
-          res = await sess.call('Claude is fixing the generator');
-        }
-      }
-    },
-    rendersB64() { return sess.cur ? sess.cur.scenes.map(sc => canvasToJpegB64(sceneToCanvas(sc, 60, null), 0.84)) : []; },
-    showCurrent(caption) { if (sess.cur) showCompare(sess.refUrls, sess.cur.scenes.map(sc => sceneToCanvas(sc, 40, null).toDataURL('image/jpeg', 0.7)), caption); },
-    publish() { // put the current draft into the install panel
-      const st = sess.cur.st; st.ai = Object.assign({}, st.ai, { tokens: { input: sess.usage.input, output: sess.usage.output }, revision: sess.revision });
-      S.asStyle = st; S.asSeedBase = randomSeed(); renderInstall();
-    }
-  };
-  return sess;
-}
-function setBusy(on) {
-  if (S.aiSession) S.aiSession.busy = on;
-  $('#ai-cancel').hidden = !on; $('#chat-send').disabled = on; $('#chat-input').disabled = on;
-  $('#as-create').disabled = on || !(S.asFiles.length >= 5 && S.asFiles.length <= 20);
-}
-function chatBubble(who, text, extra) {
-  const b = el('div', { class: 'bub ' + who }, `<div class="who">${who === 'me' ? 'You' : who === 'ai' ? 'Claude' : ''}</div><div class="tx"></div>`);
-  b.querySelector('.tx').textContent = text; if (extra) b.appendChild(el('div', { class: 'small muted', style: 'margin-top:3px' }, esc(extra)));
-  $('#chat-log').appendChild(b); $('#chat-log').scrollTop = 1e9;
-}
-function openChat(intro) { $('#ai-chat').hidden = false; if (intro) chatBubble('ai', intro); }
-
-async function createStyleWithAI() {
-  const key = AI.get('apiKey', '');
-  if (!key) { openConfig(); toast('Add your Anthropic API key in Config first', 3500); return; }
-  const n = S.asFiles.length; if (n < 5 || n > 20 || (S.aiSession && S.aiSession.busy)) return;
-  const model = AI.get('model', '') || AI.fallbackModels[0], rounds = +AI.get('rounds', '2');
-  const name = $('#as-name').value.trim(), note = $('#as-note').value.trim();
-  const meta = { id: 'ai_' + slug(name || 'style') + '_' + Date.now().toString(36), name, version: 1, ai: { model, referenceCount: n, created: new Date().toISOString() } };
-  const sess = S.aiSession = makeSession({ model, meta, refUrls: S.asFiles.map(f => f.url) });
-  sess.ctrl = new AbortController();
-  $('#ai-run').hidden = false; $('#ai-log').innerHTML = ''; $('#ai-compare').innerHTML = ''; $('#chat-log').innerHTML = ''; $('#ai-chat').hidden = true;
-  $('#as-error').hidden = true; $('#as-result').hidden = true; S.asStyle = null; setBusy(true);
-  try {
-    const s1 = logStep(`Preparing ${n} reference images`);
-    const refs = []; for (const f of S.asFiles) refs.push(await fileToJpeg(f.file));
-    s1.set(`Prepared ${n} reference images`, 'ok');
-    sess.messages.push({ role: 'user', content: [...refs.map(imgBlock), { type: 'text', text: aiPromptFirst(n, name, note) }] });
-    await sess.obtain('Claude is studying the images and writing the generator');
-    for (let r = 1; r <= rounds; r++) {
-      const st = logStep(`Rendering for correction round ${r}`);
-      const b64 = sess.rendersB64(); sess.showCurrent(`Round ${r}: references (left) vs current renders (right)`);
-      st.set(`Rendered ${b64.length} images for round ${r}`, 'ok');
-      sess.messages.push({ role: 'user', content: [...b64.map(imgBlock), { type: 'text', text: aiPromptRefine(r, rounds, sess.cur.seeds) }] });
-      await sess.obtain(`Correction round ${r}: Claude compares and improves`);
-    }
-    sess.meta.ai.rounds = rounds; sess.cur.st.ai.rounds = rounds;
-    sess.showCurrent('Current: references (left) vs renders (right)');
-    logStep('Style ready. Check the previews, tell Claude what to change below, or install it.', 'ok');
-    sess.publish();
-    openChat((sess.cur.reply || sess.cur.st.ai.notes || 'The style is ready.') + '\n\nTell me what to change: density, sizes, colours, composition, line types… I will update the generator.');
-  } catch (e) {
-    if (sess.ctrl.signal.aborted) logStep('Cancelled', 'err');
-    else { console.error(e); const b = $('#as-error'); b.textContent = 'Style creation failed: ' + explainError(e); b.hidden = false; }
-    if (sess.cur) { sess.publish(); openChat('There was a problem, but you have a working draft. Tell me what to change.'); }
-  } finally { setBusy(false); renderAddFiles(); }
-}
-
-async function sendChat() {
-  const sess = S.aiSession; const text = $('#chat-input').value.trim();
-  if (!sess || sess.busy) return;
-  if (!text) { toast('Write what Claude should change'); return; }
-  if (!AI.get('apiKey', '')) { openConfig(); return; }
-  sess.ctrl = new AbortController(); setBusy(true); $('#as-error').hidden = true;
-  const withRenders = $('#chat-renders').checked && !!sess.cur;
-  const extras = S.chatFiles.slice();
-  chatBubble('me', text, [withRenders ? 'current renders attached' : '', extras.length ? extras.length + ' image(s) attached' : ''].filter(Boolean).join(' · '));
-  $('#chat-input').value = '';
-  try {
-    const content = [];
-    if (withRenders) content.push(...sess.rendersB64().map(imgBlock));
-    for (const f of extras) content.push(imgBlock(await fileToJpeg(f.file)));
-    content.push({ type: 'text', text: aiPromptChat(text, withRenders ? sess.cur.seeds : null, extras.length, sess.prefix) });
-    sess.prefix = '';
-    sess.messages.push({ role: 'user', content });
-    clearChatFiles();
-    await sess.obtain('Claude is updating the style');
-    sess.showCurrent(`Revision ${sess.revision}: references (left) vs renders (right)`);
-    sess.publish();
-    chatBubble('ai', sess.cur.reply || 'Updated. Check the new previews.', `revision ${sess.revision}`);
-  } catch (e) {
-    // keep the conversation consistent: drop the unanswered user turn
-    if (sess.messages.length && sess.messages[sess.messages.length - 1].role === 'user') sess.messages.pop();
-    if (sess.ctrl.signal.aborted) chatBubble('ai', 'Cancelled.');
-    else { console.error(e); chatBubble('ai', 'Error: ' + explainError(e)); }
-  } finally { setBusy(false); }
-}
-function addChatFiles(list) {
-  for (const f of [...list].filter(f => /^image\//.test(f.type))) { if (S.chatFiles.length >= 10) break; S.chatFiles.push({ file: f }); }
-  $('#chat-imgcount').textContent = S.chatFiles.length ? `${S.chatFiles.length} image(s) for the next message` : '';
-}
-function clearChatFiles() { S.chatFiles = []; $('#chat-imgcount').textContent = ''; }
-
-/* refine any style (installed, just imported, or built-in) through the same chat */
-async function refineWithAI(style, fromInstallPanel) {
-  if (!AI.get('apiKey', '')) { openConfig(); toast('Add your Anthropic API key in Config first', 3500); return; }
-  if (S.aiSession && S.aiSession.busy) { toast('Claude is still working on another style'); return; }
-  showTab('manage');
-  const model = AI.get('model', '') || AI.fallbackModels[0];
-  const st0 = clone(style), isCode = st0.engine === CODE_ENGINE;
-  const installed = S.styles.find(x => x.id === st0.id);
-  let meta, prefix;
-  if (isCode) {
-    const version = installed ? Math.max(installed.version || 1, st0.version || 1) + 1 : (st0.version || 1);
-    meta = { id: st0.id, name: st0.name, version, ai: Object.assign({}, st0.ai, { model, refined: new Date().toISOString() }) };
-    const sj = { name: st0.name, description: st0.description, palette: st0.palette, background: st0.background, pens: st0.pens, penWidth: st0.penWidth, symmetry: st0.symmetry, paramDefs: st0.paramDefs, params: st0.params, ranges: st0.ranges, code: st0.code };
-    prefix = `This is an existing ImDeKom style (version ${st0.version || 1}${st0.ai && st0.ai.importedFrom ? ', written by another tool' : ''}) that the user wants to change. Its current JSON is:\n${JSON.stringify(sj)}\n\n`;
-  } else {
-    meta = { id: 'ai_' + slug(st0.name) + '_' + Date.now().toString(36), name: st0.name + ' (AI)', version: 1, ai: { model, created: new Date().toISOString(), basedOn: st0.name } };
-    prefix = `This style ("${st0.name}") currently uses ImDeKom's built-in "${engineLabel(st0)}" engine, which has no editable code. Its palette is ${JSON.stringify(st0.palette)}, paper ${st0.background}. Write a new code generator that reproduces the look of the attached renders as closely as possible, then apply the user's request.\n\n`;
-  }
-  const sess = S.aiSession = makeSession({ model, meta, refUrls: [], prefix });
-  $('#ai-run').hidden = false; $('#ai-log').innerHTML = ''; $('#ai-compare').innerHTML = ''; $('#chat-log').innerHTML = ''; $('#as-error').hidden = true;
-  if (!fromInstallPanel) { $('#as-result').hidden = true; S.asStyle = null; }
-  try {
-    const scenes = await testRunStyle(st0, [11, 2027]);
-    sess.cur = { st: Object.assign(clone(st0), isCode ? { version: meta.version, ai: meta.ai } : {}), scenes, seeds: [11, 2027], reply: '' };
-    sess.showCurrent(`"${st0.name}" v${st0.version || 1}: current renders`);
-  } catch (e) { logStep('The current version does not run: ' + e.message, 'err'); }
-  logStep(isCode ? `Refining "${st0.name}". Changes will be installed as v${meta.version}.` : `"${st0.name}" will become a new AI style: "${meta.name}".`, 'ok');
-  $('#chat-renders').checked = true;
-  openChat(`What should I change in "${st0.name}"? You can also attach images that show what you want.`);
-  setTimeout(() => $('#ai-run').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-  $('#chat-input').focus();
-}
-
-/*@AI-END*/
 /* ---------- install (AI result or style file) ---------- */
 function parseStyleFile(j) {
   if (j && j.format === 'imdecom-library') throw new Error('This is a library file; use "Import style / library" on the right');
@@ -2180,9 +1754,34 @@ async function installStyle() {
   const st = S.asStyle; if (!st || !installState(st).ok) return;
   st.source = st.source || 'ai'; st.installed = new Date().toISOString(); if (!st.created) st.created = st.installed;
   await saveStyle(st);
-  S.asStyle = null; $('#as-result').hidden = true; $('#ai-run').hidden = true; S.aiSession = null; $('#chat-log').innerHTML = ''; clearChatFiles();
-  clearAddFiles(); $('#as-name').value = ''; $('#as-note').value = '';
-  renderLibrary(); toast(`Style "${st.name}" v${st.version} installed. The reference images were discarded.`, 3500);
+  S.asStyle = null; $('#as-result').hidden = true; $('#as-error').hidden = true;
+  renderLibrary(); renderStyleGrid(); toast(`Style "${st.name}" v${st.version} installed.`, 3500);
+}
+
+/* ---------- export chosen styles ---------- */
+function expCount() { const all = document.querySelectorAll('#exp-list input'), n = [...all].filter(c => c.checked).length; $('#exp-count').textContent = `${n} of ${all.length} selected`; $('#exp-go').disabled = !n; }
+function openExportStyles() {
+  const box = $('#exp-list'); box.innerHTML = '';
+  if (!S.styles.length) { toast('No styles to export'); return; }
+  for (const st of S.styles) {
+    const lb = el('label'); const cb = el('input', { type: 'checkbox' }); cb.checked = true; cb.value = st.id; cb.addEventListener('change', expCount);
+    lb.append(cb, el('span', {}, st.name.replace(/</g, '&lt;')), el('span', { class: 'chip' }, 'v' + st.version)); box.appendChild(lb);
+  }
+  expCount(); $('#exp-modal').hidden = false;
+}
+function doExportStyles() {
+  const ids = new Set([...document.querySelectorAll('#exp-list input')].filter(c => c.checked).map(c => c.value));
+  const chosen = S.styles.filter(st => ids.has(st.id)); if (!chosen.length) return;
+  const day = new Date().toISOString().slice(0, 10), fname = st => `ImDeKom_style_${slug(st.name)}_v${st.version}.json`;
+  if ($('#exp-fmt').value === 'lib') {
+    download(new Blob([JSON.stringify({ format: 'imdecom-library', formatVersion: APP.styleFormat, app: APP.name, appVersion: APP.version, exported: new Date().toISOString(), styles: chosen }, null, 1)], { type: 'application/json' }), `ImDeKom_library_${chosen.length}styles_${day}.json`);
+  } else if (chosen.length === 1) {
+    download(styleFileBlob(chosen[0]), fname(chosen[0]));
+  } else {
+    const used = new Set(), files = chosen.map(st => { let n = fname(st), k = 2; while (used.has(n)) n = fname(st).replace(/\.json$/, `_${k++}.json`); used.add(n); return { name: n, data: JSON.stringify({ format: 'imdecom-style', formatVersion: APP.styleFormat, app: APP.name, appVersion: APP.version, exported: new Date().toISOString(), style: st }, null, 1) }; });
+    download(makeZip(files), `ImDeKom_styles_${chosen.length}_${day}.zip`);
+  }
+  $('#exp-modal').hidden = true; toast(`Exported ${chosen.length} style${chosen.length > 1 ? 's' : ''}`);
 }
 
 /* ---------- public version: Generators only, styles embedded, no AI, no key ---------- */
@@ -2197,7 +1796,7 @@ function buildPublicHTML(styles) {
   let js = OWN_SOURCE.js; const a = js.indexOf(AIB), b = js.indexOf(AIE);
   if (a >= 0 && b > a) js = js.slice(0, a) + '/* AI tools are not part of the public version */' + js.slice(b + AIE.length);
   const doc = new DOMParser().parseFromString('<body>' + OWN_SOURCE.body + '</body>', 'text/html');
-  for (const sel of ['#view-manage', '#cfg-modal', 'nav.tabs [data-tab=manage]', '#btn-config', '#cfg-badge', '#btn-export-public', '#ws-panel details[data-k=defaults]', '#file-lib', '#btn-goto-manage', '#order-hint'])
+  for (const sel of ['#view-manage', '#exp-modal', 'nav.tabs [data-tab=manage]', '#btn-config', '#cfg-badge', '#btn-export-public', '#ws-panel details[data-k=defaults]', '#file-lib', '#btn-goto-manage', '#order-hint'])
     doc.querySelectorAll(sel).forEach(n => n.remove());
   const safe = x => JSON.stringify(x).replace(/</g, '\\u003c');
   const endTag = '<' + '/script>';
@@ -2307,31 +1906,13 @@ function wire() {
   // library
   $('#lib-import').addEventListener('click', () => $('#file-lib').click());
   $('#file-lib').addEventListener('change', async e => { const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; try { await batchImport(fs); } catch (err) { toast('Import failed: ' + err.message, 5000); } });
-  $('#lib-export').addEventListener('click', () => download(new Blob([JSON.stringify({ format: 'imdecom-library', formatVersion: APP.styleFormat, app: APP.name, appVersion: APP.version, exported: new Date().toISOString(), styles: S.styles }, null, 1)], { type: 'application/json' }), `ImDeKom_library_${new Date().toISOString().slice(0, 10)}_v${APP.version}.json`));
-  // add style (AI)
-  const drop = $('#as-drop');
-  $('#as-browse').addEventListener('click', e => { e.preventDefault(); $('#as-file').click(); });
-  $('#as-file').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
-  ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
-  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
-  drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
-  $('#as-clear').addEventListener('click', () => { if (!(S.aiSession && S.aiSession.busy)) clearAddFiles(); });
-  $('#as-create').addEventListener('click', createStyleWithAI);
-  $('#ai-cancel').addEventListener('click', () => { if (S.aiSession && S.aiSession.ctrl) S.aiSession.ctrl.abort(); });
-  $('#chat-send').addEventListener('click', sendChat);
-  $('#chat-input').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendChat(); } });
-  $('#chat-img').addEventListener('click', () => $('#chat-file').click());
-  $('#chat-file').addEventListener('change', e => { addChatFiles(e.target.files); e.target.value = ''; });
-  $('#as-refine').addEventListener('click', () => { if (S.asStyle) refineWithAI(S.asStyle, true); });
-  $('#btn-config').addEventListener('click', openConfig);
-  $('#cfg-close').addEventListener('click', () => $('#cfg-modal').hidden = true);
-  $('#cfg-cancel').addEventListener('click', () => $('#cfg-modal').hidden = true);
-  $('#cfg-modal').addEventListener('click', e => { if (e.target.id === 'cfg-modal') $('#cfg-modal').hidden = true; });
-  $('#cfg-show').addEventListener('click', () => { const k = $('#cfg-key'); k.type = k.type === 'password' ? 'text' : 'password'; });
-  $('#cfg-test').addEventListener('click', testConfig);
-  $('#cfg-save').addEventListener('click', saveConfig);
-  $('#cfg-forget').addEventListener('click', () => { AI.set('apiKey', null); $('#cfg-key').value = ''; cfgBadge(); const st = $('#cfg-status'); st.textContent = 'Key removed from this browser.'; st.className = 'note warn'; });
-  cfgBadge();
+  $('#lib-export').addEventListener('click', openExportStyles);
+  $('#exp-close').addEventListener('click', () => $('#exp-modal').hidden = true);
+  $('#exp-cancel').addEventListener('click', () => $('#exp-modal').hidden = true);
+  $('#exp-modal').addEventListener('click', e => { if (e.target.id === 'exp-modal') $('#exp-modal').hidden = true; });
+  $('#exp-all').addEventListener('click', () => { document.querySelectorAll('#exp-list input').forEach(c => c.checked = true); expCount(); });
+  $('#exp-none').addEventListener('click', () => { document.querySelectorAll('#exp-list input').forEach(c => c.checked = false); expCount(); });
+  $('#exp-go').addEventListener('click', doExportStyles);
   const drop2 = $('#as-drop2');
   ['dragenter', 'dragover'].forEach(t => drop2.addEventListener(t, e => { e.preventDefault(); drop2.classList.add('over'); }));
   ['dragleave', 'drop'].forEach(t => drop2.addEventListener(t, e => { e.preventDefault(); drop2.classList.remove('over'); }));
@@ -2352,7 +1933,7 @@ function wire() {
   }
   // keyboard
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && $('#cfg-modal') && !$('#cfg-modal').hidden) { $('#cfg-modal').hidden = true; return; }
+    if (e.key === 'Escape' && $('#exp-modal') && !$('#exp-modal').hidden) { $('#exp-modal').hidden = true; return; }
     if (e.key === 'Escape' && document.body.classList.contains('focus')) { document.body.classList.remove('focus'); setTimeout(fitPreview, 30); return; }
     if (e.key === 'Escape') document.querySelectorAll('.pop.open').forEach(q => q.classList.remove('open'));
     if (e.target.matches('input,select,textarea') || $('#gen-work').hidden || $('#view-generators').hidden) return;
