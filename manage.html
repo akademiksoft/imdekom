@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImDeKom v22.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v23.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -175,6 +175,8 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 .seg button.on{background:var(--ink);color:#fff}
 .lib-item{display:grid;grid-template-columns:78px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .lib-item:last-child{border-bottom:0}
+.lib-item[draggable=true]{cursor:grab}.lib-item.dragging{opacity:.4}.lib-item.drop-before{box-shadow:inset 0 3px 0 var(--accent)}.lib-item.drop-after{box-shadow:inset 0 -3px 0 var(--accent)}
+#lnk-gen{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:7px;background:#f4efe6;color:#1d1a17;font-weight:600;text-decoration:none;font-size:13px;margin-right:8px}#lnk-gen:hover{background:#fff}
 .lib-item .lt{width:78px;aspect-ratio:10/13;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff}
 .lib-item .lt svg{width:100%;height:100%;display:block}
 .lib-item .nm input{font-weight:600;font-size:14px;width:100%;max-width:320px}
@@ -189,7 +191,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v22.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v23.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -311,7 +313,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
           <button id="lib-export">Export styles…</button>
         </div>
         <div id="lib-list"></div>
-        <div class="note">Styles are kept in this browser's storage. Use <b>Export styles…</b> to back them up or move them to another computer or browser.</div>
+        <div class="note">Styles are kept in this browser's storage. Drag a style up or down to change the order: the <b>Generator</b> page (index.html, same address) shows these styles in this order. Use <b>Export styles…</b> to back them up or move them to another computer or browser.</div>
       </div>
     </div>
   </section>
@@ -338,7 +340,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '22.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '23.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -1253,7 +1255,7 @@ const thumbCache = new Map();
 /* ---------- tabs ---------- */
 function showTab(name) {
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-  if (IS_PUBLIC) name = 'generators';
+  name = IS_PUBLIC ? 'generators' : 'manage';
   $('#view-generators').hidden = name !== 'generators'; if ($('#view-manage')) $('#view-manage').hidden = name !== 'manage';
   if (name === 'manage') renderLibrary(); else renderStyleGrid();
 }
@@ -1328,6 +1330,7 @@ function wireReorder(g) {
   });
 }
 function goHome() {
+  if (!IS_PUBLIC) { showTab('manage'); return; }
   document.body.classList.remove('focus');
   showTab('generators'); $('#gen-work').hidden = true; $('#gen-pick').hidden = false; renderStyleGrid();
 }
@@ -1533,7 +1536,7 @@ function renderLibrary() {
   if (!S.styles.length) { box.appendChild(el('div', { class: 'empty' }, 'The library is empty.')); return; }
   const lazy = [];
   for (const st of S.styles) {
-    const it = el('div', { class: 'lib-item' });
+    const it = el('div', { class: 'lib-item' }); it.dataset.id = st.id;
     const th = el('div', { class: 'lt' }); lazy.push([th, st]);
     const mid = el('div', { class: 'nm' });
     const name = el('input', { type: 'text', title: 'Rename' }); name.value = st.name;
@@ -1542,14 +1545,32 @@ function renderLibrary() {
     mid.appendChild(el('div', { class: 'row small muted', style: 'margin-top:4px' }, `<span class="chip">v${st.version}</span>`));
     mid.appendChild(el('div', { class: 'swatches', style: 'margin-top:5px' }, st.palette.map((p, i) => `<i style="background:${p.hex};${i >= st.pens ? 'opacity:.35' : ''}" title="${p.hex}"></i>`).join('')));
     const acts = el('div', { class: 'acts' });
-    const bOpen = el('button', { class: 'primary' }, 'Open'); bOpen.addEventListener('click', () => openWorkspace(st));
     const bDup = el('button', {}, 'Duplicate'); bDup.addEventListener('click', async () => { const c = clone(st); c.id = uid(); c.name = st.name + ' copy'; c.version = 1; c.created = new Date().toISOString(); c.source = st.source; await saveStyle(c); renderLibrary(); toast('Duplicated'); });
     const bExp = el('button', {}, 'Export'); bExp.addEventListener('click', () => download(new Blob([JSON.stringify({ format: 'imdecom-style', formatVersion: APP.styleFormat, app: APP.name, appVersion: APP.version, exported: new Date().toISOString(), style: st }, null, 1)], { type: 'application/json' }), `ImDeKom_style_${slug(st.name)}_v${st.version}.json`));
     const bDel = el('button', { class: 'danger' }, 'Delete'); bDel.addEventListener('click', () => armDanger(bDel, 'Confirm delete', async () => { await Store.del(st.id); await loadStyles(); renderLibrary(); toast('Style deleted'); }));
-    acts.append(bOpen, bDup, bExp, bDel);
+    acts.append(bDup, bExp, bDel);
     it.append(th, mid, acts); box.appendChild(it);
   }
   fillThumbsLazily(lazy);
+  if (S.styles.length > 1) wireLibReorder(box);
+}
+function wireLibReorder(box) {
+  let drag = null;
+  const clear = () => box.querySelectorAll('.drop-before,.drop-after').forEach(n => n.classList.remove('drop-before', 'drop-after'));
+  box.querySelectorAll('.lib-item').forEach(it => {
+    it.draggable = true;
+    it.addEventListener('dragstart', e => { if (e.target.matches && e.target.matches('input,button')) { e.preventDefault(); return; } drag = it; it.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', it.dataset.id); } catch (x) { } });
+    it.addEventListener('dragend', () => { if (drag) drag.classList.remove('dragging'); drag = null; clear(); });
+    it.addEventListener('dragover', e => { if (!drag || drag === it) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; const r = it.getBoundingClientRect(); clear(); it.classList.add(e.clientY > r.top + r.height / 2 ? 'drop-after' : 'drop-before'); });
+    it.addEventListener('drop', async e => {
+      if (!drag || drag === it) return; e.preventDefault();
+      const after = it.classList.contains('drop-after'); clear();
+      it.parentNode.insertBefore(drag, after ? it.nextSibling : it);
+      const byId = new Map(S.styles.map(st => [st.id, st]));
+      S.styles = [...box.querySelectorAll('.lib-item')].map(n => byId.get(n.dataset.id)).filter(Boolean);
+      await saveOrder(); toast('Order saved: the Generator shows the styles in this order', 2400);
+    });
+  });
 }
 function validStyle(st) {
   if (!st || typeof st !== 'object' || !st.id || !st.name || !Array.isArray(st.palette) || !st.palette.length) return false;
@@ -1946,12 +1967,20 @@ function wire() {
 async function boot() {
   wire();
   if ('ResizeObserver' in window) new ResizeObserver(() => fitPreview()).observe($('#preview'));
-  if (IS_PUBLIC) { S.styles = PUBLIC_STYLES.slice(); renderStyleGrid(); return; }
+  if (IS_PUBLIC) {
+    /* same address as manage.html: use the library managed there (same browser storage); otherwise the styles built into this page */
+    const pick = async () => { let local = []; try { if (Store.db) local = await Store.all(); } catch (e) { } if (local.length) await loadStyles(); else S.styles = PUBLIC_STYLES.slice(); };
+    await Store.init(); await pick(); renderStyleGrid();
+    document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && !$('#gen-pick').hidden) { await pick(); renderStyleGrid(); } });
+    return;
+  }
   await Store.init();
   if (!(await Store.getMeta('seeded'))) { for (const d of demoStyles()) await Store.put(d); await Store.setMeta('seeded', true); }
   const nb = await installBuiltins();
   await loadStyles();
-  renderStyleGrid();
+  const gb = $('nav.tabs [data-tab=generators]'); if (gb) gb.hidden = true;
+  const lg = el('a', { id: 'lnk-gen', href: 'index.html', target: 'imdekom-generator', title: 'Open the Generator page (index.html at the same address); it uses this library' }, '▶ Open Generator'); $('#btn-export-public').before(lg);
+  showTab('manage');
   if (nb) toast(`${nb} built-in style${nb === 1 ? '' : 's'} installed or updated`, 3500);
 }
 if (typeof document !== 'undefined') boot();
