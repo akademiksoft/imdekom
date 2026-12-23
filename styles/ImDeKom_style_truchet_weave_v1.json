@@ -2,7 +2,6 @@
  "format": "imdecom-style",
  "formatVersion": 2,
  "app": "ImDeKom",
- "appVersion": "24.2026",
  "style": {
   "id": "demo_truchet",
   "name": "Truchet Weave",
