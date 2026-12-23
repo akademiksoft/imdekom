@@ -1,0 +1,479 @@
+{
+ "format": "imdecom-style",
+ "formatVersion": 2,
+ "app": "ImDeKom",
+ "appVersion": "16.2026",
+ "style": {
+  "id": "im_metabolist_capsules",
+  "name": "Metabolist Capsules",
+  "engine": "code",
+  "version": 4,
+  "palette": [
+   {
+    "hex": "#3b2a33",
+    "name": ""
+   },
+   {
+    "hex": "#7d7064",
+    "name": ""
+   },
+   {
+    "hex": "#6b5d66",
+    "name": ""
+   },
+   {
+    "hex": "#4f8088",
+    "name": ""
+   },
+   {
+    "hex": "#c1442e",
+    "name": ""
+   },
+   {
+    "hex": "#3f8a55",
+    "name": ""
+   },
+   {
+    "hex": "#7f9a44",
+    "name": ""
+   },
+   {
+    "hex": "#9c7f8f",
+    "name": ""
+   }
+  ],
+  "background": "#ffffff",
+  "pens": 8,
+  "penWidth": 0.35,
+  "symmetry": "none",
+  "paramDefs": [
+   {
+    "k": "schemes",
+    "l": "Random colour scheme",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.85,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "chain",
+    "l": "Street of buildings chance",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.5,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "maxBuildings",
+    "l": "Max buildings",
+    "min": 2,
+    "max": 6,
+    "step": 1,
+    "d": 4,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "wCapsule",
+    "l": "Type: capsule tower",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 1,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "wSlab",
+    "l": "Type: slab tower",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.6,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "wTerrace",
+    "l": "Type: terraces",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.4,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "wBar",
+    "l": "Type: capsule bar",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.45,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "wPorthole",
+    "l": "Type: porthole tower",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.5,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "baseVariety",
+    "l": "Foundation variety",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.75,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "cores",
+    "l": "Max cores",
+    "min": 1,
+    "max": 3,
+    "step": 1,
+    "d": 3,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "rows",
+    "l": "Floors",
+    "min": 6,
+    "max": 16,
+    "step": 1,
+    "d": 11,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "wings",
+    "l": "Wing width",
+    "min": 0,
+    "max": 2,
+    "step": 0.1,
+    "d": 1.6,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "sideCaps",
+    "l": "Sideways capsules",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.45,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "missing",
+    "l": "Gaps",
+    "min": 0,
+    "max": 0.5,
+    "step": 0.01,
+    "d": 0.12,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "jitter",
+    "l": "Depth play",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.5,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "depth",
+    "l": "3D depth",
+    "min": 0,
+    "max": 0.8,
+    "step": 0.02,
+    "d": 0.32,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "stagger",
+    "l": "Street setbacks",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.5,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "windowSize",
+    "l": "Window size",
+    "min": 0.2,
+    "max": 0.42,
+    "step": 0.01,
+    "d": 0.32,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "windowsDensity",
+    "l": "Slab windows",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.5,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "balconies",
+    "l": "Balconies",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.5,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "tone",
+    "l": "Shaded capsules",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.3,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "crown",
+    "l": "Crown height",
+    "min": 0.4,
+    "max": 1.6,
+    "step": 0.05,
+    "d": 1,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "bridges",
+    "l": "Skybridges chance",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.4,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "lamps",
+    "l": "Street lamps chance",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.35,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "skyline",
+    "l": "Far buildings chance",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.3,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "construct",
+    "l": "Drafting lines chance",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.3,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "grid",
+    "l": "Graph paper chance",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.3,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "gridStep",
+    "l": "Grid step (mm)",
+    "min": 2,
+    "max": 20,
+    "step": 0.5,
+    "d": 6,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "moon",
+    "l": "Sun/moon chance",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.5,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "clouds",
+    "l": "Clouds chance",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.35,
+    "fixed": false,
+    "toggle": false
+   }
+  ],
+  "params": {
+   "schemes": 0.85,
+   "chain": 0.5,
+   "maxBuildings": 4,
+   "wCapsule": 1,
+   "wSlab": 0.6,
+   "wTerrace": 0.4,
+   "wBar": 0.45,
+   "wPorthole": 0.5,
+   "baseVariety": 0.75,
+   "cores": 3,
+   "rows": 11,
+   "wings": 1.6,
+   "sideCaps": 0.45,
+   "missing": 0.12,
+   "jitter": 0.5,
+   "depth": 0.32,
+   "stagger": 0.5,
+   "windowSize": 0.32,
+   "windowsDensity": 0.5,
+   "balconies": 0.5,
+   "tone": 0.3,
+   "crown": 1,
+   "bridges": 0.4,
+   "lamps": 0.35,
+   "skyline": 0.3,
+   "construct": 0.3,
+   "grid": 0.3,
+   "gridStep": 6,
+   "moon": 0.5,
+   "clouds": 0.35
+  },
+  "ranges": {
+   "chain": [
+    0.3,
+    0.75
+   ],
+   "maxBuildings": [
+    3,
+    6
+   ],
+   "baseVariety": [
+    0.5,
+    1
+   ],
+   "rows": [
+    8,
+    14
+   ],
+   "wings": [
+    1,
+    2
+   ],
+   "sideCaps": [
+    0.3,
+    0.65
+   ],
+   "missing": [
+    0.04,
+    0.2
+   ],
+   "jitter": [
+    0.2,
+    0.8
+   ],
+   "depth": [
+    0,
+    0.45
+   ],
+   "stagger": [
+    0.2,
+    0.8
+   ],
+   "windowSize": [
+    0.28,
+    0.36
+   ],
+   "windowsDensity": [
+    0.3,
+    0.7
+   ],
+   "balconies": [
+    0.2,
+    0.8
+   ],
+   "tone": [
+    0.1,
+    0.5
+   ],
+   "crown": [
+    0.7,
+    1.3
+   ],
+   "bridges": [
+    0.2,
+    0.6
+   ],
+   "lamps": [
+    0.1,
+    0.6
+   ],
+   "skyline": [
+    0.1,
+    0.6
+   ],
+   "construct": [
+    0.1,
+    0.45
+   ],
+   "grid": [
+    0.15,
+    0.5
+   ],
+   "gridStep": [
+    3,
+    12
+   ],
+   "moon": [
+    0.3,
+    0.7
+   ],
+   "clouds": [
+    0.1,
+    0.5
+   ]
+  },
+  "code": "function generate(ctx) {\n  const { area, rng, lib, noise } = ctx;\n  const p = ctx.p, nL = ctx.nL;\n  const { clamp, lerp } = lib;\n  const ax = area.x0, ay = area.y0, aw = area.x1 - area.x0, ah = area.y1 - area.y0;\n  const S = Math.min(aw, ah) / 267;\n  const L = i => ((Math.round(i) % nL) + nL) % nL;\n  const TAU = Math.PI * 2;\n  /* ---- hidden-line toolkit: convex occluders, drawn nearest first ---- */\n  function mkPoly(pts) {\n    const n = pts.length, X = new Float64Array(n), Y = new Float64Array(n), EX = new Float64Array(n), EY = new Float64Array(n);\n    let a = 0, x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;\n    for (let i = 0; i < n; i++) { const q = pts[i], r = pts[(i + 1) % n]; a += q[0] * r[1] - r[0] * q[1]; if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }\n    const sg = a >= 0 ? 1 : -1;\n    for (let i = 0; i < n; i++) { const q = pts[i], r = pts[(i + 1) % n]; X[i] = q[0]; Y[i] = q[1]; EX[i] = sg * (r[0] - q[0]); EY[i] = sg * (r[1] - q[1]); }\n    return { pts, s: sg, n, X, Y, EX, EY, x0, y0, x1, y1 };\n  }\n  function inside(ax_, ay_, bx, by, P) {\n    const dx = bx - ax_, dy = by - ay_, X = P.X, Y = P.Y, EX = P.EX, EY = P.EY, n = P.n; let t0 = 0, t1 = 1;\n    for (let i = 0; i < n; i++) {\n      const ex = EX[i], ey = EY[i];\n      const c0 = ex * (ay_ - Y[i]) - ey * (ax_ - X[i]), c1 = ex * dy - ey * dx;\n      if (c1 > -1e-12 && c1 < 1e-12) { if (c0 < 0) return null; continue; }\n      const t = -c0 / c1; if (c1 > 0) { if (t > t0) t0 = t; } else { if (t < t1) t1 = t; }\n      if (t0 >= t1) return null;\n    }\n    return [t0, t1];\n  }\n  /* occluders are indexed on a grid of cells: a segment is tested only against the shapes in the cells it covers */\n  const GC = Math.max(3, 5 * S), GX0 = ax - 40 * S, GY0 = ay - 40 * S;\n  const GW = Math.ceil((aw + 80 * S) / GC) + 1, GH = Math.ceil((ah + 80 * S) / GC) + 1;\n  const cells = new Array(GW * GH), big = [], mark = []; let stamp = 0;\n  const cxOf = x => { const i = Math.floor((x - GX0) / GC); return i < 0 ? 0 : i >= GW ? GW - 1 : i; };\n  const cyOf = y => { const i = Math.floor((y - GY0) / GC); return i < 0 ? 0 : i >= GH ? GH - 1 : i; };\n  function cutsFrom(a, b, P, lx0, lx1, ly0, ly1, cut) {\n    if (P.x1 < lx0 || P.x0 > lx1 || P.y1 < ly0 || P.y0 > ly1) return;\n    const iv = inside(a[0], a[1], b[0], b[1], P); if (iv && iv[1] - iv[0] > 1e-6) cut.push(iv);\n  }\n  function intervals(a, b, list, wantInside) {\n    const lx0 = Math.min(a[0], b[0]), lx1 = Math.max(a[0], b[0]), ly0 = Math.min(a[1], b[1]), ly1 = Math.max(a[1], b[1]);\n    const cut = [];\n    if (list === occ) {\n      for (const P of big) cutsFrom(a, b, P, lx0, lx1, ly0, ly1, cut);\n      const i0 = cxOf(lx0), i1 = cxOf(lx1), j0 = cyOf(ly0), j1 = cyOf(ly1); stamp++;\n      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {\n        const c = cells[j * GW + i]; if (!c) continue;\n        for (let k = 0; k < c.length; k++) { const id = c[k]; if (mark[id] === stamp) continue; mark[id] = stamp; cutsFrom(a, b, occ[id], lx0, lx1, ly0, ly1, cut); }\n      }\n    } else for (const P of list) cutsFrom(a, b, P, lx0, lx1, ly0, ly1, cut);\n    if (wantInside) { if (!cut.length) return []; cut.sort((u, v) => u[0] - v[0]); const out = [cut[0].slice()]; for (const c of cut.slice(1)) { const l = out[out.length - 1]; if (c[0] <= l[1]) l[1] = Math.max(l[1], c[1]); else out.push(c.slice()); } return out; }\n    if (!cut.length) return [[0, 1]];\n    cut.sort((u, v) => u[0] - v[0]); const out = []; let t = 0;\n    for (const c of cut) { if (c[0] > t) out.push([t, c[0]]); if (c[1] > t) t = c[1]; if (t >= 1) break; }\n    if (t < 1) out.push([t, 1]); return out;\n  }\n  const occ = [];\n  function block(pts) {\n    const P = mkPoly(pts), id = occ.length; occ.push(P);\n    const i0 = cxOf(P.x0), i1 = cxOf(P.x1), j0 = cyOf(P.y0), j1 = cyOf(P.y1);\n    if ((i1 - i0 + 1) * (j1 - j0 + 1) > 600) { big.push(P); return; }\n    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const k = j * GW + i; (cells[k] || (cells[k] = [])).push(id); }\n  }\n  /* visible parts of segment a\u2192b behind the occluders, written into VT as [t0,t1] pairs (no allocation) */\n  let CT0 = new Float64Array(64), CT1 = new Float64Array(64), VT = new Float64Array(130);\n  function visOcc(ax_, ay_, bx, by) {\n    const lx0 = ax_ < bx ? ax_ : bx, lx1 = ax_ < bx ? bx : ax_, ly0 = ay_ < by ? ay_ : by, ly1 = ay_ < by ? by : ay_;\n    const dx = bx - ax_, dy = by - ay_; let m = 0;\n    const test = P => {\n      if (P.x1 < lx0 || P.x0 > lx1 || P.y1 < ly0 || P.y0 > ly1) return;\n      const X = P.X, Y = P.Y, EX = P.EX, EY = P.EY, n = P.n; let t0 = 0, t1 = 1;\n      for (let e = 0; e < n; e++) {\n        const ex = EX[e], ey = EY[e], c0 = ex * (ay_ - Y[e]) - ey * (ax_ - X[e]), c1 = ex * dy - ey * dx;\n        if (c1 > -1e-12 && c1 < 1e-12) { if (c0 < 0) return; continue; }\n        const t = -c0 / c1; if (c1 > 0) { if (t > t0) t0 = t; } else { if (t < t1) t1 = t; }\n        if (t0 >= t1) return;\n      }\n      if (t1 - t0 > 1e-6) {\n        if (m >= CT0.length) { const a0 = new Float64Array(m * 2), a1 = new Float64Array(m * 2); a0.set(CT0); a1.set(CT1); CT0 = a0; CT1 = a1; }\n        let k = m++; while (k > 0 && CT0[k - 1] > t0) { CT0[k] = CT0[k - 1]; CT1[k] = CT1[k - 1]; k--; }   // insertion sort by t0\n        CT0[k] = t0; CT1[k] = t1;\n      }\n    };\n    for (let q = 0; q < big.length; q++) test(big[q]);\n    const i0 = cxOf(lx0), i1 = cxOf(lx1), j0 = cyOf(ly0), j1 = cyOf(ly1); stamp++;\n    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {\n      const c = cells[j * GW + i]; if (!c) continue;\n      for (let k = 0; k < c.length; k++) { const id = c[k]; if (mark[id] === stamp) continue; mark[id] = stamp; test(occ[id]); }\n    }\n    if (VT.length < 2 * m + 2) VT = new Float64Array(2 * m + 2);\n    if (!m) { VT[0] = 0; VT[1] = 1; return 1; }\n    let nv = 0, t = 0;\n    for (let k = 0; k < m; k++) { if (CT0[k] > t) { VT[nv++] = t; VT[nv++] = CT0[k]; } if (CT1[k] > t) t = CT1[k]; if (t >= 1) break; }\n    if (t < 1) { VT[nv++] = t; VT[nv++] = 1; }\n    return nv >> 1;\n  }\n  function emit(layer, path) {\n    let cur = null;\n    for (let i = 0; i < path.length - 1; i++) {\n      const a = path[i], b = path[i + 1], ax_ = a[0], ay_ = a[1], dx = b[0] - ax_, dy = b[1] - ay_;\n      const nv = visOcc(ax_, ay_, b[0], b[1]);\n      for (let v = 0; v < nv; v++) {\n        const t0 = VT[2 * v], t1 = VT[2 * v + 1];\n        const pb = [ax_ + dx * t1, ay_ + dy * t1];\n        if (cur && t0 < 1e-9) cur.push(pb); else { if (cur && cur.length > 1) ctx.add(layer, cur); cur = [[ax_ + dx * t0, ay_ + dy * t0], pb]; }\n        if (t1 < 1 - 1e-9) { if (cur.length > 1) ctx.add(layer, cur); cur = null; }\n      }\n      if (!nv && cur) { if (cur.length > 1) ctx.add(layer, cur); cur = null; }\n    }\n    if (cur && cur.length > 1) ctx.add(layer, cur);\n  }\n  function emitIn(layer, path, regions) {\n    for (let i = 0; i < path.length - 1; i++) { const a = path[i], b = path[i + 1];\n      for (const [t0, t1] of intervals(a, b, regions, true)) emit(layer, [[a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1]]); }\n  }\n  /* is a point already hidden by something drawn in front? */\n  function covered(x, y) {\n    const c = cells[cyOf(y) * GW + cxOf(x)];\n    const test = P => { if (x < P.x0 || x > P.x1 || y < P.y0 || y > P.y1) return false; for (let i = 0; i < P.n; i++) if (P.EX[i] * (y - P.Y[i]) - P.EY[i] * (x - P.X[i]) < 0) return false; return true; };\n    if (c) for (let k = 0; k < c.length; k++) if (test(occ[c[k]])) return true;\n    for (const P of big) if (test(P)) return true;\n    return false;\n  }\n  /* a shape whose corners, edge midpoints and centre are all hidden is skipped altogether */\n  function hiddenPoly(pts) {\n    let mx = 0, my = 0; for (const q of pts) { mx += q[0]; my += q[1]; } mx /= pts.length; my /= pts.length;\n    if (!covered(mx, my)) return false;\n    for (let i = 0; i < pts.length; i++) { const q = pts[i], r = pts[(i + 1) % pts.length]; if (!covered(q[0], q[1]) || !covered((q[0] + r[0]) / 2, (q[1] + r[1]) / 2)) return false; }\n    return true;\n  }\n  /* a disk occluder: 12 sides, just outside the drawn outline (nothing behind can show through) */\n  function blockDisk(cx, cy, r, sy = 1) { const k = 1 / Math.cos(Math.PI / 12), q = []; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; q.push([cx + r * k * Math.cos(a), cy + r * k * sy * Math.sin(a)]); } block(q); }\n  const hatch = (layer, poly, ang, sp) => { for (const s of lib.hatchPolygon(poly, ang, sp)) emit(layer, s); };\n  const outline = (layer, poly) => emit(layer, poly.concat([poly[0]]));\n  const R = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];\n  const disk = (cx, cy, r, n = 24, sy = 1) => { const q = []; for (let i = 0; i < n; i++) { const a = i / n * TAU; q.push([cx + r * Math.cos(a), cy + r * sy * Math.sin(a)]); } return q; };\n  /* convex strips under a curve (for occluding everything below a ridge) */\n  function blockBelow(curve, bottom) { for (let i = 0; i + 1 < curve.length; i++) block([curve[i], curve[i + 1], [curve[i + 1][0], bottom], [curve[i][0], bottom]]); }\n  /* horizon buffer: lines are visible only above everything drawn in front */\n  function horizon(step) {\n    const n = Math.ceil(aw / step) + 3, a = new Float64Array(n).fill(Infinity);\n    const idx = x => Math.round((x - ax) / step);\n    return {\n      step, xs: Array.from({ length: n }, (_, i) => ax + i * step),\n      vis(i, y) { return i >= 0 && i < n && y < a[i] - 0.05; },\n      up(i, y) { if (i >= 0 && i < n && y < a[i]) a[i] = y; },\n      at(x) { const i = idx(x); return i >= 0 && i < n ? a[i] : Infinity; },\n      upX(x, y) { const i = idx(x); if (i >= 0 && i < n && y < a[i]) a[i] = y; }\n    };\n  }\n  /* draw a sampled row (y per buffer column) with per-point colour, visible parts only; then raise the horizon */\n  function horizonRow(H, ys, colourAt, keepAt) {\n    let cur = null, curL = -1;\n    const flush = () => { if (cur && cur.length > 1) emit(curL, cur); cur = null; };\n    for (let i = 0; i < ys.length; i++) {\n      const y = ys[i], x = H.xs[i];\n      if (!isFinite(y)) { flush(); continue; }\n      const v = H.vis(i, y) && (!keepAt || keepAt(i));\n      if (v) { const c = colourAt(i); if (cur && c !== curL) { cur.push([x, y]); flush(); } if (!cur) { cur = (i > 0 && isFinite(ys[i - 1]) && H.vis(i - 1, ys[i - 1])) ? [[H.xs[i - 1], ys[i - 1]]] : []; curL = c; } cur.push([x, y]); }\n      else flush();\n    }\n    flush();\n    for (let i = 0; i < ys.length; i++) if (isFinite(ys[i])) H.up(i, ys[i]);\n  }\n  function sun(layer, cx, cy, r, bands) {\n    for (let rr = r; rr > 0.8; rr -= 1.3) emit(layer, disk(cx, cy, rr, Math.max(24, Math.round(rr * 2))).concat([[cx + rr, cy]]));\n    if (bands) for (let k = 1; k <= 5; k++) { const yy = cy + r * (0.15 + k * 0.15), hw = Math.sqrt(Math.max(0, r * r - (yy - cy) ** 2)); if (hw > 1) emit(L(bands), [[cx - hw, yy], [cx + hw, yy]]); }\n    block(disk(cx, cy, r + 0.5, 32));\n  }\n  function ridged(x, y, oct, warp) {\n    const wx = warp * noise.fbm(x + 3.1, y - 1.7, 2), wy = warp * noise.fbm(x - 5.3, y + 2.9, 2);\n    let s = 0, a = 0.5, f = 1, prev = 1, n = 0;\n    for (let o = 0; o < oct; o++) { let r = 1 - Math.abs(noise.n2((x + wx) * f, (y + wy) * f)); r *= r; s += r * a * prev; n += a; prev = clamp(r * 1.6, 0, 1); a *= 0.5; f *= 2.03; }\n    return s / n;\n  }\n\n  /* ---------- colour schemes: one is picked per image (roles: ink, body, shade, window, accent, band, green, sky) ---------- */\n  const PAL = [\n    { n: 'mauve dusk', i: ['#3b2a33', '#7d7064', '#6b5d66', '#4f8088', '#c1442e', '#3f8a55', '#7f9a44', '#9c7f8f'] },\n    { n: 'teal slab', i: ['#1f2d3a', '#8a7f70', '#3d5866', '#34507a', '#e2502a', '#b8322a', '#5f8a3a', '#3d8a8c'] },\n    { n: 'blueprint', i: ['#22344d', '#5f7287', '#4f6377', '#2c3e57', '#c1442e', '#3b6e65', '#5d7f5a', '#8aa0b4'] },\n    { n: 'ink', i: ['#111111', '#2b2b2b', '#4a4a4a', '#1c1c1c', '#000000', '#3a3a3a', '#2b2b2b', '#777777'] },\n    { n: 'pop blue orange', i: ['#123a8a', '#1f5fd1', '#123a8a', '#ff6a13', '#ff6a13', '#1f5fd1', '#2a7a3b', '#1f5fd1'] },\n    { n: 'watercolour rust', i: ['#3a2a24', '#7d7368', '#3b5f9e', '#2d2a2a', '#9b3a22', '#2f6f5e', '#5f7f3a', '#8a9fb4'] },\n    { n: 'sepia', i: ['#3b2b1d', '#7a5a3a', '#8c6a43', '#4b3a2a', '#a5482b', '#6b6b3a', '#6f7a34', '#a98d66'] },\n    { n: 'riso', i: ['#1d1d1b', '#0078bf', '#765ba7', '#00a95c', '#f15060', '#ff6c2f', '#00a95c', '#e94e77'] },\n    { n: 'graphite', i: ['#1a1a1a', '#4d4d4d', '#6e6e6e', '#2f4f6f', '#d1462f', '#3a3a3a', '#55703a', '#9a9a9a'] },\n    { n: 'terracotta', i: ['#2e2420', '#a0522d', '#7a4a3a', '#3b5b6e', '#d9822b', '#4f7a4a', '#6b8e3a', '#c9a27e'] },\n    { n: 'pastel modern', i: ['#3a3a48', '#8f9bb3', '#a87f8d', '#5d7fa3', '#e07a5f', '#5e9a7f', '#86a866', '#a99fc6'] },\n    { n: 'forest poster', i: ['#0f3d2a', '#1d1d1d', '#2f5d48', '#111111', '#c9302c', '#1d6b4a', '#3f7d3a', '#5a8f78'] },\n    { n: 'brick', i: ['#2a2220', '#8c3b2e', '#5c4a42', '#33465a', '#d4a02a', '#2f5f73', '#5e7d3c', '#a3897a'] },\n    { n: 'cyan magenta', i: ['#1b1b2f', '#00838f', '#5d4a8f', '#1b1b2f', '#d81b60', '#00897b', '#558b2f', '#7986cb'] }\n  ];\n  const pal = rng.chance(p.schemes) ? PAL[rng.int(1, PAL.length - 1)] : PAL[0];\n  if (ctx.setInks) ctx.setInks(pal.i, '#ffffff');   // plotter output: always white paper\n  const INK = L(0), BODY = L(1), SHADE = L(2), WIN = L(3), ACC = L(4), BAND = L(5), VEG = L(6), SKY = L(7);\n  const ACCENTS = [ACC, BAND, WIN, SHADE, BODY];\n  /* ---------- the street: one building or a chain of buildings ---------- */\n  const typeW = [['capsule', p.wCapsule], ['slab', p.wSlab], ['terrace', p.wTerrace], ['bar', p.wBar], ['porthole', p.wPorthole]];\n  const pickType = () => { let t = typeW.reduce((a, b) => a + b[1], 0) * rng.next(); for (const [k, w] of typeW) { t -= w; if (t <= 0) return k; } return 'capsule'; };\n  const BASES = ['podium', 'plinth', 'arcade', 'stilts', 'glass', 'steps', 'colorbox', 'none'];\n  const baseH = { podium: 4.2, plinth: 1.2, arcade: 2.6, stilts: 3, glass: 2.2, steps: 1, colorbox: 5.6, none: 0 }, baseOver = { podium: 0.6, plinth: 0.3, arcade: 0.2, stilts: 0, glass: 0.1, steps: 0.5, colorbox: 0.4, none: 0 };\n  const chain = rng.chance(p.chain), nB = chain ? rng.int(2, Math.max(2, Math.round(p.maxBuildings))) : 1;\n  const B = [];\n  for (let i = 0; i < nB; i++) {\n    const type = i === 0 && !chain ? pickType() : pickType(), sh = chain ? rng.range(0.45, 1) : 1, b = { type, crowns: [] };\n    b.base = rng.chance(p.baseVariety) ? rng.pick(BASES) : (type === 'slab' ? 'colorbox' : 'podium');\n    if (type === 'capsule') {\n      b.nT = rng.int(1, Math.max(1, Math.round(p.cores))); b.wl = Math.min(2, Math.round(p.wings * rng.range(0.5, 1.4))); b.wr = Math.max(chain ? 0 : 1, Math.min(2, Math.round(p.wings * rng.range(0.5, 1.4))));\n      b.C = b.wl + 2 * b.nT + b.wr; b.R = Math.max(4, Math.round(p.rows * sh * rng.range(0.8, 1.1))); b.w = b.C; b.h = b.R + 5 * p.crown;\n    } else if (type === 'slab') { b.w = rng.int(6, 10); b.R = Math.max(5, Math.round(p.rows * 1.3 * sh * rng.range(0.7, 1.1))); b.h = b.R + 1.6; }\n    else if (type === 'terrace') { b.w = rng.int(7, 12); b.R = rng.int(3, 6); b.h = b.R * 1.3 + 1; }\n    else if (type === 'bar') { b.w = rng.int(6, 11); b.R = rng.int(2, 5); b.h = b.R + 2.5 * p.crown; }\n    else { b.w = rng.int(4, 7); b.R = Math.max(5, Math.round(p.rows * sh * rng.range(0.8, 1.2))); b.h = b.R + 4 * p.crown; }   // porthole slab tower\n    b.hb = baseH[b.base]; b.ov = baseOver[b.base]; b.dz = chain ? rng.range(0, 0.9) * p.stagger : 0;\n    b.gap = i < nB - 1 ? (rng.chance(0.4) ? 0 : rng.range(0.4, 1.6)) : 0;\n    B.push(b);\n  }\n  // a long street would leave the sky empty: let the tall types grow until the page is used\n  const hOf = b => b.type === 'capsule' ? b.R + 5 * p.crown : b.type === 'slab' ? b.R + 1.6 : b.type === 'porthole' ? b.R + 4 * p.crown : b.h;\n  { const W0 = B.reduce((a, b) => a + b.w + 2 * b.ov + b.gap, 0) + 2.6 * p.depth + 1.5, H0 = Math.max(...B.map(b => b.h + b.hb)) + 3.4 + 2.6 * p.depth, want = W0 * (ah / aw) * 0.82;\n    if (H0 < want) { const f = Math.min(1.9, (want - 3.4) / (H0 - 3.4)); for (const b of B) if (b.type === 'capsule' || b.type === 'slab' || b.type === 'porthole') { b.R = Math.round(b.R * f * rng.range(0.85, 1)); b.h = hOf(b); } } }\n  const dir = rng.chance(0.5) ? 1 : -1, K = p.depth, ox = dir * Math.cos(0.7) * K, oy = -Math.sin(0.7) * K;\n  const Wm = B.reduce((a, b) => a + b.w + 2 * b.ov + b.gap, 0) + 2.6 * K + 1.5, Hm = Math.max(...B.map(b => b.h + b.hb)) + 2.2 + 1.2 + 2.6 * K;\n  const m = Math.min(aw * 0.92 / Wm, ah * 0.9 / Hm), free = ah - Hm * m;\n  const groundY = area.y1 - 1.7 * m - free * 0.35;\n  let cursor = ax + (aw - (Wm - 1.5) * m) / 2 - (dir > 0 ? 0 : -2.6 * K * m) * 0.5 - (dir > 0 ? 1.3 * K * m : 0);\n  for (const b of B) { b.x0 = cursor + b.ov * m; b.x1 = b.x0 + b.w * m; b.yb = groundY - b.hb * m; cursor = b.x1 + b.ov * m + b.gap * m; }\n  let DZ = 0;\n  const P3 = (x, y, d) => [x + (d + DZ) * m * ox, y + (d + DZ) * m * oy];\n  function boxFaces(x0, y0, x1, y1, d0, d1) {\n    const xs = dir > 0 ? x1 : x0;\n    return { front: [P3(x0, y0, d0), P3(x1, y0, d0), P3(x1, y1, d0), P3(x0, y1, d0)], side: [P3(xs, y0, d0), P3(xs, y0, d1), P3(xs, y1, d1), P3(xs, y1, d0)], top: [P3(x0, y0, d0), P3(x1, y0, d0), P3(x1, y0, d1), P3(x0, y0, d1)] };\n  }\n  const sideSp = Math.max(0.55, 0.75 * S), topSp = Math.max(1, 1.8 * S);\n  function sides(f, layer, topHatch) {\n    if (K <= 0.02) return;\n    outline(layer, f.side); hatch(SHADE, f.side, 90 + dir * 35, sideSp); block(f.side);\n    outline(layer, f.top); if (topHatch) hatch(SHADE, f.top, 0, topSp); block(f.top);\n  }\n  function solidBox(x0, y0, x1, y1, d0, d1, layer, frontHatch) { const f = boxFaces(x0, y0, x1, y1, d0, d1); outline(layer, f.front); if (frontHatch) hatch(frontHatch[0], f.front, frontHatch[1], frontHatch[2]); block(f.front); sides(f, layer, true); return f; }\n  /* ---------- nearest: street furniture ---------- */\n  const xL = B[0].x0 - B[0].ov * m, xR = B[B.length - 1].x1 + B[B.length - 1].ov * m;\n  if (rng.chance(p.lamps)) for (let x = xL; x < xR; x += m * rng.range(2.5, 4)) { const h = 2.6 * m, arm = 0.5 * m * dir;\n    emit(INK, [[x, groundY], [x, groundY - h], [x + arm, groundY - h]]); const g = disk(x + arm, groundY - h + 0.12 * m, 0.12 * m, 12); outline(WIN, g); hatch(WIN, g, 0, 0.5); block(g); }\n  /* ---------- skybridges between neighbours (in front of the side faces) ---------- */\n  for (let i = 0; i < B.length - 1; i++) { const a = B[i], c = B[i + 1]; if (a.gap < 0.3 || !rng.chance(p.bridges)) continue;\n    const hTop = Math.min(a.yb - a.R * m * 0.3, c.yb - c.R * m * 0.3), y0 = hTop - rng.range(0, 0.4) * Math.min(a.R, c.R) * m, y1 = y0 + 0.8 * m; DZ = Math.max(a.dz, c.dz);\n    const f = solidBox(a.x1, y0, c.x0, y1, 0.7, 1.6, BODY, null); const n = Math.max(1, Math.round((c.x0 - a.x1) / (0.6 * m)));\n    for (let k = 0; k < n; k++) { const x = a.x1 + (c.x0 - a.x1) * (k + 0.5) / n, rr = 0.22 * m; const w = disk(...P3(x, (y0 + y1) / 2, 0.7), rr, 16); outline(WIN, w); } DZ = 0; }\n  /* ---------- foundations ---------- */\n  function foundationFront(b) {\n    const x0 = b.x0 - b.ov * m, x1 = b.x1 + b.ov * m, yt = b.yb, yg = groundY, H = yg - yt;\n    if (b.base === 'none') return;\n    if (b.base === 'podium') {\n      const podH = 2.4 * m, pBot = yt + podH, yW0 = yt + 0.45 * m, yW1 = yW0 + 0.75 * m, yS0 = yW1 + 0.12 * m, yS1 = yS0 + 0.32 * m, band = rng.pick([BAND, ACC, WIN]);\n      const mull = Math.max(4, Math.round((x1 - x0) / (0.62 * m)));\n      for (let i = 1; i < mull; i++) { const x = x0 + 0.2 * m + (x1 - x0 - 0.4 * m) * i / mull; emit(INK, [P3(x, yW0, 0), P3(x, yW1, 0)]); }\n      const rib = [P3(x0 + 0.2 * m, yW0, 0), P3(x1 - 0.2 * m, yW0, 0), P3(x1 - 0.2 * m, yW1, 0), P3(x0 + 0.2 * m, yW1, 0)]; outline(INK, rib); hatch(WIN, rib, 90 + dir * 60, Math.max(1.2, 2.2 * S));\n      const st = [P3(x0, yS0, 0), P3(x1, yS0, 0), P3(x1, yS1, 0), P3(x0, yS1, 0)]; outline(band, st); hatch(band, st, 0, Math.max(0.5, 0.6 * S));\n      solidBox(x0, yt, x1, pBot, 0, 3, BODY, null);\n      pilotis(x0, x1, pBot, yg, 0.4);\n    } else if (b.base === 'plinth') {\n      const f = boxFaces(x0, yt, x1, yg, 0, 2.6);\n      for (let y = yt + 0.3 * m, k = 0; y < yg - 0.05 * m; y += 0.3 * m, k++) { emit(INK, [P3(x0, y, 0), P3(x1, y, 0)]); for (let x = x0 + (k % 2 ? 0.35 : 0.7) * m; x < x1; x += 0.7 * m) emit(INK, [P3(x, y, 0), P3(x, Math.min(yg, y + 0.3 * m), 0)]); }\n      const dx = (b.x0 + b.x1) / 2; for (let k = 0; k < 2; k++) emit(INK, [P3(dx - 0.6 * m, yg - 0.15 * m * (k + 1), -0.3 + k * 0.15), P3(dx + 0.6 * m, yg - 0.15 * m * (k + 1), -0.3 + k * 0.15)]);\n      outline(BODY, f.front); if (rng.chance(0.4)) hatch(SHADE, f.front, 45, Math.max(1.4, 2.4 * S)); block(f.front); sides(f, BODY, true);\n    } else if (b.base === 'arcade') {\n      const n = Math.max(3, Math.round((x1 - x0) / (1.3 * m))), wA = (x1 - x0) / n, f = boxFaces(x0, yt, x1, yg, 0, 2.4);\n      for (let i = 0; i < n; i++) { const cx = x0 + wA * (i + 0.5), r = wA * 0.33, ya = yt + 0.6 * m + r, q = [P3(cx - r, yg, 0)];\n        for (let k = 0; k <= 12; k++) { const a = Math.PI + Math.PI * k / 12; q.push(P3(cx + r * Math.cos(a), ya + r * Math.sin(a), 0)); } q.push(P3(cx + r, yg, 0));\n        outline(INK, q); hatch(INK, q, 90, Math.max(0.7, 1 * S)); block(q); }\n      emit(INK, [P3(x0, yt + 0.35 * m, 0), P3(x1, yt + 0.35 * m, 0)]);\n      outline(BODY, f.front); block(f.front); sides(f, BODY, true);\n    } else if (b.base === 'stilts') {\n      pilotis(b.x0, b.x1, yt, yg, 0.3, true);\n      const v = [P3(b.x0 + 0.5 * m, yt, 1.6), P3(b.x1 - 0.5 * m, yt, 1.6), P3(b.x1 - 0.5 * m, yg, 1.6), P3(b.x0 + 0.5 * m, yg, 1.6)]; hatch(INK, v, 90, Math.max(0.8, 1.2 * S)); outline(INK, v); block(v);\n    } else if (b.base === 'glass') {\n      const f = boxFaces(x0, yt, x1, yg, 0, 2.4), n = Math.max(4, Math.round((x1 - x0) / (0.7 * m)));\n      for (let i = 1; i < n; i++) { const x = x0 + (x1 - x0) * i / n; emit(INK, [P3(x, yt + 0.25 * m, 0), P3(x, yg, 0)]); }\n      emit(INK, [P3(x0, yt + 0.8 * m, 0), P3(x1, yt + 0.8 * m, 0)]); hatch(WIN, f.front, 90 + 55 * dir, Math.max(1.5, 2.8 * S));\n      const dx = x0 + (x1 - x0) * rng.range(0.3, 0.7), dq = [P3(dx - 0.4 * m, yt + 0.9 * m, 0), P3(dx + 0.4 * m, yt + 0.9 * m, 0), P3(dx + 0.4 * m, yg, 0), P3(dx - 0.4 * m, yg, 0)]; outline(INK, dq); emit(INK, [P3(dx, yt + 0.9 * m, 0), P3(dx, yg, 0)]);\n      outline(BODY, f.front); block(f.front); sides(f, BODY, true);\n    } else if (b.base === 'steps') {\n      const n = rng.int(3, 5);\n      for (let k = n - 1; k >= 0; k--) { const ins = (n - 1 - k) * 0.25 * m, y0 = yg - H * (k + 1) / n, y1 = yg - H * k / n; solidBox(x0 + ins, y0, x1 - ins, y1, -0.3 * k, 2.6, INK, null); }\n    } else if (b.base === 'colorbox') {\n      const pil = 1.8 * m, yB = yg - pil, col = rng.pick([ACC, BAND, BODY, WIN]), fl = rng.int(2, 4), fh = (yB - yt) / fl, nx = Math.max(3, Math.round((x1 - x0) / (1.1 * m)));\n      for (let r = 0; r < fl; r++) for (let c = 0; c < nx; c++) {\n        const cx = x0 + (x1 - x0) * (c + 0.5) / nx, wy0 = yt + r * fh + fh * 0.18, wy1 = yt + (r + 1) * fh - fh * 0.2, hw = (x1 - x0) / nx * 0.22;\n        const w = [P3(cx - hw, wy0, 0), P3(cx + hw, wy0, 0), P3(cx + hw, wy1, 0), P3(cx - hw, wy1, 0)]; outline(INK, w);\n        for (let k = 1; k < 4; k++) emit(WIN, [P3(cx - hw + 2 * hw * k / 4, wy0, 0), P3(cx - hw + 2 * hw * k / 4, wy1, 0)]);\n        emit(INK, [P3(cx - hw * 1.1, wy1 - fh * 0.18, -0.15), P3(cx + hw * 1.1, wy1 - fh * 0.18, -0.15)]); block(w);\n      }\n      for (let r = 1; r < fl; r++) emit(col, [P3(x0, yt + r * fh, 0), P3(x1, yt + r * fh, 0)]);\n      for (let c = 1; c < Math.round(nx / 2); c++) { const x = x0 + (x1 - x0) * c / Math.round(nx / 2); emit(col, [P3(x, yt, 0), P3(x, yB, 0)]); }\n      const f = boxFaces(x0, yt, x1, yB, 0, 2.8); outline(col, f.front); hatch(col, f.front, rng.pick([0, 90, 45]), Math.max(0.55, rng.range(0.6, 1.1) * S)); block(f.front); sides(f, col, true);\n      pilotis(x0 + 0.2 * m, x1 - 0.2 * m, yB, yg, 0.5);\n    }\n  }\n  function pilotis(x0, x1, yt, yg, d, tall) {\n    const n = Math.max(3, Math.round((x1 - x0) / ((tall ? 1.4 : 1.6) * m)));\n    for (let i = 0; i <= n; i++) { const x = x0 + 0.3 * m + (x1 - x0 - 0.6 * m) * i / n, w = (tall ? 0.16 : 0.13) * m;\n      const f = boxFaces(x - w, yt, x + w, yg, d, d + 0.3); outline(INK, f.front); hatch(INK, f.front, 90, Math.max(0.6, 0.9 * S)); block(f.front); if (K > 0.02) { outline(INK, f.side); block(f.side); } }\n    if (!tall) { const g = [P3(x0 + 0.4 * m, yt, 1.4), P3(x1 - 0.4 * m, yt, 1.4), P3(x1 - 0.4 * m, yg, 1.4), P3(x0 + 0.4 * m, yg, 1.4)];\n      for (let i = 0; i <= 2 * n; i++) { const x = x0 + 0.4 * m + (x1 - x0 - 0.8 * m) * i / (2 * n); emit(INK, [P3(x, yt, 1.4), P3(x, yg, 1.4)]); }\n      const ex = x0 + (x1 - x0) * rng.range(0.3, 0.7), dq = [P3(ex - 0.45 * m, yt + 0.35 * m, 1.2), P3(ex + 0.45 * m, yt + 0.35 * m, 1.2), P3(ex + 0.45 * m, yg, 1.2), P3(ex - 0.45 * m, yg, 1.2)];\n      outline(INK, dq); emit(INK, [dq[0], dq[2]]); emit(INK, [dq[1], dq[3]]); block(dq);\n      hatch(INK, g, 90, Math.max(1.4, 2.6 * S)); outline(INK, g); block(g); }\n  }\n  /* ---------- crowns ---------- */\n  function crown(kind, xc, wf, yb, yTop, d0, d1, col) {\n    const xl = xc - wf / 2, xr = xc + wf / 2;\n    if (kind === 'fin') {\n      const slant = (yb - yTop) * rng.range(0.12, 0.3) * (rng.chance(0.75) ? 1 : -1), yl = yTop + Math.max(0, slant), yr = yTop + Math.max(0, -slant);\n      const fr = [P3(xl, yb, d0), P3(xr, yb, d0), P3(xr, yr, d0), P3(xl, yl, d0)];\n      antenna(yl < yr ? xl + wf * 0.3 : xr - wf * 0.3, Math.min(yl, yr), d0 + 0.3);\n      outline(col, fr); hatch(col, fr, 90, Math.max(0.6, 0.85 * S)); if (rng.chance(0.5)) for (let i = 1; i < 4; i++) { const yy = yb - (yb - Math.max(yl, yr)) * i / 4; emit(col, [P3(xl, yy, d0), P3(xr, yy, d0)]); }\n      block(fr);\n      if (K > 0.02) { const xs = dir > 0 ? xr : xl, ys = dir > 0 ? yr : yl, sd = [P3(xs, yb, d0), P3(xs, yb, d1), P3(xs, ys, d1), P3(xs, ys, d0)]; outline(col, sd); hatch(col, sd, 90 + dir * 35, Math.max(0.5, 0.6 * S)); block(sd);\n        const rf = [P3(xl, yl, d0), P3(xr, yr, d0), P3(xr, yr, d1), P3(xl, yl, d1)]; outline(col, rf); block(rf); }\n    } else if (kind === 'gable') {\n      const ye = yTop + wf * 0.55, fr = [P3(xl, yb, d0), P3(xr, yb, d0), P3(xr, ye, d0), P3(xc, yTop, d0), P3(xl, ye, d0)];\n      antenna(xc, yTop, d0 + 0.2);\n      outline(col, fr); hatch(col, fr, 90, Math.max(0.6, 0.85 * S)); block(fr);\n      if (K > 0.02) { const xs = dir > 0 ? xr : xl, sd = [P3(xs, yb, d0), P3(xs, yb, d1), P3(xs, ye, d1), P3(xs, ye, d0)]; outline(col, sd); hatch(col, sd, 90 + dir * 35, Math.max(0.5, 0.6 * S)); block(sd);\n        const rf = [P3(xc, yTop, d0), P3(xs, ye, d0), P3(xs, ye, d1), P3(xc, yTop, d1)]; outline(col, rf); hatch(col, rf, dir > 0 ? 30 : 150, Math.max(0.8, 1.2 * S)); block(rf); }\n    } else if (kind === 'tank') {\n      const [cx, cyb] = P3(xc, yb, (d0 + d1) / 2), [, cyt] = P3(xc, yTop, (d0 + d1) / 2), rx = wf / 2, ry = rx * 0.32, q = [];\n      for (let k = 0; k <= 16; k++) { const a = Math.PI * k / 16; q.push([cx + rx * Math.cos(a), cyb + ry * Math.sin(a)]); }\n      for (let k = 0; k <= 16; k++) { const a = Math.PI + Math.PI * k / 16; q.push([cx + rx * Math.cos(a), cyt + ry * Math.sin(a)]); }\n      const top = disk(cx, cyt, rx, 28, 0.32); outline(col, top); block(top);\n      for (let k = 1; k < 8; k++) { const xx = cx - rx + 2 * rx * k / 8; emit(col, [[xx, cyt + ry * Math.sqrt(1 - ((xx - cx) / rx) ** 2)], [xx, cyb + ry * Math.sqrt(1 - ((xx - cx) / rx) ** 2)]]); }\n      for (const t of [0.3, 0.7]) { const y = cyt + (cyb - cyt) * t, band = []; for (let k = 0; k <= 16; k++) { const a = Math.PI * k / 16; band.push([cx + rx * Math.cos(a), y + ry * Math.sin(a)]); } emit(col, band); }\n      outline(col, q); hatch(SHADE, q.filter(v => v[0] >= cx - 1e-9), 90 + 30 * dir, Math.max(0.9, 1.4 * S)); block(q);\n    } else if (kind === 'box') {\n      const f = boxFaces(xl, yTop, xr, yb, d0, d1); outline(col, f.front); for (let y = yTop + 0.18 * m; y < yb - 0.05 * m; y += 0.18 * m) emit(col, [P3(xl + 0.1 * m, y, d0), P3(xr - 0.1 * m, y, d0)]); block(f.front); sides(f, col, true);\n    }\n  }\n  function antenna(x, y, d) { if (!rng.chance(0.5)) return; const h = m * rng.range(0.5, 0.9); emit(INK, [P3(x, y + 0.1 * m, d), P3(x, y - h, d)]); for (let i = 0; i < 3; i++) { const yy = y - h * (0.45 + i * 0.2); emit(INK, [P3(x - 0.22 * m, yy, d), P3(x + 0.22 * m, yy, d)]); } }\n  const crownKinds = () => rng.pick(['fin', 'fin', 'fin', 'gable', 'gable', 'tank', 'box']);\n  const plate = (x0, top, x1, bot) => { const q = [P3(x0, top, 2), P3(x1, top, 2), P3(x1, bot, 2), P3(x0, bot, 2)]; hatch(INK, q, 90, Math.max(0.55, 0.7 * S)); block(q); };\n  const winTypes = ['ring', 'ring', 'plain', 'dark', 'blind', 'split'];\n  function porthole(qx, qy, rw, type) {\n    const ring = disk(qx, qy, rw, 30); outline(WIN, ring);\n    if (type === 'ring') { const inner = disk(qx, qy, rw * 0.78, 26); outline(WIN, inner); hatch(WIN, inner, 45, Math.max(0.9, 1.4 * S)); }\n    else if (type === 'dark') hatch(INK, ring, 45, Math.max(0.5, 0.6 * S));\n    else if (type === 'blind') { for (let i = 1; i <= 4; i++) { const yy = qy - rw + rw * 0.32 * i, hw = Math.sqrt(Math.max(0, rw * rw - (yy - qy) ** 2)); emit(WIN, [[qx - hw, yy], [qx + hw, yy]]); } }\n    else if (type === 'split') { emit(WIN, [[qx, qy - rw], [qx, qy + rw]]); hatch(WIN, ring.filter(q => q[0] <= qx + 1e-9), 90, Math.max(0.9, 1.3 * S)); }\n    block(ring);\n  }\n  /* ---------- building types ---------- */\n  function capsuleTower(b, rowsOverride) {\n    const C = b.C, nT = b.nT, wl = b.wl, wr = b.wr, R = rowsOverride || b.R, gap = 0.07 * m, jit = () => rng.range(-1, 1) * 0.22 * p.jitter;\n    const colX = c => b.x0 + c * m, rowY = r => b.yb - r * m;\n    const TT = []; for (let t = 0; t < nT; t++) TT.push(R - rng.int(0, Math.min(3, R - 2)));\n    const colTop = [], colBot = [];\n    for (let t = 0; t < nT; t++) { const a = wl + 2 * t, st = rng.chance(0.4) ? rng.pick([-1, 1]) : 0; colTop[a] = TT[t] + (st < 0 ? -1 : 0); colTop[a + 1] = TT[t] + (st > 0 ? 1 : 0); colBot[a] = colBot[a + 1] = 0; }\n    const wlTop = TT[0] - rng.int(0, 2), wrTop = TT[nT - 1] - rng.int(-1, 2), wlBot = rng.int(0, 2), wrBot = rng.int(0, 2);\n    const caps = [], wingRows = { L: new Set(), R: new Set() };\n    for (let c = wl; c < wl + 2 * nT; c++) for (let r = colBot[c]; r < colTop[c]; r++) if (!rng.chance(p.missing * 0.35)) caps.push({ x0: colX(c), x1: colX(c + 1), r, d: 0.95 + jit(), win: true });\n    for (const [side, c0, w, bot, top] of [['L', 0, wl, wlBot, wlTop], ['R', C - wr, wr, wrBot, wrTop]]) {\n      if (!w) continue;\n      for (let r = bot; r < top; r++) { const n0 = caps.length;\n        if (rng.chance(p.sideCaps)) { const ext = rng.chance(0.5) ? rng.range(0.1, 0.45) * m : 0; caps.push({ x0: colX(c0) - (side === 'L' ? ext : 0), x1: colX(c0 + w) + (side === 'R' ? ext : 0), r, d: 0.55 + jit(), sideways: true }); }\n        else for (let c = c0; c < c0 + w; c++) if (!rng.chance(p.missing)) caps.push({ x0: colX(c), x1: colX(c + 1), r, d: 1.05 + jit(), win: rng.chance(0.85) });\n        if (caps.length > n0) wingRows[side].add(r); }\n    }\n    caps.sort((a, c) => a.d - c.d);\n    const capCol = rng.chance(0.25) ? rng.pick([BODY, WIN, SHADE]) : BODY, wts = rng.shuffle(winTypes.slice()).slice(0, rng.int(2, 5));\n    for (const k of caps) {\n      const y1 = rowY(k.r), X0 = k.x0 + gap, X1 = k.x1 - gap, Y0 = y1 - m + gap, Y1 = y1 - gap, d = k.d, f = boxFaces(X0, Y0, X1, Y1, d, 2);\n      if (k.win) { const [qx, qy] = P3((X0 + X1) / 2, (Y0 + Y1) / 2, d); porthole(qx, qy, m * p.windowSize, rng.pick(wts)); }\n      else if (k.sideways) { const nP = Math.max(2, Math.round((X1 - X0) / (0.5 * m))); for (let i = 1; i < nP; i++) { const x = X0 + (X1 - X0) * i / nP; emit(capCol, [P3(x, Y0 + 0.08 * m, d), P3(x, Y1 - 0.08 * m, d)]); }\n        if (rng.chance(0.35)) { const wx = rng.range(X0 + 0.2 * m, X1 - 0.5 * m), sq = [P3(wx, Y0 + 0.25 * m, d), P3(wx + 0.3 * m, Y0 + 0.25 * m, d), P3(wx + 0.3 * m, Y0 + 0.55 * m, d), P3(wx, Y0 + 0.55 * m, d)]; outline(WIN, sq); hatch(WIN, sq, 45, Math.max(0.8, S)); block(sq); } }\n      outline(capCol, f.front); if (rng.chance(p.tone)) hatch(SHADE, f.front, dir > 0 ? 45 : 135, Math.max(1, rng.range(1.4, 2.6) * S)); block(f.front);\n      if (K > 0.02) { outline(capCol, f.side); hatch(SHADE, f.side, 90 + dir * 35, sideSp); block(f.side); outline(capCol, f.top); block(f.top); }\n    }\n    // crowns: any number from none to one per core, each its own shape and colour\n    const nC = rng.chance(0.12) ? 0 : rng.int(1, nT);\n    const cores = rng.shuffle([...Array(nT).keys()]).slice(0, nC);\n    for (const t of cores) { const xc = colX(wl + 2 * t + 1), wf = m * rng.range(1.2, 1.75), yb = rowY(Math.max(0, TT[t] - 2)), yTop = rowY(TT[t]) - m * 5 * p.crown * rng.range(0.45, 1);\n      crown(crownKinds(), xc, wf, yb, yTop, 1.55, 2.3, rng.pick(ACCENTS)); }\n    for (let c = wl; c < wl + 2 * nT; c++) plate(colX(c), rowY(colTop[c]) - 0.4 * m, colX(c + 1), rowY(0));\n    for (const [side, c0, w] of [['L', 0, wl], ['R', C - wr, wr]]) for (const r of wingRows[side]) plate(colX(c0) + 0.15 * m, rowY(r) - 0.85 * m, colX(c0 + w) - 0.15 * m, rowY(r) - 0.15 * m);\n  }\n  function slabTower(b) {\n    // one to three volumes side by side, panel grid, balconies across the width, water tanks on the roofs\n    const nV = rng.int(1, 3), widths = []; let rem = b.w; for (let i = 0; i < nV; i++) { const w = i === nV - 1 ? rem : Math.max(2, Math.round(rem * rng.range(0.3, 0.6))); widths.push(w); rem -= w; if (rem < 2) break; }\n    const vols = []; let x = b.x0; widths.forEach(w => { vols.push({ x0: x, x1: x + w * m, top: b.yb - b.R * m * rng.range(0.55, 1) }); x += w * m; });\n    const balc = new Set(); const nb = Math.round(b.R * p.balconies * 0.4); for (let i = 0; i < nb; i++) balc.add(rng.int(1, Math.max(1, Math.floor(b.R * 0.7))));\n    const lowTop = Math.max(...vols.map(v => v.top));\n    // balconies: nearest, a slab and a railing across the whole width\n    for (const f of balc) { const y = b.yb - f * m; if (y < lowTop + 0.5 * m) continue; const x0 = b.x0 - 0.15 * m, x1 = b.x1 + 0.15 * m;\n      const sl = solidBox(x0, y - 0.22 * m, x1, y, -0.5, 1, BODY, null);\n      const ry = y - 0.22 * m - 0.55 * m; emit(INK, [P3(x0, ry, -0.45), P3(x1, ry, -0.45)]); for (let xx = x0; xx <= x1; xx += 0.14 * m) emit(INK, [P3(xx, ry, -0.45), P3(xx, y - 0.22 * m, -0.45)]); }\n    const wallCol = rng.chance(0.3) ? rng.pick([BODY, ACC, BAND]) : BODY;\n    for (const v of vols) {\n      if (rng.chance(0.7)) crown(rng.pick(['tank', 'tank', 'box']), (v.x0 + v.x1) / 2 + rng.range(-0.25, 0.25) * (v.x1 - v.x0), m * rng.range(1.2, 1.8), v.top, v.top - m * rng.range(0.8, 1.3), 0.6, 1.8, rng.pick([SHADE, BODY, INK]));\n      const nw = Math.max(1, Math.round((v.x1 - v.x0) / m));\n      for (let r = 0; (r + 1) * m <= b.yb - v.top + 1e-6; r++) for (let c = 0; c < nw; c++) { if (!rng.chance(p.windowsDensity * 0.6)) continue; const wx0 = v.x0 + c * m + 0.3 * m, wy0 = b.yb - (r + 1) * m + 0.25 * m;\n        const w = [P3(wx0, wy0, 0), P3(wx0 + 0.42 * m, wy0, 0), P3(wx0 + 0.42 * m, wy0 + 0.5 * m, 0), P3(wx0, wy0 + 0.5 * m, 0)]; outline(INK, w); hatch(WIN, w, 90, Math.max(0.6, 0.8 * S)); block(w); }\n      for (let y = b.yb - m; y > v.top + 1e-6; y -= m) emit(wallCol, [P3(v.x0, y, 0), P3(v.x1, y, 0)]);\n      for (let c = 1; c < nw; c++) emit(wallCol, [P3(v.x0 + c * m, v.top, 0), P3(v.x0 + c * m, b.yb, 0)]);\n      const f = boxFaces(v.x0, v.top, v.x1, b.yb, 0, 2.5); outline(wallCol, f.front); if (rng.chance(0.3)) hatch(SHADE, f.front, 45, Math.max(1.6, 2.6 * S)); block(f.front); sides(f, wallCol, true);\n    }\n    // a dark recessed core between the volumes, with red doors\n    if (vols.length > 1) for (let i = 0; i < vols.length - 1; i++) { const xc = vols[i].x1, w = 0.5 * m, top = Math.min(vols[i].top, vols[i + 1].top) - 0.5 * m;\n      for (let y = b.yb - 1; y > top + m; y -= m * rng.pick([1, 2])) { const dq = [P3(xc - 0.15 * m, y - 0.75 * m, 1.2), P3(xc + 0.15 * m, y - 0.75 * m, 1.2), P3(xc + 0.15 * m, y - 0.05 * m, 1.2), P3(xc - 0.15 * m, y - 0.05 * m, 1.2)]; outline(ACC, dq); hatch(ACC, dq, 90, 0.5); block(dq); }\n      plate(xc - w, top, xc + w, b.yb); }\n  }\n  function terraceBlock(b) {\n    const n = b.R, lvH = 1.3 * m, ins = (b.w * m) * rng.range(0.05, 0.12), col = rng.pick([BODY, BODY, SHADE]);\n    for (let k = 0; k < n; k++) { const x0 = b.x0 + ins * k, x1 = b.x1 - ins * k, y1 = b.yb - k * lvH, y0 = y1 - lvH, d0 = 0.35 * k;\n      const rib = [P3(x0 + 0.2 * m, y0 + 0.35 * m, d0), P3(x1 - 0.2 * m, y0 + 0.35 * m, d0), P3(x1 - 0.2 * m, y0 + 0.85 * m, d0), P3(x0 + 0.2 * m, y0 + 0.85 * m, d0)];\n      const nm = Math.max(3, Math.round((x1 - x0) / (0.5 * m))); for (let i = 1; i < nm; i++) { const x = x0 + 0.2 * m + (x1 - x0 - 0.4 * m) * i / nm; emit(INK, [P3(x, y0 + 0.35 * m, d0), P3(x, y0 + 0.85 * m, d0)]); }\n      outline(INK, rib); hatch(WIN, rib, 90 + 50 * dir, Math.max(1, 1.8 * S));\n      emit(INK, [P3(x0 - 0.1 * m, y0 + 0.08 * m, d0 - 0.2), P3(x1 + 0.1 * m, y0 + 0.08 * m, d0 - 0.2)]);\n      const f = boxFaces(x0, y0, x1, y1, d0, d0 + 2.6); outline(col, f.front); block(f.front); sides(f, col, true); }\n  }\n  function capsuleBar(b) { b.nT = Math.max(1, Math.round(b.w / 4)); b.wl = Math.floor((b.w - 2 * b.nT) / 2); b.wr = b.w - 2 * b.nT - b.wl; b.C = b.w; capsuleTower(b, b.R); }\n  function portholeTower(b) {\n    const cols = b.w, col = rng.pick([BODY, BODY, ACC, BAND, SHADE]), wt = rng.pick(winTypes), top = b.yb - b.R * m;\n    if (rng.chance(0.85)) { const kinds = rng.int(1, 2); for (let k = 0; k < kinds; k++) { const xc = b.x0 + (b.x1 - b.x0) * (kinds === 1 ? rng.range(0.3, 0.7) : (k ? 0.75 : 0.28)); crown(crownKinds(), xc, m * rng.range(1, 1.6), top + 0.5 * m, top - m * 4 * p.crown * rng.range(0.4, 1), 0.8, 1.8, rng.pick(ACCENTS)); } }\n    for (let r = 0; r < b.R; r++) for (let c = 0; c < cols; c++) { if (rng.chance(p.missing * 0.5)) continue; const [qx, qy] = P3(b.x0 + (c + 0.5) * m, b.yb - (r + 0.5) * m, 0); porthole(qx, qy, m * p.windowSize * 0.9, rng.chance(0.7) ? wt : rng.pick(winTypes)); }\n    for (let r = 1; r < b.R; r++) emit(col, [P3(b.x0, b.yb - r * m, 0), P3(b.x1, b.yb - r * m, 0)]);\n    if (rng.chance(0.6)) for (let c = 1; c < cols; c++) emit(col, [P3(b.x0 + c * m, top, 0), P3(b.x0 + c * m, b.yb, 0)]);\n    const f = boxFaces(b.x0, top, b.x1, b.yb, 0, 2.4); outline(col, f.front); if (rng.chance(0.3)) hatch(SHADE, f.front, 45, Math.max(1.6, 2.6 * S)); block(f.front); sides(f, col, true);\n  }\n  /* ---------- draw the street, nearest building first ---------- */\n  const order = B.slice().sort((a, c) => (a.dz - c.dz) || (dir > 0 ? c.x0 - a.x0 : a.x0 - c.x0));\n  for (const b of order) {\n    DZ = b.dz;\n    foundationFront(b);\n    if (b.type === 'capsule') capsuleTower(b); else if (b.type === 'slab') slabTower(b); else if (b.type === 'terrace') terraceBlock(b); else if (b.type === 'bar') capsuleBar(b); else portholeTower(b);\n    if (b.base === 'podium' && K > 0.02) { const f = boxFaces(b.x0 - b.ov * m, b.yb, b.x1 + b.ov * m, b.yb + 2.4 * m, 0, 3); outline(BODY, f.top); }\n    DZ = 0;\n  }\n  /* ---------- ground ---------- */\n  const gk = rng.pick(['line', 'pavement', 'grass', 'water', 'cobbles', 'plaza', 'rails']), gh = Math.min(area.y1 - groundY - 0.5, 1.4 * m), gx0 = ax + aw * 0.04, gx1 = area.x1 - aw * 0.04;\n  emit(INK, [[gx0, groundY], [gx1, groundY]]);\n  if (gk === 'line') emit(INK, [[gx0 + aw * 0.04, groundY + 0.25 * m], [gx1 - aw * 0.04, groundY + 0.25 * m]]);\n  else if (gk === 'pavement') { for (let k = 1; k < 5; k++) emit(SHADE, [[gx0, groundY + gh * (k / 4) ** 1.4], [gx1, groundY + gh * (k / 4) ** 1.4]]); for (let x = gx0; x < gx1; x += 0.9 * m) emit(SHADE, [[x, groundY], [x - ox * gh * 1.5, groundY + gh]]); }\n  else if (gk === 'grass') { emit(VEG, [[gx0, groundY + gh * 0.5], [gx1, groundY + gh * 0.5]]); for (let i = 0; i < aw / S * 0.6; i++) { const x = rng.range(gx0, gx1), y = groundY + rng.range(0.1, 1) * gh, h = rng.range(0.6, 1.6) * S; emit(VEG, [[x - h * 0.4, y - h], [x, y], [x + h * 0.4, y - h]]); } }\n  else if (gk === 'water') { for (let k = 0; k < 9; k++) { const y = groundY + gh * (k + 0.6) / 9; for (let x = gx0 + rng.range(0, 3) * S; x < gx1; x += rng.range(4, 12) * S) { const l = rng.range(2, 7) * S; emit(rng.chance(0.7) ? SKY : WIN, [[x, y], [Math.min(gx1, x + l), y]]); } } }\n  else if (gk === 'cobbles') { for (let k = 0; k < 5; k++) { const y = groundY + gh * (k + 1) / 5; for (let x = gx0 + (k % 2) * 0.3 * m; x < gx1; x += 0.6 * m) emit(SHADE, [[x, y], [x + 0.15 * m, y - 0.12 * m], [x + 0.45 * m, y - 0.12 * m], [x + 0.6 * m, y]]); } }\n  else if (gk === 'plaza') { for (let x = gx0; x < gx1; x += 1.5 * m) { const q = R(x, groundY + 0.15 * m, Math.min(gx1, x + 1.4 * m), groundY + gh); outline(SHADE, q); if (rng.chance(0.5)) hatch(SHADE, q, 45, Math.max(1.2, 2 * S)); } }\n  else if (gk === 'rails') { const y1 = groundY + gh * 0.4, y2 = groundY + gh * 0.8; for (let x = gx0; x < gx1; x += 0.4 * m) emit(SHADE, [[x, y1 - 0.08 * m], [x - 0.1 * m, y2 + 0.08 * m]]); emit(INK, [[gx0, y1], [gx1, y1]]); emit(INK, [[gx0, y2], [gx1, y2]]); }\n  /* ---------- far: skyline, drafting lines, sun, clouds, grid ---------- */\n  /* far row of small buildings in the same language (no empty boxes): porthole towers, slabs with windows, capsule stacks */\n  if (rng.chance(p.skyline)) { let x = gx0 + rng.range(0, 1) * m; const fm = m * rng.range(0.35, 0.5);\n    while (x < gx1 - 1.5 * fm) {\n      const kind = rng.pick(['porthole', 'slab', 'capsule']), cols = rng.int(2, 5), rows = rng.int(5, 14), w = cols * fm, top = groundY - rows * fm;\n      if (x + w > gx1) break;\n      const q = R(x, top, x + w, groundY);\n      if (kind === 'porthole') { for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) emit(SKY, disk(x + (c + 0.5) * fm, groundY - (r + 0.5) * fm, fm * 0.28, 14).concat([[x + (c + 0.5) * fm + fm * 0.28, groundY - (r + 0.5) * fm]])); }\n      else if (kind === 'slab') { for (let r = 1; r < rows; r++) emit(SKY, [[x, groundY - r * fm], [x + w, groundY - r * fm]]); for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (rng.chance(0.4)) { const wq = R(x + c * fm + fm * 0.3, groundY - (r + 1) * fm + fm * 0.25, x + c * fm + fm * 0.7, groundY - r * fm - fm * 0.25); outline(SKY, wq); } }\n      else { for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const cq = R(x + c * fm + fm * 0.06, groundY - (r + 1) * fm + fm * 0.06, x + (c + 1) * fm - fm * 0.06, groundY - r * fm - fm * 0.06); outline(SKY, cq); emit(SKY, disk(x + (c + 0.5) * fm, groundY - (r + 0.5) * fm, fm * 0.25, 12).concat([[x + (c + 0.75) * fm, groundY - (r + 0.5) * fm]])); } }\n      if (rng.chance(0.35)) { const fx = x + w * rng.range(0.3, 0.7), fw = fm * 0.9, fq = [[fx - fw / 2, top], [fx + fw / 2, top], [fx + fw / 2, top - fm * rng.range(1.5, 3)], [fx - fw / 2, top - fm * rng.range(1, 2)]]; outline(SKY, fq); hatch(SKY, fq, 90, Math.max(0.8, 1.2 * S)); block(fq); }\n      outline(SKY, q); block(q);\n      x += w + rng.range(0.3, 1.5) * fm;\n    } }\n  if (rng.chance(p.construct)) { const ext = 1.6 * m, top = Math.min(...B.map(b => b.yb - b.R * m));\n    for (let y = groundY; y > top - m; y -= m * rng.pick([1, 2])) emit(SKY, [[xL - ext - rng.range(0, 1) * m, y], [xR + ext + rng.range(0, 1) * m, y]]);\n    for (let x = xL; x <= xR + 1e-6; x += m * rng.pick([1, 2])) emit(SKY, [[x, top - ext - rng.range(0, 2) * m], [x, groundY + 0.6 * m]]); }\n  if (rng.chance(p.moon)) { const r = m * rng.range(0.9, 1.5), mx = rng.range(ax + r * 1.5, area.x1 - r * 1.5), my = ay + ah * rng.range(0.06, 0.2), col = rng.pick([SKY, ACC, WIN]);\n    if (rng.chance(0.5)) for (let rr = r; rr > 0.7; rr -= Math.max(0.9, 1.3 * S)) emit(col, disk(mx, my, rr, 48).concat([[mx + rr, my]]));\n    else { const dd = disk(mx, my, r, 48); outline(col, dd); hatch(col, dd, rng.range(0, 180), Math.max(0.7, 1 * S)); } }\n  if (rng.chance(p.clouds)) for (let i = 0; i < rng.int(1, 4); i++) { const cx = rng.range(ax, area.x1), cy = ay + ah * rng.range(0.05, 0.3), w = rng.range(2, 5) * m;\n    for (let k = 0; k < 4; k++) { const ww = w * (1 - k * 0.2), yy = cy + k * 0.18 * m; emit(SKY, [[cx - ww / 2 + k * 0.2 * m, yy], [cx + ww / 2 - k * 0.1 * m, yy]]); } }\n  /* graph paper: step from the Grid step range, plain lines, major lines every 5 squares, or dots at the crossings */\n  if (rng.chance(p.grid)) {\n    const g = Math.max(2, p.gridStep), kind = rng.pick(['lines', 'lines', 'major', 'major', 'dots']), nx = Math.floor(aw / g), ny = Math.floor(ah / g);\n    const gx0 = ax + (aw - nx * g) / 2, gy0 = ay + (ah - ny * g) / 2, gcol = SKY, mcol = rng.chance(0.5) ? SHADE : WIN;\n    if (kind === 'dots') { const t = Math.min(0.6, g * 0.12); for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) { const x = gx0 + i * g, y = gy0 + j * g; emit(gcol, [[x - t, y], [x + t, y]]); emit(gcol, [[x, y - t], [x, y + t]]); } }\n    else {\n      for (let i = 0; i <= nx; i++) { const x = gx0 + i * g; emit(kind === 'major' && i % 5 === 0 ? mcol : gcol, [[x, gy0], [x, gy0 + ny * g]]); }\n      for (let j = 0; j <= ny; j++) { const y = gy0 + j * g; emit(kind === 'major' && j % 5 === 0 ? mcol : gcol, [[gx0, y], [gx0 + nx * g, y]]); }\n    }\n  }\n}\n"
+ }
+}

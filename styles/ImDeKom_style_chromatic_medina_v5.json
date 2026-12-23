@@ -1,0 +1,329 @@
+{
+ "format": "imdecom-style",
+ "formatVersion": 2,
+ "app": "IMDECOM",
+ "appVersion": "11.2026",
+ "exported": "2026-12-12T17:10:00.000Z",
+ "style": {
+  "id": "ai_style_mxkkk6ms",
+  "name": "Chromatic Medina",
+  "engine": "code",
+  "version": 5,
+  "description": "A Mediterranean medina in 3D: tall and low buildings, narrow alleys and arched passages receding in depth, carved horseshoe doors and lanterns, palms, cypresses, olive and citrus trees, bougainvillea, washing lines, a different ground in every image, distant hills and a big sun;  lit facades, cross-hatched receding side walls, roofs seen from above, depth planes with hidden lines, cast shadows, recessed windows and projecting balconies, domes, crenellations, striped awnings, coloured shutters and balcony plants, with two-pen colour mixing in a vivid 8-ink palette.",
+  "palette": [
+   {
+    "hex": "#00ced1",
+    "name": "Tropical Cyan"
+   },
+   {
+    "hex": "#e8006f",
+    "name": "Hot Magenta"
+   },
+   {
+    "hex": "#7b2fbe",
+    "name": "Deep Purple"
+   },
+   {
+    "hex": "#ff8c00",
+    "name": "Vivid Orange"
+   },
+   {
+    "hex": "#f5d800",
+    "name": "Bright Yellow"
+   },
+   {
+    "hex": "#c0392b",
+    "name": "Brick Red"
+   },
+   {
+    "hex": "#1a7a4a",
+    "name": "Emerald Green"
+   },
+   {
+    "hex": "#1a1a5e",
+    "name": "Navy Dark"
+   }
+  ],
+  "background": "#f0f8ff",
+  "pens": 8,
+  "penWidth": 0.35,
+  "symmetry": "none",
+  "paramDefs": [
+   {
+    "k": "buildingCount",
+    "l": "Buildings",
+    "min": 3,
+    "max": 14,
+    "step": 1,
+    "d": 7,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "floorCount",
+    "l": "Floors (tallest)",
+    "min": 2,
+    "max": 9,
+    "step": 1,
+    "d": 5,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "depth",
+    "l": "Building depth (mm)",
+    "min": 0,
+    "max": 40,
+    "step": 0.5,
+    "d": 16,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "tiers",
+    "l": "Depth planes",
+    "min": 1,
+    "max": 3,
+    "step": 1,
+    "d": 3,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "heightVar",
+    "l": "Skyline variation",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.6,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "lowShare",
+    "l": "Low buildings (share)",
+    "min": 0,
+    "max": 0.8,
+    "step": 0.05,
+    "d": 0.35,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "colourMix",
+    "l": "Colour mixing",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.7,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "atmosphere",
+    "l": "Aerial perspective",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.6,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "scenery",
+    "l": "Scenery (ground, laundry, hills, sun)",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.8,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "trees",
+    "l": "Trees & plants",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.75,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "alleys",
+    "l": "Alleys & passages",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.6,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "shadow",
+    "l": "Shadow strength",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.8,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "hatchSpacing",
+    "l": "Hatch spacing (mm)",
+    "min": 0.5,
+    "max": 2,
+    "step": 0.05,
+    "d": 0.65,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "windowDensity",
+    "l": "Window density",
+    "min": 0.3,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.8,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "balconyFreq",
+    "l": "Balcony frequency",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.45,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "detailLevel",
+    "l": "Detail level",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "d": 2,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "styleVariety",
+    "l": "Style variety",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.85,
+    "fixed": false,
+    "toggle": false
+   }
+  ],
+  "code": "function generate(ctx) {\n  const { area, rng, lib } = ctx;\n  const p = ctx.p, nL = ctx.nL;\n  const { clamp, lerp } = lib;\n  const ax = area.x0, ay = area.y0, aw = area.x1 - area.x0, ah = area.y1 - area.y0;\n  const S = Math.min(aw, ah) / 267;              // scale: 1 at A3 portrait with 15 mm margin\n  let sp = p.hatchSpacing;\n  const ANG = 30 * Math.PI / 180;                 // oblique projection: depth recedes up-right\n  const DX = Math.cos(ANG), DY = -Math.sin(ANG);\n  const LIGHT = [-1, -0.75];                      // light from top-left: shadows fall right-down\n  const angles = [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165];\n\n  /* ---------- convex-polygon helpers ---------- */\n  function sgnArea(poly) { let a = 0; for (let i = 0; i < poly.length; i++) { const q = poly[i], r = poly[(i + 1) % poly.length]; a += q[0] * r[1] - r[0] * q[1]; } return a >= 0 ? 1 : -1; }\n  function mkPoly(pts) {\n    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;\n    for (const q of pts) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }\n    return { pts, s: sgnArea(pts), x0, y0, x1, y1 };\n  }\n  // t-interval of segment a->b inside convex polygon (or null)\n  function inside(ax_, ay_, bx, by, P) {\n    const dx = bx - ax_, dy = by - ay_, pts = P.pts, n = pts.length; let t0 = 0, t1 = 1;\n    for (let i = 0; i < n; i++) {\n      const A = pts[i], B = pts[(i + 1) % n], ex = B[0] - A[0], ey = B[1] - A[1];\n      const c0 = P.s * (ex * (ay_ - A[1]) - ey * (ax_ - A[0])), c1 = P.s * (ex * dy - ey * dx);\n      if (Math.abs(c1) < 1e-12) { if (c0 < 0) return null; continue; }\n      const t = -c0 / c1;\n      if (c1 > 0) { if (t > t0) t0 = t; } else { if (t < t1) t1 = t; }\n      if (t0 >= t1) return null;\n    }\n    return [t0, t1];\n  }\n  function intervals(a, b, list, wantInside) { // returns visible [t0,t1] list\n    const lx0 = Math.min(a[0], b[0]), lx1 = Math.max(a[0], b[0]), ly0 = Math.min(a[1], b[1]), ly1 = Math.max(a[1], b[1]);\n    const cut = [];\n    for (const P of list) {\n      if (P.x1 < lx0 || P.x0 > lx1 || P.y1 < ly0 || P.y0 > ly1) continue;\n      const iv = inside(a[0], a[1], b[0], b[1], P); if (iv && iv[1] - iv[0] > 1e-6) cut.push(iv);\n    }\n    if (wantInside) { // union of inside intervals\n      if (!cut.length) return [];\n      cut.sort((u, v) => u[0] - v[0]); const out = [cut[0].slice()];\n      for (const c of cut.slice(1)) { const l = out[out.length - 1]; if (c[0] <= l[1]) l[1] = Math.max(l[1], c[1]); else out.push(c.slice()); }\n      return out;\n    }\n    if (!cut.length) return [[0, 1]];\n    cut.sort((u, v) => u[0] - v[0]);\n    const out = []; let t = 0;\n    for (const c of cut) { if (c[0] > t) out.push([t, c[0]]); if (c[1] > t) t = c[1]; if (t >= 1) break; }\n    if (t < 1) out.push([t, 1]);\n    return out;\n  }\n  const occluders = [];          // nearer surfaces already drawn\n  let shadeRegs = [];            // cast-shadow volumes of nearer buildings\n  // emit a polyline, hidden where nearer surfaces cover it\n  function emit(layer, path) {\n    let cur = null;\n    for (let i = 0; i < path.length - 1; i++) {\n      const a = path[i], b = path[i + 1];\n      const vis = intervals(a, b, occluders, false);\n      for (const [t0, t1] of vis) {\n        const pa = [a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], pb = [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1];\n        if (cur && t0 < 1e-9) cur.push(pb);\n        else { if (cur && cur.length > 1) ctx.add(layer, cur); cur = [pa, pb]; }\n        if (t1 < 1 - 1e-9) { if (cur.length > 1) ctx.add(layer, cur); cur = null; }\n      }\n      if (!vis.length && cur) { if (cur.length > 1) ctx.add(layer, cur); cur = null; }\n    }\n    if (cur && cur.length > 1) ctx.add(layer, cur);\n  }\n  function hatch(layer, poly, ang, spacing) { for (const s of lib.hatchPolygon(poly, ang, spacing)) emit(layer, s); }\n  function outline(layer, poly) { emit(layer, poly.concat([poly[0]])); }\n  // extra hatch only where a cast shadow falls on this surface\n  function shadeIn(layer, poly, spacing) {\n    if (!shadeRegs.length || p.shadow <= 0) return;\n    for (const s of lib.hatchPolygon(poly, 135, spacing)) {\n      for (const [t0, t1] of intervals(s[0], s[1], shadeRegs, true)) {\n        const a = s[0], b = s[1];\n        emit(layer, [[a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1]]);\n      }\n    }\n  }\n  const R = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];\n  const off = (poly, d) => poly.map(q => [q[0] + DX * d, q[1] + DY * d]);\n\n  /* ---------- details with relief ---------- */\n  function windowRecess(layer, x0, y0, x1, y1, lit, kind) {\n    const w = x1 - x0, h = y1 - y0; if (w < 1.5 || h < 1.5) return;\n    const rv = clamp(Math.min(w, h) * 0.18, 0.6, 2.2);                     // reveal depth\n    const shape = R(x0, y0, x1, y1);\n    if (kind === 'arch') { // arched top: arch drawn as polyline, body as rect\n      const r = w / 2, cx = (x0 + x1) / 2, pts = [];\n      for (let i = 0; i <= 16; i++) { const a = Math.PI + Math.PI * i / 16; pts.push([cx + r * Math.cos(a), y0 + r + r * Math.sin(a)]); }\n      emit(layer, [[x0, y0 + r], [x0, y1], [x1, y1], [x1, y0 + r]]); emit(layer, pts);\n    } else outline(layer, shape);\n    // shadow of the reveal: top band and left band inside the opening (light from top-left)\n    hatch(layer, [[x0, y0], [x1, y0], [x1 - rv, y0 + rv], [x0 + rv, y0 + rv]], 45, Math.max(0.45, sp * 0.7));\n    hatch(layer, [[x0, y0], [x0 + rv, y0 + rv], [x0 + rv, y1], [x0, y1]], 45, Math.max(0.45, sp * 0.7));\n    hatch(layer, [[x0, y0], [x0 + rv, y0 + rv], [x0 + rv, y1], [x0, y1]], 135, Math.max(0.45, sp * 0.7));\n    // glass: lit = sparse, dark = dense\n    const g = R(x0 + rv, y0 + rv, x1, y1);\n    hatch(layer, g, lit ? 60 : 45, lit ? sp * 3.2 : Math.max(0.45, sp * 0.8));\n    // mullions and sill (sill casts a small shadow under it)\n    if (w > 4) emit(layer, [[(x0 + rv + x1) / 2, y0 + rv], [(x0 + rv + x1) / 2, y1]]);\n    if (h > 5) emit(layer, [[x0 + rv, (y0 + rv + y1) / 2], [x1, (y0 + rv + y1) / 2]]);\n    emit(layer, [[x0 - 0.6, y1], [x1 + 0.6, y1]]);\n    hatch(layer, R(x0 - 0.6, y1, x1 + 0.6, y1 + 0.9), 45, 0.5);\n  }\n  function balcony(layer, x0, y, x1, railH) {\n    const d = clamp(railH * 0.6, 1.2, 3.5);           // projection toward the viewer\n    const slab = R(x0, y, x1, y + 0.9);\n    outline(layer, slab);\n    hatch(layer, R(x0, y + 0.9, x1, y + 0.9 + d), 135, Math.max(0.45, sp * 0.7));   // shadow under the slab\n    hatch(layer, R(x0, y + 0.9, x1, y + 0.9 + d), 45, Math.max(0.45, sp * 0.9));\n    const side = [[x1, y], [x1 + d * 0.5, y - d * 0.3], [x1 + d * 0.5, y + 0.9 - d * 0.3], [x1, y + 0.9]];\n    outline(layer, side); hatch(layer, side, 90, 0.5);\n    emit(layer, [[x0, y - railH], [x1, y - railH]]);\n    const n = Math.max(2, Math.floor((x1 - x0) / 1.8));\n    for (let i = 0; i <= n; i++) { const bx = x0 + (x1 - x0) * i / n; emit(layer, [[bx, y - railH], [bx, y]]); }\n  }\n  function column(layer, cx, y0, y1, cw) {\n    emit(layer, [[cx - cw / 2, y0], [cx - cw / 2, y1]]); emit(layer, [[cx + cw / 2, y0], [cx + cw / 2, y1]]);\n    emit(layer, [[cx - cw, y0], [cx + cw, y0]]); emit(layer, [[cx - cw, y1], [cx + cw, y1]]);\n    // cylindrical shading: right part darker\n    hatch(layer, R(cx + cw * 0.05, y0 + 0.6, cx + cw / 2, y1 - 0.6), 90, Math.max(0.45, cw * 0.12));\n    hatch(layer, R(cx + cw * 0.25, y0 + 0.6, cx + cw / 2, y1 - 0.6), 90, Math.max(0.45, cw * 0.07));\n    // its shadow on the wall\n    hatch(layer, R(cx + cw / 2, y0 + 1, cx + cw / 2 + cw * 0.8, y1), 135, Math.max(0.45, sp * 0.8));\n  }\n  function antenna(layer, cx, y0, h) {\n    emit(layer, [[cx, y0], [cx, y0 - h]]);\n    for (const f of [0.35, 0.55, 0.75]) emit(layer, [[cx - h * 0.12 * (1.2 - f), y0 - h * f], [cx + h * 0.12 * (1.2 - f), y0 - h * f]]);\n  }\n\n  /* ---------- layout ---------- */\n  const nCols = Math.round(p.buildingCount), nRows = Math.round(p.floorCount), variety = p.styleVariety;\n  const depthMax = p.depth * S, tiers = Math.max(1, Math.round(p.tiers));\n  const B = [];\n  const streetH = p.scenery > 0.15 ? clamp(ah * rng.range(0.035, 0.085), 6 * S, 30 * S) : 0;\n  const ground = area.y1 - streetH;\n  const skyTop = ay + ah * (0.06 + 0.12 * p.scenery);\n  // tier 0 = front row covering the full width; tiers 1..2 = taller rows further back, seen above the front roofs\n  for (let t = 0; t < tiers; t++) {\n    const n = t === 0 ? nCols : Math.max(2, Math.round(nCols * (t === 1 ? 0.75 : 0.55)));\n    const setback = t * depthMax * 0.95;\n    let ws = []; for (let c = 0; c < n; c++) { const k = rng.chance(variety) ? rng.pick([0.5, 0.8, 1, 1.3, 1.9]) : 1; ws.push(k * rng.range(0.85, 1.15)); }\n    const alleyAt = new Set();\n    if (t === 0) for (let c = 1; c < n - 1; c++) if (rng.chance(p.alleys * 0.3) && !alleyAt.has(c - 1)) { alleyAt.add(c); ws[c] = Math.min(ws[c], rng.range(0.35, 0.6)); }\n    const wsum = ws.reduce((a, b) => a + b, 0);\n    const span = aw - depthMax * DX * 0.7 - setback * DX;           // keep the receding sides inside the page\n    let x = ax + (t ? rng.range(-0.04, 0.02) * aw : 0);\n    for (let c = 0; c < n; c++) {\n      const w = ws[c] / wsum * span;\n      if (t > 0 && rng.chance(0.18 + 0.25 * p.lowShare)) { x += w; continue; }\n      const isAlley = alleyAt.has(c), low = t === 0 && !isAlley && rng.chance(p.lowShare);\n      const lo = low ? 0.12 : t === 0 ? 0.38 : t === 1 ? 0.5 : 0.62, hi = low ? 0.3 : t === 0 ? 0.82 : t === 1 ? 0.9 : 1;\n      const hFrac = clamp(lerp(hi, lo, low ? rng.next() : p.heightVar * rng.next()), 0.1, 1);\n      const top = skyTop + (ground - skyTop) * (1 - hFrac) + setback * DY;\n      B.push({ alley: isAlley, low, c: B.length, col: c, tier: t, setback, x0: x + setback * DX, x1: x + w + setback * DX, top, bottom: ground, d: depthMax * rng.range(0.6, 1) });\n      x += w;\n    }\n  }\n  const nAll = B.length;\n  // nearer rows first; inside a row right-to-left (a right neighbour hides the receding side face on its left)\n  const order = B.slice().sort((a, b) => a.tier - b.tier || b.col - a.col);\n  // colours: neighbouring cells differ\n  const colLayer = [];\n  for (let c = 0; c < nAll; c++) { colLayer.push([]); for (let r = 0; r < nRows; r++) { let l, t = 0; do { l = rng.int(0, nL - 1); t++; } while (t < 30 && nL > 2 && ((c > 0 && colLayer[c - 1][r] === l) || (r > 0 && colLayer[c][r - 1] === l))); colLayer[c].push(l); } }\n\n  const role = (want, alt) => (want < nL ? want : alt % nL);\n  const SUN = role(4, 3), HILL = role(6, 2), HILL2 = role(2, 1), GREEN = role(6, 0), STREET = role(7, 5), CURB = role(5, 1);\n  /* ===================== v5 helpers ===================== */\n  // keep only the parts of a polyline inside a union of convex regions (still hidden by nearer surfaces)\n  function emitIn(layer, path, regions) {\n    for (let i = 0; i < path.length - 1; i++) {\n      const a = path[i], b = path[i + 1];\n      for (const [t0, t1] of intervals(a, b, regions, true))\n        emit(layer, [[a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1]]);\n    }\n  }\n  function hatchIn(layer, poly, ang, spacing, regions) { for (const s of lib.hatchPolygon(poly, ang, spacing)) emitIn(layer, s, regions); }\n  function outlineIn(layer, poly, regions) { emitIn(layer, poly.concat([poly[0]]), regions); }\n  const diskPoly = (cx, cy, r, n = 28) => { const q = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; q.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return q; };\n\n  /* ---------- hanging lantern (Moroccan style) ---------- */\n  function lantern(L, x, y, s) {\n    emit(L, [[x, y], [x, y + s * 0.5]]);\n    const top = y + s * 0.5, body = [[x, top], [x + s * 0.45, top + s * 0.45], [x + s * 0.3, top + s * 1.25], [x - s * 0.3, top + s * 1.25], [x - s * 0.45, top + s * 0.45]];\n    outline(L, body); hatch(L, body, 90, Math.max(0.45, s * 0.14)); emit(L, [[x - s * 0.45, top + s * 0.45], [x + s * 0.45, top + s * 0.45]]);\n    emit(L, [[x, top + s * 1.25], [x, top + s * 1.55]]);\n    occluders.push(mkPoly(body));\n  }\n\n  /* ---------- the ground: a different floor in every image ---------- */\n  function drawGround() {\n    if (streetH <= 0) return;\n    const kind = rng.pick(['cobbles', 'flagstones', 'stairs', 'herringbone', 'tiles', 'dirt']);\n    const edge = rng.pick(['curb', 'curb', 'wall', 'none']);\n    const G = rng.pick([STREET, CURB, role(2, 1), role(0, 0)]), G2 = nL > 1 ? (G + 1 + rng.int(0, nL - 2)) % nL : G;\n    let y0 = ground;\n    if (edge === 'curb') {\n      const curb = R(ax, ground, area.x1, ground + 1.6 * S);\n      outline(CURB, curb); hatch(CURB, curb, 90, 0.5); hatch(CURB, curb, 0, 0.6); y0 = ground + 1.6 * S;\n    } else if (edge === 'wall') { // low wall with planters along the street\n      const wh = clamp(streetH * 0.35, 3 * S, 9 * S), wl = rng.pick([CURB, role(4, 3), role(0, 0)]);\n      const wall = R(ax, ground - wh, area.x1, ground);\n      // planters on top (drawn first, they are in front of the buildings)\n      const n = rng.int(3, 7);\n      for (let i = 0; i < n; i++) {\n        const px = ax + aw * (i + 0.5) / n + rng.range(-0.1, 0.1) * aw / n, pw = rng.range(5, 9) * S, ph = rng.range(3, 5) * S;\n        for (let k = 0; k < 9; k++) { const c = diskPoly(px + rng.range(-0.5, 0.5) * pw, ground - wh - ph - rng.range(0, ph * 1.2), rng.range(0.9, 2) * S, 12); outline(GREEN, c); hatch(GREEN, c, rng.range(0, 180), 0.7); occluders.push(mkPoly(c)); }\n        const pot = [[px - pw / 2, ground - wh - ph], [px + pw / 2, ground - wh - ph], [px + pw * 0.4, ground - wh], [px - pw * 0.4, ground - wh]];\n        outline(CURB, pot); hatch(CURB, pot, 90, 0.7); occluders.push(mkPoly(pot));\n      }\n      outline(wl, wall); hatch(wl, wall, 0, sp * 1.3); emit(wl, [[ax, ground - wh + 1.2], [area.x1, ground - wh + 1.2]]);\n      hatch(wl, R(ax, ground - wh, area.x1, ground - wh + 1.2), 90, 0.5);\n      occluders.push(mkPoly(wall));\n    }\n    const H = area.y1 - y0; if (H < 1) return;\n    if (kind === 'cobbles') {\n      let y = y0, row = 0;\n      while (y < area.y1 - 0.5) {\n        const hgt = clamp((1.6 + row * 0.9) * S, 1.2, 8 * S), cw = hgt * 1.9, offx = (row % 2) * cw * 0.5;\n        for (let x = ax - offx; x < area.x1; x += cw) {\n          const c = [[x + 0.35, y + 0.3], [x + cw - 0.35, y + 0.3], [x + cw - 0.35, y + hgt - 0.3], [x + 0.35, y + hgt - 0.3]];\n          const rr = Math.min(hgt * 0.35, 2.5), q = [];\n          for (const [cx, cy, a0] of [[c[1][0] - rr, c[1][1] + rr, -Math.PI / 2], [c[2][0] - rr, c[2][1] - rr, 0], [c[3][0] + rr, c[3][1] - rr, Math.PI / 2], [c[0][0] + rr, c[0][1] + rr, Math.PI]])\n            for (let k = 0; k <= 4; k++) { const a = a0 + Math.PI / 2 * k / 4; q.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]); }\n          emit(G, q.concat([q[0]]));\n          if (rng.chance(0.55)) hatch(rng.chance(0.25) ? G2 : G, q, 135, Math.max(0.6, hgt * 0.32));\n        }\n        y += hgt; row++;\n      }\n    } else if (kind === 'flagstones') {\n      let y = y0, row = 0;\n      while (y < area.y1 - 0.5) {\n        const hgt = clamp((3 + row * 1.6) * S, 2, 14 * S);\n        let x = ax - rng.range(0, hgt * 2);\n        while (x < area.x1) {\n          const w = hgt * rng.range(1.4, 3.2), q = [[x + 0.5, y + 0.4], [x + w - 0.5, y + 0.4 + rng.range(-0.3, 0.3)], [x + w - 0.5, y + hgt - 0.4], [x + 0.5, y + hgt - 0.4]];\n          outline(G, q);\n          const r = rng.next();\n          if (r < 0.35) hatch(G, q, rng.pick([0, 90, 45]), Math.max(0.7, hgt * 0.18)); else if (r < 0.5) hatch(G2, q, 135, Math.max(0.7, hgt * 0.22));\n          if (rng.chance(0.2)) emit(G, [[x + w * 0.3, y + hgt * 0.2], [x + w * 0.45, y + hgt * 0.5], [x + w * 0.4, y + hgt * 0.8]]); // crack\n          x += w;\n        }\n        y += hgt; row++;\n      }\n    } else if (kind === 'stairs') {\n      const n = rng.int(3, 6); let y = y0; const tot = H; let sum = 0; const hs = []; for (let i = 0; i < n; i++) { hs.push(1 + i * 0.35); sum += 1 + i * 0.35; }\n      for (let i = 0; i < n; i++) {\n        const h = hs[i] / sum * tot, tread = h * 0.3;\n        const tq = R(ax, y, area.x1, y + tread), rq = R(ax, y + tread, area.x1, y + h);\n        outline(G, tq); hatch(G, tq, 0, Math.max(1.2, sp * 3));                  // lit tread\n        outline(G, rq); hatch(G, rq, 90, sp * 0.9); hatch(rng.chance(0.5) ? G2 : G, rq, 30, sp * 1.3); // shaded riser\n        emit(G, [[ax, y + tread + 0.6], [area.x1, y + tread + 0.6]]);\n        y += h;\n      }\n    } else if (kind === 'herringbone') {\n      let y = y0, row = 0;\n      while (y < area.y1 - 0.5) {\n        const hgt = clamp((2.2 + row * 1.1) * S, 1.6, 10 * S), u = hgt;\n        for (let x = ax - u * 2; x < area.x1 + u; x += u * 2) {\n          const a = [[x, y + hgt], [x + u, y], [x + u * 1.5, y], [x + u * 0.5, y + hgt]];\n          const b = [[x + u, y], [x + u * 2, y + hgt], [x + u * 2.5, y + hgt], [x + u * 1.5, y]];\n          outline(G, a); outline(G, b);\n          if ((row + Math.round(x / u)) % 3 === 0) hatch(G2, a, 120, Math.max(0.6, u * 0.18));\n        }\n        y += hgt; row++;\n      }\n    } else if (kind === 'tiles') { // checkerboard in perspective\n      const VX = ax + aw * rng.range(0.25, 0.75), VY = ground - ah * rng.range(0.25, 0.45);\n      const rows = []; let y = y0, row = 0; while (y < area.y1) { rows.push(y); y += clamp((2 + row * 1.5) * S, 1.5, 16 * S); row++; } rows.push(area.y1);\n      const n = Math.round(rng.range(10, 18)), xb = []; for (let i = -n; i <= 2 * n; i++) xb.push(ax + aw * i / n);\n      const X = (xi, yy) => VX + (xi - VX) * (yy - VY) / (area.y1 - VY);   // converging line through (xi, bottom)\n      for (const xi of xb) emit(G, [[X(xi, y0), y0], [xi, area.y1]]);\n      for (const yy of rows) emit(G, [[ax, yy], [area.x1, yy]]);\n      for (let r = 0; r + 1 < rows.length; r++) for (let i = 0; i + 1 < xb.length; i++) {\n        if ((r + i) % 2) continue;\n        const q = [[X(xb[i], rows[r]), rows[r]], [X(xb[i + 1], rows[r]), rows[r]], [X(xb[i + 1], rows[r + 1]), rows[r + 1]], [X(xb[i], rows[r + 1]), rows[r + 1]]];\n        if (q[1][0] < ax || q[0][0] > area.x1) continue;\n        hatch(r % 2 ? G2 : G, q, 45, Math.max(0.6, (rows[r + 1] - rows[r]) * 0.16));\n      }\n    } else { // packed earth / sand: ripples, dense stipple, pebbles of all sizes\n      const nr = Math.round(H / (1.4 * S));\n      for (let k = 0; k < nr; k++) { // ripples, closer together far away\n        const t = k / nr, yy = y0 + H * Math.pow(t, 1.35), tr = [];\n        for (let x = ax; x <= area.x1; x += 2) tr.push([x, yy + (0.4 + t * 1.8) * S * ctx.noise.n2(x * 0.025, k * 0.7)]);\n        if (rng.chance(0.75)) emit(G, tr);\n      }\n      const nd = Math.round(aw * H / (2 * S * S));\n      for (let i = 0; i < nd; i++) { const t = rng.next(), yy = y0 + H * Math.pow(t, 0.8), xx = ax + aw * rng.next(), l = (0.3 + t * 0.8) * S; emit(rng.chance(0.8) ? G : G2, [[xx, yy], [xx + l, yy + l * 0.15]]); }\n      const np = Math.round(aw / (4 * S));\n      for (let i = 0; i < np; i++) {\n        const t = rng.next(), yy = y0 + H * (0.08 + 0.9 * t), xx = ax + aw * rng.next(), r = (0.5 + t * 2.6) * S * rng.range(0.6, 1.4);\n        const q = diskPoly(xx, yy, r, 12).map(qq => [qq[0] + rng.range(-0.1, 0.1) * r, yy + (qq[1] - yy) * 0.55]);\n        const PL = rng.chance(0.6) ? G2 : rng.int(0, nL - 1);\n        outline(PL, q); hatch(PL, q, 45, Math.max(0.45, r * 0.25));\n        emit(G, [[xx - r * 1.1, yy + r * 0.62], [xx + r * 1.3, yy + r * 0.62]]); // its little shadow\n      }\n    }\n    occluders.push(mkPoly(R(ax - 1, ground, area.x1 + 1, area.y1 + 1)));\n  }\n\n  /* ---------- trees and plants ---------- */\n  const TRUNK = role(5, 3), MAG = role(1, 0), FRUIT = role(3, 1);\n  function palm(bx, h) {\n    const lean = rng.range(-0.25, 0.25), tw = clamp(h * 0.045, 1.4, 4.5);\n    const trunk = []; for (let i = 0; i <= 14; i++) { const t = i / 14; trunk.push([bx + lean * h * t * t, ground - h * t]); }\n    const crown = trunk[14], nf = rng.int(7, 10);\n    for (let f = 0; f < nf; f++) {\n      const a = -Math.PI / 2 + (f / (nf - 1) - 0.5) * Math.PI * 1.5 + rng.range(-0.12, 0.12), len = h * rng.range(0.32, 0.48), droop = rng.range(0.25, 0.55);\n      const pts = []; for (let i = 0; i <= 10; i++) { const t = i / 10; pts.push([crown[0] + Math.cos(a) * len * t, crown[1] + Math.sin(a) * len * t + droop * len * t * t]); }\n      emit(GREEN, pts); emit(GREEN, pts.map(q => [q[0], q[1] + 0.5]));\n      for (let i = 1; i < 10; i++) {\n        const [px, py] = pts[i], [qx, qy] = pts[i + 1], dx = qx - px, dy = qy - py, l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, ll = len * 0.13 * (1 - i / 11);\n        const la = [px - nx * ll + dx * 0.6, py - ny * ll + dy * 0.6 + ll * 0.5], lb = [px + nx * ll + dx * 0.6, py + ny * ll + dy * 0.6 + ll * 0.5];\n        emit(GREEN, [la, [px, py], lb]); emit(GREEN, [[(la[0] + px) / 2, (la[1] + py) / 2 + 0.4], [px + dx * 0.3, py + dy * 0.3], [(lb[0] + px) / 2, (lb[1] + py) / 2 + 0.4]]);\n      }\n      for (let i = 0; i < 10; i++) { const [px, py] = pts[i], [qx, qy] = pts[i + 1], dx = qx - px, dy = qy - py, l = Math.hypot(dx, dy) || 1, nx = -dy / l * len * 0.08, ny = dx / l * len * 0.08; const fq = [[px - nx, py - ny], [qx - nx, qy - ny], [qx + nx, qy + ny], [px + nx, py + ny]]; hatch(GREEN, fq, 60 + f * 13, 0.85); occluders.push(mkPoly(fq)); }\n    }\n    for (let i = 0; i < 14; i++) {\n      const [px, py] = trunk[i], [qx, qy] = trunk[i + 1], w0 = tw * (1 - i / 30), w1 = tw * (1 - (i + 1) / 30);\n      const seg = [[px - w0, py], [px + w0, py], [qx + w1, qy], [qx - w1, qy]];\n      emit(TRUNK, [seg[0], seg[3]]); emit(TRUNK, [seg[1], seg[2]]); emit(TRUNK, [[px - w0, py], [px + w0, py - w0 * 0.4]]);\n      hatch(TRUNK, [[px + w0 * 0.2, py], [px + w0, py], [qx + w1, qy], [qx + w1 * 0.2, qy]], 90, 0.5); hatch(TRUNK, seg, 20, 1.1);\n      occluders.push(mkPoly(seg));\n    }\n  }\n  function cypress(bx, h) { // tall flame-shaped conifer, shaded on the right\n    const w = h * rng.range(0.11, 0.16), n = 24, Lc = rng.chance(0.5) ? GREEN : role(6, 2), base = ground - h * 0.06;\n    const pts = []; for (let i = 0; i <= n; i++) { const t = i / n, r = w * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.05)), 0.75) * (1 - 0.35 * t); pts.push([bx + r + rng.range(-0.3, 0.3) * S, base - h * 0.94 * t]); }\n    const left = pts.map(q => [2 * bx - q[0] + rng.range(-0.3, 0.3) * S, q[1]]).reverse();\n    const shape = pts.concat(left);\n    outline(Lc, shape);\n    // dense vertical texture, extra hatch on the shaded right half\n    hatch(Lc, shape, 80, 1.1); hatch(Lc, shape, 100, 1.6);\n    const right = pts.concat([[bx, base - h * 0.94], [bx, base]]); hatch(Lc, right, 60, 0.9);\n    emit(TRUNK, [[bx - w * 0.12, base], [bx - w * 0.12, ground]]); emit(TRUNK, [[bx + w * 0.12, base], [bx + w * 0.12, ground]]);\n    for (let i = 0; i < n; i++) occluders.push(mkPoly([pts[i], pts[i + 1], [2 * bx - pts[i + 1][0], pts[i + 1][1]], [2 * bx - pts[i][0], pts[i][1]]]));\n    occluders.push(mkPoly(R(bx - w * 0.12, base, bx + w * 0.12, ground)));\n  }\n  function canopyTree(bx, h, fruit) { // olive (silvery, irregular) or citrus (round, with fruit)\n    const cw = h * (fruit ? 0.55 : 0.75), ch = h * (fruit ? 0.5 : 0.45), cx = bx + rng.range(-0.1, 0.1) * cw, cy = ground - h + ch * 0.5;\n    const blobs = []; const nb = fruit ? 7 : 11;\n    for (let i = 0; i < nb; i++) blobs.push([cx + rng.range(-0.5, 0.5) * cw, cy + rng.range(-0.45, 0.4) * ch, rng.range(0.18, 0.3) * (cw + ch) / 2]);\n    blobs.sort((a, b) => b[1] - a[1]);           // lower blobs are nearer: draw first\n    if (fruit) for (const [x, y, r] of blobs) for (let k = 0; k < 3; k++) { const fx = x + rng.range(-0.6, 0.6) * r, fy = y + rng.range(-0.4, 0.6) * r, fr = clamp(r * 0.13, 0.8, 2.2 * S), f = diskPoly(fx, fy, fr, 10); outline(FRUIT, f); hatch(FRUIT, f, 45, 0.55); occluders.push(mkPoly(f)); }\n    const L2 = fruit ? GREEN : (nL > 2 ? role(0, 2) : GREEN);\n    for (const [x, y, r] of blobs) {\n      const d = diskPoly(x, y, r, 16).map(q => [q[0] + rng.range(-0.06, 0.06) * r, q[1] + rng.range(-0.06, 0.06) * r]);\n      outline(GREEN, d); hatch(GREEN, d, fruit ? 30 : 75, Math.max(0.6, sp * 1.3));\n      const sh = d.filter(q => q[0] > x - r * 0.1 || q[1] > y); if (sh.length > 2) hatch(L2, sh, 135, Math.max(0.6, sp * 1.1));\n      occluders.push(mkPoly(d));\n    }\n    // trunk: gnarled for olive, straight for citrus\n    const tw = h * (fruit ? 0.035 : 0.06), top = cy + ch * 0.2, segs = 8;\n    let px = bx, prev = [bx, ground];\n    for (let i = 1; i <= segs; i++) {\n      const t = i / segs, nx = bx + (fruit ? 0 : Math.sin(t * 5 + bx) * tw * 1.5), ny = ground - (ground - top) * t;\n      const seg = [[prev[0] - tw, prev[1]], [prev[0] + tw, prev[1]], [nx + tw * 0.8, ny], [nx - tw * 0.8, ny]];\n      outline(TRUNK, seg); hatch(TRUNK, seg, 80, 0.6); if (!fruit) hatch(TRUNK, seg, 20, 1.0);\n      occluders.push(mkPoly(seg)); prev = [nx, ny]; px = nx;\n    }\n  }\n  function potted(bx, kind, size) { // agave or small citrus in a terracotta pot\n    const pw = size, ph = size * 0.8, pot = [[bx - pw / 2, ground - ph], [bx + pw / 2, ground - ph], [bx + pw * 0.38, ground], [bx - pw * 0.38, ground]];\n    if (kind === 'agave') {\n      const n = rng.int(7, 11);\n      for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (i / (n - 1) - 0.5) * Math.PI * 1.1, l = size * rng.range(0.9, 1.6), bxx = bx + (i / (n - 1) - 0.5) * pw * 0.4;\n        const leaf = [[bxx - 0.8 * S, ground - ph], [bxx + Math.cos(a) * l, ground - ph + Math.sin(a) * l], [bxx + 0.8 * S, ground - ph]]; outline(GREEN, leaf); hatch(GREEN, leaf, 90, 0.7); occluders.push(mkPoly(leaf)); }\n    } else {\n      const d = diskPoly(bx, ground - ph - size * 0.7, size * 0.65, 16); for (let k = 0; k < 4; k++) { const f = diskPoly(bx + rng.range(-0.4, 0.4) * size, ground - ph - size * rng.range(0.4, 1.0), 0.9 * S, 8); outline(FRUIT, f); hatch(FRUIT, f, 45, 0.5); occluders.push(mkPoly(f)); }\n      outline(GREEN, d); hatch(GREEN, d, 30, 0.8); occluders.push(mkPoly(d));\n    }\n    outline(CURB, pot); hatch(CURB, pot, 90, 0.75); emit(CURB, [[bx - pw / 2, ground - ph + 1.2], [bx + pw / 2, ground - ph + 1.2]]); occluders.push(mkPoly(pot));\n  }\n  function plantTree(b) {\n    const W = b.x1 - b.x0, bx = b.x0 + W * rng.range(0.15, 0.85), bh = ground - b.top;\n    const kinds = b.low ? ['palm', 'cypress', 'olive', 'citrus', 'agave', 'potcitrus'] : ['cypress', 'agave', 'potcitrus', 'citrus'];\n    const k = rng.pick(kinds);\n    if (k === 'palm') palm(bx, clamp(bh * rng.range(1.25, 1.9), 30 * S, 120 * S));\n    else if (k === 'cypress') cypress(bx, clamp(bh * rng.range(1.1, 1.7), 35 * S, 130 * S));\n    else if (k === 'olive') canopyTree(bx, clamp(bh * rng.range(0.9, 1.3), 25 * S, 70 * S), false);\n    else if (k === 'citrus') canopyTree(bx, clamp(bh * rng.range(0.6, 0.9), 18 * S, 45 * S), true);\n    else potted(bx, k === 'agave' ? 'agave' : 'citrus', rng.range(5, 9) * S);\n  }\n\n  /* ---------- a narrow street receding to a vanishing point ---------- */\n  function alley(L, x0, y0, x1, y1, regions, covered) {\n    const w = x1 - x0, h = y1 - y0;\n    const VX = x0 + w * rng.range(0.38, 0.62), VY = y1 - h * rng.range(0.42, 0.6);\n    const N = rng.int(6, 9), k0 = rng.range(0.74, 0.82), rise = rng.chance(0.55) ? h * rng.range(0.12, 0.25) : 0;\n    const sl = []; for (let k = 0; k <= N; k++) { const s = Math.pow(k0, k), up = rise * (1 - s); sl.push({ s, xl: VX + (x0 - VX) * s, xr: VX + (x1 - VX) * s, yt: VY + (y0 - VY) * s - up, yb: VY + (y1 - VY) * s - up }); }\n    const wallL = [], add = q => { if (!covered) occluders.push(mkPoly(q)); };\n    for (let k = 0; k < N; k++) {\n      const a = sl[k], b = sl[k + 1], La = rng.chance(0.5) ? L : rng.int(0, nL - 1), Lb = rng.chance(0.5) ? L : rng.int(0, nL - 1);\n      const lw = [[a.xl, a.yt], [b.xl, b.yt], [b.xl, b.yb], [a.xl, a.yb]], rw = [[a.xr, a.yt], [b.xr, b.yt], [b.xr, b.yb], [a.xr, a.yb]], fl = [[a.xl, a.yb], [a.xr, a.yb], [b.xr, b.yb], [b.xl, b.yb]];\n      // small window or door on a side wall (drawn first, hides the wall hatch)\n      if (rng.chance(0.45) && a.s > 0.25) {\n        const side = rng.chance(0.5) ? 'l' : 'r', u0 = 0.3, u1 = 0.65, v0 = rng.range(0.15, 0.45), v1 = v0 + rng.range(0.2, 0.35);\n        const P = (u, v) => side === 'l' ? [a.xl + (b.xl - a.xl) * u, (a.yt + (b.yt - a.yt) * u) * (1 - v) + (a.yb + (b.yb - a.yb) * u) * v] : [a.xr + (b.xr - a.xr) * u, (a.yt + (b.yt - a.yt) * u) * (1 - v) + (a.yb + (b.yb - a.yb) * u) * v];\n        const wq = [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)], WL = rng.int(0, nL - 1);\n        outlineIn(WL, wq, regions); hatchIn(WL, wq, 45, 0.55, regions); occluders.push(mkPoly(wq));\n      }\n      if (rng.chance(0.3) && a.s > 0.3) lantern(role(3, 1), (a.xl + b.xl) / 2 + (a.xr - a.xl) * 0.12, (a.yt + b.yt) / 2 + (a.yb - a.yt) * 0.08, (a.xr - a.xl) * 0.07);\n      outlineIn(La, lw, regions); hatchIn(La, lw, 90, sp * (1.6 + k * 0.15), regions);                  // lit left wall\n      outlineIn(Lb, rw, regions); hatchIn(Lb, rw, 90, sp * 1.0, regions); hatchIn(Lb, rw, 35, sp * 1.4, regions); // shaded right wall\n      if (rise > 0) { // steps\n        const m = 2; for (let j = 0; j < m; j++) { const t = j / m, yy = a.yb + (b.yb - a.yb) * t, xl = a.xl + (b.xl - a.xl) * t, xr = a.xr + (b.xr - a.xr) * t; emitIn(STREET, [[xl, yy], [xr, yy]], regions); const t2 = (j + 0.5) / m, y2 = a.yb + (b.yb - a.yb) * t2; hatchIn(STREET, [[xl, yy], [xr, yy], [a.xr + (b.xr - a.xr) * t2, y2], [a.xl + (b.xl - a.xl) * t2, y2]], 0, 0.6, regions); }\n      } else { outlineIn(STREET, fl, regions); hatchIn(STREET, fl, 0, sp * (1.2 + k * 0.2), regions); }\n      if (covered) { const ce = [[a.xl, a.yt], [a.xr, a.yt], [b.xr, b.yt], [b.xl, b.yt]]; hatchIn(L, ce, 0, sp * 0.8, regions); hatchIn(L, ce, 90, sp * 1.2, regions); }\n      add(lw); add(rw); add(fl);\n      // an arch across the street at the far end of this segment\n      if (rng.chance(0.38) && k < N - 1) {\n        const r = (b.xr - b.xl) / 2, cx = (b.xl + b.xr) / 2, spring = b.yt + (b.yb - b.yt) * rng.range(0.3, 0.45), band = Math.max(0.8, r * 0.25), AL = rng.int(0, nL - 1);\n        const arc = []; for (let i = 0; i <= 18; i++) { const t = Math.PI + Math.PI * i / 18; arc.push([cx + r * Math.cos(t), spring + r * Math.sin(t)]); }\n        const outer = arc.map(q => [cx + (q[0] - cx) * (1 + band / r), spring + (q[1] - spring) * (1 + band / r)]);\n        const topY = Math.min(b.yt, spring - r - band);\n        emitIn(AL, arc, regions); emitIn(AL, outer, regions);\n        // the wall above the arch, split in convex strips so it hides what lies beyond it\n        for (let i = 0; i < 18; i++) { const q = [[arc[i][0], topY], [arc[i + 1][0], topY], arc[i + 1], arc[i]]; hatchIn(AL, q, 90, sp * 1.1, regions); occluders.push(mkPoly(q)); }\n        for (const q of [R(b.xl, topY, b.xl + 0.01 + band * 0.6, b.yb), R(b.xr - band * 0.6, topY, b.xr, b.yb)]) occluders.push(mkPoly(q));\n      }\n    }\n    // the far end: a bright facade with a door\n    const e = sl[N], ew = e.xr - e.xl, eh = e.yb - e.yt, EL = rng.int(0, nL - 1);\n    const end = R(e.xl, e.yt, e.xr, e.yb); outlineIn(EL, end, regions); hatchIn(EL, end, 0, Math.max(0.9, sp * 2.6), regions);\n    const dq = R(e.xl + ew * 0.35, e.yb - eh * 0.55, e.xl + ew * 0.65, e.yb); outlineIn(EL, dq, regions); hatchIn(EL, dq, 90, 0.5, regions);\n    add(end);\n  }\n\n  /* ---------- carved medina door: horseshoe arch, lattice, studs ---------- */\n  function medinaDoor(L, cx, yb, dw, dh, local) {\n    const r = dw / 2 * 1.12, cy = yb - dh + r, frameL = (L + 2) % nL, leafL = (L + 1) % nL;\n    const disk = diskPoly(cx, cy, r, 32), body = R(cx - dw / 2, cy, cx + dw / 2, yb), regions = [mkPoly(disk), mkPoly(body)];\n    // outer frame band (zellige-like zigzag)\n    const fr = r + 2.2 * S, fdisk = diskPoly(cx, cy, fr, 32);\n    const ring = []; for (let i = 0; i <= 40; i++) { const a = Math.PI * 0.82 + Math.PI * 1.36 * i / 40, rr = i % 2 ? fr - 0.6 : r + 0.6; ring.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]); }\n    emit(frameL, ring);\n    const fa = []; for (let i = 0; i <= 40; i++) { const a = Math.PI * 0.82 + Math.PI * 1.36 * i / 40; fa.push([cx + fr * Math.cos(a), cy + fr * Math.sin(a)]); }\n    emit(frameL, fa); emit(frameL, [[cx - dw / 2 - 2.2 * S, cy + 0.5 * r], [cx - dw / 2 - 2.2 * S, yb]]); emit(frameL, [[cx + dw / 2 + 2.2 * S, cy + 0.5 * r], [cx + dw / 2 + 2.2 * S, yb]]);\n    // leaves: diamond lattice and studs, recessed (shadow on top-left)\n    const hor = []; for (let i = 0; i <= 32; i++) { const a = Math.PI * 0.82 + Math.PI * 1.36 * i / 32; hor.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }\n    emit(leafL, hor.concat([[cx + dw / 2, yb], [cx - dw / 2, yb], hor[0]]));\n    const lat = Math.max(1.6 * S, dw / 6);\n    hatchIn(leafL, R(cx - r, cy - r, cx + r, yb), 45, lat, regions); hatchIn(leafL, R(cx - r, cy - r, cx + r, yb), 135, lat, regions);\n    hatchIn(leafL, R(cx - r, cy - r, cx + r, yb), 90, Math.max(0.5, sp * 0.8), [mkPoly(R(cx - dw / 2, cy - r, cx - dw / 2 + dw * 0.12, yb)), mkPoly(R(cx - r, cy - r * 0.6, cx + r, cy - r * 0.4))]);\n    emit(leafL, [[cx, cy - r * 0.5], [cx, yb]]);\n    for (let y = cy; y < yb - 1; y += lat * 1.4) for (const x of [cx - dw * 0.3, cx + dw * 0.3]) emit(frameL, diskPoly(x, y, 0.45, 6).concat([[x + 0.45, y]]));\n    local.push(fdisk, R(cx - dw / 2 - 2.2 * S, cy, cx + dw / 2 + 2.2 * S, yb));\n    if (rng.chance(0.6)) lantern(role(3, 1), cx + dw / 2 + 5 * S, cy - r * 0.4, 3 * S);\n  }\n\n  /* ---------- bougainvillea cascading from a roof edge ---------- */\n  function bougainvillea(x0, x1, yTop, drop, local) {\n    const n = Math.round((x1 - x0) / (1.4 * S) * 3);\n    for (let i = 0; i < n; i++) {\n      const u = rng.next(), x = x0 + (x1 - x0) * u, dd = drop * Math.pow(rng.next(), 1.6) * (0.4 + 0.6 * Math.sin(Math.PI * u));\n      const r = rng.range(0.7, 1.4) * S, y = yTop + dd, c = diskPoly(x, y, r, 8), Lf = rng.chance(0.78) ? MAG : GREEN;\n      outline(Lf, c); if (rng.chance(0.6)) hatch(Lf, c, rng.range(0, 180), 0.55);\n      local.push(c);\n    }\n  }\n\n  /* ---------- foreground first (it hides what is behind it) ---------- */\n  drawGround();\n  const front = B.filter(b => b.tier === 0).sort((a, b) => a.x0 - b.x0);\n  // trees and plants in front of the houses\n  for (const b of front) { if (b.alley) continue; if (rng.chance((b.low ? 0.75 : 0.3) * p.trees)) plantTree(b); }\n  // washing lines between front buildings\n  for (let i = 0; i + 1 < front.length; i++) {\n    if (!rng.chance(0.4 * p.scenery)) continue;\n    const a = front[i], b = front[i + 1];\n    const yTop = Math.max(a.top, b.top) + 10 * S, yBot = ground - 22 * S; if (yBot - yTop < 10 * S) continue;\n    const y = rng.range(yTop, yBot), xa = a.x0 + (a.x1 - a.x0) * 0.3, xb = b.x0 + (b.x1 - b.x0) * 0.7, sag = (xb - xa) * 0.06;\n    const line = []; for (let k = 0; k <= 24; k++) { const t = k / 24; line.push([xa + (xb - xa) * t, y + sag * 4 * t * (1 - t)]); }\n    const items = [];\n    const n = Math.max(2, Math.floor((xb - xa) / (9 * S)));\n    for (let k = 0; k < n; k++) {\n      if (!rng.chance(0.8)) continue;\n      const t = (k + 0.5) / n, cx = xa + (xb - xa) * t, cy = y + sag * 4 * t * (1 - t), w = rng.range(4, 7) * S, h = rng.range(5, 10) * S, L = rng.int(0, nL - 1), kind = rng.int(0, 2);\n      let parts;\n      if (kind === 0) parts = [R(cx - w / 2, cy, cx + w / 2, cy + h), [[cx - w / 2, cy], [cx - w / 2 - w * 0.35, cy + h * 0.35], [cx - w / 2, cy + h * 0.42]], [[cx + w / 2, cy], [cx + w / 2 + w * 0.35, cy + h * 0.35], [cx + w / 2, cy + h * 0.42]]]; // shirt\n      else if (kind === 1) parts = [R(cx - w / 2, cy, cx - 0.4, cy + h * 1.2), R(cx + 0.4, cy, cx + w / 2, cy + h * 1.2), R(cx - w / 2, cy, cx + w / 2, cy + h * 0.25)]; // trousers\n      else parts = [[[cx - w / 2, cy], [cx + w / 2, cy], [cx + w / 2 - w * 0.1, cy + h * 0.9], [cx - w / 2 + w * 0.1, cy + h * 0.8]]]; // towel\n      items.push([L, parts]);\n    }\n    for (const [L, parts] of items) for (const q of parts) { outline(L, q); hatch(L, q, rng.pick([0, 90, 45]), sp * 1.2); }\n    emit(role(7, 0), line);\n    for (const [, parts] of items) for (const q of parts) occluders.push(mkPoly(q));\n  }\n\n  for (const b of order) {\n    sp = p.hatchSpacing * (1 + p.atmosphere * 0.5 * b.tier);     // farther = lighter (aerial perspective)\n    const far = b.tier > 0 && rng.chance(p.atmosphere * 0.5 * b.tier);\n    if (b.alley) { // an open narrow street between its neighbours, seen in depth\n      const l = B.find(o => o.tier === 0 && o.col === b.col - 1), r = B.find(o => o.tier === 0 && o.col === b.col + 1);\n      const lowest = Math.max(l ? l.top : b.top, r ? r.top : b.top);\n      const yTop = Math.min(ground - 25 * S, lowest + (ground - lowest) * rng.range(0.0, 0.2));\n      const L = colLayer[b.c][0];\n      if (rng.chance(0.5)) { // a 'sabat': a small house bridging the street\n        const bh = clamp((ground - yTop) * rng.range(0.12, 0.2), 6 * S, 22 * S), br = R(b.x0, yTop, b.x1, yTop + bh), BL = rng.int(0, nL - 1);\n        const ww = (b.x1 - b.x0) * 0.3, wq = R((b.x0 + b.x1) / 2 - ww / 2, yTop + bh * 0.25, (b.x0 + b.x1) / 2 + ww / 2, yTop + bh * 0.7);\n        windowRecess((BL + 1) % nL, wq[0][0], wq[0][1], wq[1][0], wq[2][1], rng.chance(0.5), 'rect'); occluders.push(mkPoly(wq));\n        outline(BL, br); hatch(BL, br, rng.pick(angles), sp * 1.2); hatch(BL, R(b.x0, yTop + bh, b.x1, yTop + bh + 1.6 * S), 135, 0.5);\n        occluders.push(mkPoly(br));\n        alley(L, b.x0, yTop + bh, b.x1, ground, [mkPoly(R(b.x0, yTop + bh, b.x1, ground))], false);\n      } else alley(L, b.x0, yTop, b.x1, ground, [mkPoly(R(b.x0, yTop, b.x1, ground))], false);\n      continue;\n    }\n    const { x0, x1, top, bottom, d } = b;\n    const W = x1 - x0, H = bottom - top; if (W < 3 || H < 5) continue;\n    const ddx = DX * d, ddy = DY * d;\n    const floors = b.low ? clamp(Math.round(H / (28 * S)), 1, 2) : clamp(Math.round(nRows * H / (ah * 0.85)), 1, nRows);\n    const fh = []; let fs = 0; for (let r = 0; r < floors; r++) { const k = rng.chance(variety * 0.6) ? rng.pick([0.7, 1, 1.4]) : 1; fh.push(k); fs += k; }\n    const fy = [top]; for (const k of fh) fy.push(fy[fy.length - 1] + k / fs * H);\n    const roofType = b.low ? rng.pick(['flat', 'crenel', 'dome', 'gable']) : (rng.chance(0.4 + 0.3 * variety) ? 'gable' : rng.chance(0.25 * variety) ? 'dome' : 'flat');\n    const topLayer = colLayer[b.c][0];\n    const mixL = L => (L + 3 + (b.c % 2)) % nL;             // second pen used to tint shadows (optical colour mixing)\n    const mix = p.colourMix;\n\n    /* side face (in shadow) — one band per floor, cross-hatched; part of the hatch in a second colour */\n    for (let r = 0; r < floors; r++) {\n      const L = colLayer[b.c][r % nRows];\n      const q = [[x1, fy[r]], [x1 + ddx, fy[r] + ddy], [x1 + ddx, fy[r + 1] + ddy], [x1, fy[r + 1]]];\n      outline(L, q);\n      hatch(L, q, 90, sp * 1.05);\n      hatch(nL > 1 && rng.chance(mix) ? mixL(L) : L, q, 30, sp * 1.3);\n      if (p.shadow > 0.5) hatch(L, q, 150, sp * 1.6);\n    }\n    /* roof */\n    const topQ = [[x0, top], [x1, top], [x1 + ddx, top + ddy], [x0 + ddx, top + ddy]];\n    const roofPolys = [];\n    if (roofType === 'flat' || roofType === 'crenel') {\n      outline(topLayer, topQ); hatch(topLayer, topQ, 0, sp * 3.5);\n      if (roofType === 'crenel') { // merlons along the front edge\n        const mw = clamp(W / 9, 1.6 * S, 4 * S), mh = mw * 0.9; const n = Math.max(2, Math.floor(W / (mw * 2)));\n        for (let i = 0; i < n; i++) { const mx0 = x0 + (W - (2 * n - 1) * mw) / 2 + i * 2 * mw, m = R(mx0, top - mh, mx0 + mw, top); outline(topLayer, m); hatch(topLayer, m, 90, sp * 1.6); roofPolys.push(m); }\n      }\n      emit(topLayer, [[x0 - 0.8, top + 1.2], [x1, top + 1.2]]);\n      hatch(topLayer, R(x0, top + 1.2, x1, top + 2.6), 135, Math.max(0.45, sp * 0.7));\n    } else if (roofType === 'gable') {\n      const ph = clamp(W * 0.32, 5 * S, 22 * S), mx = (x0 + x1) / 2;\n      const tri = [[x0, top], [mx, top - ph], [x1, top]];\n      const slope = [[mx, top - ph], [mx + ddx, top - ph + ddy], [x1 + ddx, top + ddy], [x1, top]];\n      const rl = rng.chance(mix) ? (topLayer + 1) % nL : topLayer;          // tiles may take another colour\n      outline(topLayer, tri); hatch(topLayer, tri, 0, sp * 2.6);\n      outline(rl, slope); hatch(rl, slope, 60, sp * 0.9); hatch(nL > 1 && rng.chance(mix) ? mixL(rl) : rl, slope, 150, sp * 1.4);\n      emit(topLayer, [[x0 - 1, top], [x1 + 1, top]]);\n      roofPolys.push(tri, slope);\n    } else { // dome: half ellipse on a drum, shaded on the right\n      const dl = nL > 1 ? (topLayer + 2) % nL : topLayer, rx = W * 0.42, ry = Math.min(rx * 0.9, 26 * S), cx = (x0 + x1) / 2 + ddx * 0.4, cy = top + ddy * 0.4;\n      outline(topLayer, topQ); hatch(topLayer, topQ, 0, sp * 3.5);\n      const dome = []; for (let i = 0; i <= 28; i++) { const a = Math.PI + Math.PI * i / 28; dome.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); }\n      emit(dl, dome); emit(dl, [[cx - rx, cy], [cx + rx, cy]]);\n      // meridian lines + shading toward the right\n      for (const f of [-0.55, 0, 0.55]) { const m = []; for (let i = 0; i <= 20; i++) { const t = Math.PI / 2 * i / 20; m.push([cx + rx * f * Math.cos(t), cy - ry * Math.sin(t)]); } emit(dl, m); }\n      const shadeD = []; for (let i = 0; i <= 14; i++) { const a = 1.5 * Math.PI + 0.5 * Math.PI * i / 14; shadeD.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); }\n      shadeD.push([cx + rx * 0.15, cy]); shadeD.push([cx + rx * 0.15, cy - ry]);\n      hatch(dl, shadeD, 70, sp * 0.9); hatch(dl, shadeD, 160, sp * 1.3);\n      hatch(dl, dome.concat([[cx - rx, cy]]), 20, sp * 2.4);\n      emit(dl, [[cx, cy - ry], [cx, cy - ry - 4 * S]]); // finial\n      roofPolys.push(dome);\n    }\n    /* front face, floor by floor: details first (they hide the wall hatch behind them) */\n    for (let r = 0; r < floors; r++) {\n      const L = colLayer[b.c][r % nRows], y0 = fy[r], y1 = fy[r + 1], fhh = y1 - y0;\n      const ground = r === floors - 1;\n      const local = [];\n      // an arched passage through the ground floor, opening on a street in depth\n      let passage = null;\n      if (ground && b.tier === 0 && !b.low && !far && W > 26 * S && fhh > 16 * S && rng.chance(p.alleys * 0.45)) {\n        const ow = W * rng.range(0.32, 0.45), ocx = x0 + W * rng.range(0.3, 0.7), ox0 = Math.max(x0 + 1.5 * S, ocx - ow / 2), ox1 = Math.min(x1 - 1.5 * S, ox0 + ow), rr = (ox1 - ox0) / 2, cxx = (ox0 + ox1) / 2;\n        const spring = y1 - fhh * 0.88 + rr;\n        const half = []; for (let i = 0; i <= 20; i++) { const a = Math.PI + Math.PI * i / 20; half.push([cxx + rr * Math.cos(a), spring + rr * Math.sin(a)]); }\n        const regs = [mkPoly(R(ox0, spring, ox1, y1)), mkPoly(half)];\n        passage = { ox0, ox1 };\n        // voussoirs and jambs, in front of the passage\n        const band = Math.max(1.6 * S, rr * 0.16), PL = (L + 1) % nL;\n        const outer = half.map(q => [cxx + (q[0] - cxx) * (1 + band / rr), spring + (q[1] - spring) * (1 + band / rr)]);\n        emit(PL, half); emit(PL, outer);\n        for (let i = 0; i <= 20; i += 2) emit(PL, [half[i], outer[i]]);\n        for (let i = 0; i < 20; i++) { const q = [half[i], half[i + 1], outer[i + 1], outer[i]]; if (i % 4 < 2) hatch(PL, q, 90, 0.55); local.push(q); }\n        for (const jx of [ox0 - band, ox1]) { const j = R(jx, spring, jx + band, y1); outline(PL, j); hatch(PL, j, 0, sp * 1.1); local.push(j); }\n        alley(L, ox0, spring - rr, ox1, y1, regs, true);\n        local.push(R(ox0, spring, ox1, y1), half);\n      }\n      // bougainvillea pouring from the roof edge\n      if (r === 0 && !far && rng.chance(0.3 * p.trees)) bougainvillea(x0 + W * rng.range(0, 0.3), x0 + W * rng.range(0.55, 1), y0, Math.min(fhh * 1.4, 32 * S), local);\n      // windows (recessed) with coloured shutters\n      let wl = rng.int(0, nL - 1); if (nL > 1 && wl === L) wl = (wl + 1) % nL;\n      const shutL = nL > 2 ? (wl + 1 + (wl + 1 === L ? 1 : 0)) % nL : wl;\n      const kind = rng.chance(variety * 0.4) ? 'arch' : 'rect';\n      const ww = clamp(W * rng.range(0.15, 0.26), 3.5 * S, 14 * S), wh = clamp(fhh * rng.range(0.42, 0.6), 4 * S, 16 * S);\n      const nW = Math.max(1, Math.floor(W / (ww * 1.9)));\n      const mixed = rng.chance(0.45), shutters = !far && rng.chance(0.35 + 0.4 * mix) && ww < W * 0.3;\n      const hasAwning = !far && !passage && ground && p.detailLevel >= 1 && rng.chance(0.25 + 0.4 * mix) && fhh > 10 * S;\n      for (let i = 0; i < nW; i++) {\n        if (!rng.chance(p.windowDensity * (far ? 0.6 : 1))) continue;\n        const cx = x0 + W * (i + 0.5) / nW, cy = y0 + fhh * (hasAwning ? 0.62 : 0.5);\n        if (cx - ww / 2 < x0 + 1 || cx + ww / 2 > x1 - 1 || wh > fhh - 2) continue;\n        if (passage && cx + ww / 2 > passage.ox0 - 2 * S && cx - ww / 2 < passage.ox1 + 2 * S) continue;\n        windowRecess(wl, cx - ww / 2, cy - wh / 2, cx + ww / 2, cy + wh / 2, mixed ? rng.chance(0.5) : rng.chance(0.25), kind);\n        local.push(R(cx - ww / 2 - 0.6, cy - wh / 2, cx + ww / 2 + 0.6, cy + wh / 2 + 0.9));\n        if (shutters) for (const sx of [cx - ww / 2 - ww * 0.42, cx + ww / 2]) {\n          const sh = R(sx, cy - wh / 2, sx + ww * 0.42, cy + wh / 2);\n          if (sh[0][0] < x0 + 0.5 || sh[1][0] > x1 - 0.5) continue;\n          outline(shutL, sh); for (let k = 1; k < 6; k++) { const yy = cy - wh / 2 + wh * k / 6; emit(shutL, [[sx, yy], [sx + ww * 0.42, yy]]); }\n          hatch(shutL, sh, 0, sp * 1.1); local.push(sh);\n        }\n      }\n      // striped awning over the ground floor (two colours), with its shadow\n      if (hasAwning) {\n        const aL1 = (L + 1) % nL, aL2 = nL > 2 ? (L + 2) % nL : aL1, ay0 = y0 + fhh * 0.22, ay1 = ay0 + clamp(fhh * 0.16, 2.5 * S, 7 * S), ax0 = x0 + W * 0.06, ax1 = x1 - W * 0.06, ext = (ay1 - ay0) * 0.5;\n        const n = Math.max(4, Math.round((ax1 - ax0) / (2.2 * S)));\n        for (let i = 0; i < n; i++) {\n          const u0 = ax0 + (ax1 - ax0) * i / n, u1 = ax0 + (ax1 - ax0) * (i + 1) / n;\n          const st = [[u0, ay0], [u1, ay0], [u1 + (u1 - (ax0 + ax1) / 2) * 0.06, ay1], [u0 + (u0 - (ax0 + ax1) / 2) * 0.06, ay1]];\n          const Lx = i % 2 ? aL2 : aL1; outline(Lx, st); hatch(Lx, st, 90, i % 2 ? sp * 0.8 : sp * 1.4);\n        }\n        // scalloped edge\n        const sc = []; for (let i = 0; i <= n * 6; i++) { const u = ax0 + (ax1 - ax0) * i / (n * 6); sc.push([u, ay1 + Math.abs(Math.sin(i / 6 * Math.PI)) * ext * 0.6]); }\n        emit(aL1, sc);\n        hatch(L, R(ax0, ay1 + ext * 0.6, ax1, ay1 + ext * 0.6 + 2.2 * S), 135, Math.max(0.45, sp * 0.65));\n        local.push([[ax0, ay0], [ax1, ay0], [ax1 + 0.2, ay1 + ext * 0.6], [ax0 - 0.2, ay1 + ext * 0.6]]);\n      }\n      // balcony with plant pots\n      if (r > 0 && rng.chance(p.balconyFreq) && fhh > 8 * S) {\n        const bl = (L + 2) % nL, bx0 = x0 + W * 0.08, bx1 = x1 - W * 0.08, rh = clamp(fhh * 0.14, 2, 5);\n        balcony(bl, bx0, y1 - 0.9, bx1, rh);\n        local.push(R(bx0, y1 - 0.9, bx1 + 2, y1 + 3));\n        if (rng.chance(0.4 + 0.5 * mix)) { // pots and foliage in another colour\n          const pl = nL > 3 ? (L + 4) % nL : bl, np = rng.int(2, 5);\n          for (let k = 0; k < np; k++) {\n            const px = bx0 + (bx1 - bx0) * (k + 0.5) / np, py = y1 - 0.9 - rh;\n            for (let j = 0; j < 5; j++) emit(pl, lib.circlePoly(px + rng.range(-1.2, 1.2) * S, py - rng.range(0.5, 2.2) * S, rng.range(0.6, 1.3) * S, 0.5));\n          }\n        }\n      }\n      // columns on ornate ground floors\n      if (p.detailLevel >= 1 && ground && !hasAwning && W > 16 * S && rng.chance(0.45 * variety)) {\n        const n = rng.int(2, 4), cw = clamp(W * 0.035, 1.4, 4);\n        for (let k = 0; k < n; k++) { const ccx = x0 + W * (k + 1) / (n + 1); column((L + nL - 1) % nL, ccx, y0 + fhh * 0.12, y1 - 0.5, cw); local.push(R(ccx - cw, y0 + fhh * 0.12, ccx + cw, y1)); }\n      }\n      // door on the ground floor (recessed)\n      if (ground && !passage && rng.chance(0.65)) {\n        const medina = !far && rng.chance(0.45);\n        const dw = clamp(W * (medina ? 0.22 : 0.18), 4 * S, (medina ? 14 : 12) * S), dh = clamp(fhh * (medina ? 0.78 : 0.7), 6 * S, (medina ? 22 : 18) * S), dx = x0 + W * rng.range(0.3, 0.7);\n        if (dx - dw / 2 - 3 * S > x0 + 1 && dx + dw / 2 + 3 * S < x1 - 1) {\n          if (medina) medinaDoor(L, dx, y1, dw, dh, local);\n          else { windowRecess((L + 1) % nL, dx - dw / 2, y1 - dh, dx + dw / 2, y1, false, rng.chance(0.5) ? 'arch' : 'rect'); local.push(R(dx - dw / 2 - 0.6, y1 - dh, dx + dw / 2 + 0.6, y1)); }\n        }\n      }\n      // now the wall: these details hide its hatch\n      for (const q of local) occluders.push(mkPoly(q));\n      const cell = R(x0, y0, x1, y1);\n      outline(L, cell);\n      // tonal gradient: lighter at the top of the floor, denser toward the bottom\n      const ang = rng.pick(angles), bands = 3;\n      for (let k = 0; k < bands; k++) hatch(L, R(x0, y0 + fhh * k / bands, x1, y0 + fhh * (k + 1) / bands), ang, sp * (1.45 - 0.22 * k));\n      // two-tone plinth on the ground floor\n      if (ground && rng.chance(0.3 + 0.5 * mix)) {\n        const pl = (L + 5) % nL, ph = Math.min(fhh * 0.14, 5 * S);\n        if (rng.chance(0.45)) { // zellige band: zigzag diamonds in two colours\n          const pl2 = (L + 3) % nL, zz = [], zz2 = []; for (let x = x0, i = 0; x <= x1 + 0.01; x += ph / 2, i++) { zz.push([x, i % 2 ? y1 - ph : y1]); zz2.push([x, i % 2 ? y1 : y1 - ph]); }\n          emit(pl, zz); emit(pl2, zz2); emit(pl, [[x0, y1 - ph], [x1, y1 - ph]]);\n          for (let x = x0 + ph / 2; x < x1; x += ph) { const dq = [[x, y1 - ph * 0.8], [x + ph * 0.3, y1 - ph / 2], [x, y1 - ph * 0.2], [x - ph * 0.3, y1 - ph / 2]]; hatch(pl2, dq, 0, 0.5); }\n        } else { hatch(pl, R(x0, y1 - ph, x1, y1), ang + 90, sp * 0.9); emit(pl, [[x0, y1 - ph], [x1, y1 - ph]]); }\n      }\n      shadeIn(L, cell, Math.max(0.45, sp * 0.8));\n      if (r > 0) hatch(L, R(x0, y0, x1, y0 + 0.9), 135, 0.5);\n    }\n    for (const q of roofPolys) occluders.push(mkPoly(q));\n    /* roof furniture */\n    if (p.detailLevel >= 2 && rng.chance(0.45)) if (roofType !== 'dome') antenna((topLayer + 3) % nL, x0 + W * rng.range(0.2, 0.8), top + (roofType === 'gable' ? 0 : ddy * 0.5), rng.range(5, 13) * S);\n    if (p.detailLevel >= 1 && (roofType === 'flat' || roofType === 'crenel') && rng.chance(0.35)) { // chimney as a small box\n      const cw = rng.range(2, 4.5) * S, ch = rng.range(4, 9) * S, cx = x0 + W * rng.range(0.15, 0.7), cy = top + ddy * 0.4;\n      const fr = R(cx, cy - ch, cx + cw, cy), sd = [[cx + cw, cy - ch], [cx + cw + DX * cw * 0.8, cy - ch + DY * cw * 0.8], [cx + cw + DX * cw * 0.8, cy + DY * cw * 0.8], [cx + cw, cy]];\n      const L = (topLayer + 1) % nL; outline(L, fr); hatch(L, fr, 45, sp * 1.4); outline(L, sd); hatch(L, sd, 90, sp * 0.8); hatch(L, sd, 30, sp * 1.2);\n      occluders.push(mkPoly(fr), mkPoly(sd));\n    }\n    /* this building now hides everything behind it, and casts a shadow to the right */\n    const front = R(x0, top, x1, bottom), side = [[x1, top], [x1 + ddx, top + ddy], [x1 + ddx, bottom + ddy], [x1, bottom]];\n    occluders.push(mkPoly(front), mkPoly(side), mkPoly(topQ));\n    if (p.shadow > 0) {\n      const sl = (d + 8 * S) * p.shadow * 1.6, sx = -LIGHT[0] * sl, sy = -LIGHT[1] * sl * 0.35;\n      shadeRegs.push(mkPoly([[x1 + ddx, top + ddy], [x1 + ddx + sx, top + ddy + sy], [x1 + ddx + sx, bottom], [x1 + ddx, bottom]]));\n    }\n  }\n  sp = p.hatchSpacing;\n  /* ---------- background: distant hills, then the sun behind them ---------- */\n  if (rng.chance(0.42 * p.scenery)) {\n    for (const [k, L] of [[0, HILL], [1, HILL2]]) {\n      const base = skyTop + ah * (0.09 + k * 0.06) * (1 + rng.range(-0.2, 0.2)), amp = ah * (0.09 + 0.05 * k), f = rng.range(0.7, 1.4) / aw, ph = rng.range(0, 100);\n      const ridge = []; for (let x = ax; x <= area.x1 + 0.01; x += 2) ridge.push([x, base - amp * (0.5 + 0.5 * ctx.noise.fbm(x * f + ph, k * 3.3, 3)) - k * ah * 0.04]);\n      emit(L, ridge);\n      // terraced contours: monotone offsets of the ridge, so they never cross; denser toward the valley\n      const depthX = ridge.map(q => ah * 0.3 * (0.75 + 0.25 * ctx.noise.n2(q[0] * 0.006 + k * 9, 3.7)));\n      const nC = 22 + 8 * k;\n      for (let c = 1; c <= nC; c++) { const g = Math.pow(c / nC, 1.6); emit(L, ridge.map((q, i) => [q[0], q[1] + depthX[i] * g])); }\n      for (let i = 0; i + 1 < ridge.length; i++) occluders.push(mkPoly([ridge[i], ridge[i + 1], [ridge[i + 1][0], ground], [ridge[i][0], ground]]));\n    }\n  }\n  if (rng.chance(0.38 * p.scenery)) {\n    const r = clamp(aw * rng.range(0.1, 0.17), 12 * S, 60 * S), cx = ax + aw * rng.range(0.2, 0.8), cy = skyTop + ah * rng.range(0.0, 0.1);\n    for (let rr = r; rr > 0.8; rr -= Math.max(0.7, sp * 1.6)) emit(SUN, lib.circlePoly(cx, cy, rr, 0.6));\n    // retro bands across the lower half\n    for (let k = 1; k <= 5; k++) { const yy = cy + r * (0.15 + k * 0.15), hw = Math.sqrt(Math.max(0, r * r - (yy - cy) ** 2)); if (hw > 1) emit(role(3, 1), [[cx - hw, yy], [cx + hw, yy]]); }\n  }\n\n}\n",
+  "source": "ai",
+  "ai": {
+   "notes": "v5: six random ground types (cobbles, flagstones, stairs, herringbone, perspective tiles, dirt) with curb, planter wall or no edge; trees: palm, cypress, olive, citrus, potted agave and citrus, bougainvillea cascades; narrow alleys in one-point perspective (steps, arches across, lanterns, side windows, bright end facade), also as arched passages through ground floors, sometimes under a bridging house; carved horseshoe doors with lattice and studs, lanterns, zellige plinth bands. v4: complete scene with aerial perspective (farther planes lighter and simpler), a cobbled street with curb in the foreground, palms in front of low houses, washing lines with coloured clothes between buildings, two ranges of distant hills and a retro sun, all with correct hidden lines. v3: low 1–2 storey houses mixed into the front row (flat, crenellated, domed or gabled roofs); colour mixing: shadows and roof tiles cross-hatched with a second pen, tonal gradients on facades, two-tone plinths, striped awnings, coloured shutters, balcony plants, domes. Details hide the wall hatch behind them. v2 (3D): buildings are oblique-projection boxes on up to 3 depth planes, drawn front to back with hidden-line removal. Light comes from the top-left: facades get a single hatch, side walls a dense cross-hatch, roof tops a sparse hatch, gable roofs a shaded slope. Nearer buildings cast hatched shadows on farther ones. Windows and doors are recessed with shaded reveals and sills, balconies project with a shadow underneath, columns are shaded as cylinders.",
+   "model": "claude-opus-5-5",
+   "referenceCount": 7,
+   "created": "2026-12-12T15:28:04.756Z",
+   "rounds": 2,
+   "tokens": {
+    "input": 147820,
+    "output": 35399
+   },
+   "revision": 5,
+   "refinedBy": "Claude (chat)",
+   "refined": "2026-12-12"
+  },
+  "params": {
+   "buildingCount": 7,
+   "floorCount": 5,
+   "depth": 16,
+   "tiers": 3,
+   "heightVar": 0.6,
+   "lowShare": 0.35,
+   "colourMix": 0.7,
+   "atmosphere": 0.6,
+   "scenery": 0.8,
+   "trees": 0.75,
+   "alleys": 0.6,
+   "shadow": 0.8,
+   "hatchSpacing": 0.65,
+   "windowDensity": 0.8,
+   "balconyFreq": 0.45,
+   "detailLevel": 2,
+   "styleVariety": 0.85
+  },
+  "ranges": {
+   "buildingCount": [
+    5,
+    10
+   ],
+   "floorCount": [
+    4,
+    7
+   ],
+   "depth": [
+    11,
+    22
+   ],
+   "tiers": [
+    2,
+    3
+   ],
+   "heightVar": [
+    0.4,
+    0.8
+   ],
+   "lowShare": [
+    0.2,
+    0.5
+   ],
+   "colourMix": [
+    0.5,
+    0.9
+   ],
+   "atmosphere": [
+    0.4,
+    0.8
+   ],
+   "scenery": [
+    0.6,
+    1
+   ],
+   "trees": [
+    0.5,
+    1
+   ],
+   "alleys": [
+    0.35,
+    0.9
+   ],
+   "shadow": [
+    0.6,
+    1
+   ],
+   "hatchSpacing": [
+    0.55,
+    0.85
+   ],
+   "windowDensity": [
+    0.6,
+    0.95
+   ],
+   "balconyFreq": [
+    0.25,
+    0.65
+   ],
+   "detailLevel": [
+    1,
+    2
+   ],
+   "styleVariety": [
+    0.6,
+    1
+   ]
+  }
+ }
+}

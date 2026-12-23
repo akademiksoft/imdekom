@@ -1,0 +1,222 @@
+{
+ "format": "imdecom-style",
+ "formatVersion": 2,
+ "app": "ImDeKom",
+ "appVersion": "16.2026",
+ "style": {
+  "id": "im_fractal_forest_valley",
+  "name": "Fractal Forest Valley",
+  "engine": "code",
+  "version": 2,
+  "palette": [
+   {
+    "hex": "#1f5e3a",
+    "name": ""
+   },
+   {
+    "hex": "#138a4f",
+    "name": ""
+   },
+   {
+    "hex": "#4caf3e",
+    "name": ""
+   },
+   {
+    "hex": "#6b7a2a",
+    "name": ""
+   },
+   {
+    "hex": "#4aa3df",
+    "name": ""
+   },
+   {
+    "hex": "#48607a",
+    "name": ""
+   },
+   {
+    "hex": "#c08a2e",
+    "name": ""
+   },
+   {
+    "hex": "#6d4c41",
+    "name": ""
+   }
+  ],
+  "background": "#f6f3ea",
+  "pens": 8,
+  "penWidth": 0.35,
+  "symmetry": "none",
+  "paramDefs": [
+   {
+    "k": "layers",
+    "l": "Hill layers",
+    "min": 3,
+    "max": 9,
+    "step": 1,
+    "d": 6,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "hillHeight",
+    "l": "Hill height",
+    "min": 0.08,
+    "max": 0.4,
+    "step": 0.01,
+    "d": 0.2,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "river",
+    "l": "River width",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.6,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "meander",
+    "l": "River meander",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.7,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "trees",
+    "l": "Forest density",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.6,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "bigTrees",
+    "l": "Foreground trees",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "d": 2,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "branchDepth",
+    "l": "Branching depth",
+    "min": 4,
+    "max": 9,
+    "step": 1,
+    "d": 7,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "mist",
+    "l": "Mist",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.5,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "aerial",
+    "l": "Aerial perspective",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.6,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "birds",
+    "l": "Birds chance",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.5,
+    "fixed": false,
+    "toggle": false
+   },
+   {
+    "k": "sky",
+    "l": "Sun chance",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.45,
+    "fixed": false,
+    "toggle": false
+   }
+  ],
+  "params": {
+   "layers": 6,
+   "hillHeight": 0.2,
+   "river": 0.6,
+   "meander": 0.7,
+   "trees": 0.6,
+   "bigTrees": 2,
+   "branchDepth": 7,
+   "mist": 0.5,
+   "aerial": 0.6,
+   "birds": 0.5,
+   "sky": 0.45
+  },
+  "ranges": {
+   "layers": [
+    4,
+    8
+   ],
+   "hillHeight": [
+    0.14,
+    0.28
+   ],
+   "river": [
+    0.3,
+    0.9
+   ],
+   "meander": [
+    0.4,
+    1
+   ],
+   "trees": [
+    0.4,
+    0.85
+   ],
+   "bigTrees": [
+    1,
+    3
+   ],
+   "branchDepth": [
+    6,
+    8
+   ],
+   "mist": [
+    0.3,
+    0.8
+   ],
+   "aerial": [
+    0.4,
+    0.8
+   ],
+   "birds": [
+    0.2,
+    0.8
+   ],
+   "sky": [
+    0.25,
+    0.65
+   ]
+  },
+  "code": "function generate(ctx) {\n  const { area, rng, lib, noise } = ctx;\n  const p = ctx.p, nL = ctx.nL;\n  const { clamp, lerp } = lib;\n  const ax = area.x0, ay = area.y0, aw = area.x1 - area.x0, ah = area.y1 - area.y0;\n  const S = Math.min(aw, ah) / 267;\n  const L = i => ((Math.round(i) % nL) + nL) % nL;\n  const TAU = Math.PI * 2;\n  /* ---- hidden-line toolkit: convex occluders, drawn nearest first ---- */\n  function mkPoly(pts) {\n    const n = pts.length, X = new Float64Array(n), Y = new Float64Array(n), EX = new Float64Array(n), EY = new Float64Array(n);\n    let a = 0, x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;\n    for (let i = 0; i < n; i++) { const q = pts[i], r = pts[(i + 1) % n]; a += q[0] * r[1] - r[0] * q[1]; if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }\n    const sg = a >= 0 ? 1 : -1;\n    for (let i = 0; i < n; i++) { const q = pts[i], r = pts[(i + 1) % n]; X[i] = q[0]; Y[i] = q[1]; EX[i] = sg * (r[0] - q[0]); EY[i] = sg * (r[1] - q[1]); }\n    return { pts, s: sg, n, X, Y, EX, EY, x0, y0, x1, y1 };\n  }\n  function inside(ax_, ay_, bx, by, P) {\n    const dx = bx - ax_, dy = by - ay_, X = P.X, Y = P.Y, EX = P.EX, EY = P.EY, n = P.n; let t0 = 0, t1 = 1;\n    for (let i = 0; i < n; i++) {\n      const ex = EX[i], ey = EY[i];\n      const c0 = ex * (ay_ - Y[i]) - ey * (ax_ - X[i]), c1 = ex * dy - ey * dx;\n      if (c1 > -1e-12 && c1 < 1e-12) { if (c0 < 0) return null; continue; }\n      const t = -c0 / c1; if (c1 > 0) { if (t > t0) t0 = t; } else { if (t < t1) t1 = t; }\n      if (t0 >= t1) return null;\n    }\n    return [t0, t1];\n  }\n  /* occluders are indexed on a grid of cells: a segment is tested only against the shapes in the cells it covers */\n  const GC = Math.max(3, 5 * S), GX0 = ax - 40 * S, GY0 = ay - 40 * S;\n  const GW = Math.ceil((aw + 80 * S) / GC) + 1, GH = Math.ceil((ah + 80 * S) / GC) + 1;\n  const cells = new Array(GW * GH), big = [], mark = []; let stamp = 0;\n  const cxOf = x => { const i = Math.floor((x - GX0) / GC); return i < 0 ? 0 : i >= GW ? GW - 1 : i; };\n  const cyOf = y => { const i = Math.floor((y - GY0) / GC); return i < 0 ? 0 : i >= GH ? GH - 1 : i; };\n  function cutsFrom(a, b, P, lx0, lx1, ly0, ly1, cut) {\n    if (P.x1 < lx0 || P.x0 > lx1 || P.y1 < ly0 || P.y0 > ly1) return;\n    const iv = inside(a[0], a[1], b[0], b[1], P); if (iv && iv[1] - iv[0] > 1e-6) cut.push(iv);\n  }\n  function intervals(a, b, list, wantInside) {\n    const lx0 = Math.min(a[0], b[0]), lx1 = Math.max(a[0], b[0]), ly0 = Math.min(a[1], b[1]), ly1 = Math.max(a[1], b[1]);\n    const cut = [];\n    if (list === occ) {\n      for (const P of big) cutsFrom(a, b, P, lx0, lx1, ly0, ly1, cut);\n      const i0 = cxOf(lx0), i1 = cxOf(lx1), j0 = cyOf(ly0), j1 = cyOf(ly1); stamp++;\n      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {\n        const c = cells[j * GW + i]; if (!c) continue;\n        for (let k = 0; k < c.length; k++) { const id = c[k]; if (mark[id] === stamp) continue; mark[id] = stamp; cutsFrom(a, b, occ[id], lx0, lx1, ly0, ly1, cut); }\n      }\n    } else for (const P of list) cutsFrom(a, b, P, lx0, lx1, ly0, ly1, cut);\n    if (wantInside) { if (!cut.length) return []; cut.sort((u, v) => u[0] - v[0]); const out = [cut[0].slice()]; for (const c of cut.slice(1)) { const l = out[out.length - 1]; if (c[0] <= l[1]) l[1] = Math.max(l[1], c[1]); else out.push(c.slice()); } return out; }\n    if (!cut.length) return [[0, 1]];\n    cut.sort((u, v) => u[0] - v[0]); const out = []; let t = 0;\n    for (const c of cut) { if (c[0] > t) out.push([t, c[0]]); if (c[1] > t) t = c[1]; if (t >= 1) break; }\n    if (t < 1) out.push([t, 1]); return out;\n  }\n  const occ = [];\n  function block(pts) {\n    const P = mkPoly(pts), id = occ.length; occ.push(P);\n    const i0 = cxOf(P.x0), i1 = cxOf(P.x1), j0 = cyOf(P.y0), j1 = cyOf(P.y1);\n    if ((i1 - i0 + 1) * (j1 - j0 + 1) > 600) { big.push(P); return; }\n    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const k = j * GW + i; (cells[k] || (cells[k] = [])).push(id); }\n  }\n  /* visible parts of segment a\u2192b behind the occluders, written into VT as [t0,t1] pairs (no allocation) */\n  let CT0 = new Float64Array(64), CT1 = new Float64Array(64), VT = new Float64Array(130);\n  function visOcc(ax_, ay_, bx, by) {\n    const lx0 = ax_ < bx ? ax_ : bx, lx1 = ax_ < bx ? bx : ax_, ly0 = ay_ < by ? ay_ : by, ly1 = ay_ < by ? by : ay_;\n    const dx = bx - ax_, dy = by - ay_; let m = 0;\n    const test = P => {\n      if (P.x1 < lx0 || P.x0 > lx1 || P.y1 < ly0 || P.y0 > ly1) return;\n      const X = P.X, Y = P.Y, EX = P.EX, EY = P.EY, n = P.n; let t0 = 0, t1 = 1;\n      for (let e = 0; e < n; e++) {\n        const ex = EX[e], ey = EY[e], c0 = ex * (ay_ - Y[e]) - ey * (ax_ - X[e]), c1 = ex * dy - ey * dx;\n        if (c1 > -1e-12 && c1 < 1e-12) { if (c0 < 0) return; continue; }\n        const t = -c0 / c1; if (c1 > 0) { if (t > t0) t0 = t; } else { if (t < t1) t1 = t; }\n        if (t0 >= t1) return;\n      }\n      if (t1 - t0 > 1e-6) {\n        if (m >= CT0.length) { const a0 = new Float64Array(m * 2), a1 = new Float64Array(m * 2); a0.set(CT0); a1.set(CT1); CT0 = a0; CT1 = a1; }\n        let k = m++; while (k > 0 && CT0[k - 1] > t0) { CT0[k] = CT0[k - 1]; CT1[k] = CT1[k - 1]; k--; }   // insertion sort by t0\n        CT0[k] = t0; CT1[k] = t1;\n      }\n    };\n    for (let q = 0; q < big.length; q++) test(big[q]);\n    const i0 = cxOf(lx0), i1 = cxOf(lx1), j0 = cyOf(ly0), j1 = cyOf(ly1); stamp++;\n    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {\n      const c = cells[j * GW + i]; if (!c) continue;\n      for (let k = 0; k < c.length; k++) { const id = c[k]; if (mark[id] === stamp) continue; mark[id] = stamp; test(occ[id]); }\n    }\n    if (VT.length < 2 * m + 2) VT = new Float64Array(2 * m + 2);\n    if (!m) { VT[0] = 0; VT[1] = 1; return 1; }\n    let nv = 0, t = 0;\n    for (let k = 0; k < m; k++) { if (CT0[k] > t) { VT[nv++] = t; VT[nv++] = CT0[k]; } if (CT1[k] > t) t = CT1[k]; if (t >= 1) break; }\n    if (t < 1) { VT[nv++] = t; VT[nv++] = 1; }\n    return nv >> 1;\n  }\n  function emit(layer, path) {\n    let cur = null;\n    for (let i = 0; i < path.length - 1; i++) {\n      const a = path[i], b = path[i + 1], ax_ = a[0], ay_ = a[1], dx = b[0] - ax_, dy = b[1] - ay_;\n      const nv = visOcc(ax_, ay_, b[0], b[1]);\n      for (let v = 0; v < nv; v++) {\n        const t0 = VT[2 * v], t1 = VT[2 * v + 1];\n        const pb = [ax_ + dx * t1, ay_ + dy * t1];\n        if (cur && t0 < 1e-9) cur.push(pb); else { if (cur && cur.length > 1) ctx.add(layer, cur); cur = [[ax_ + dx * t0, ay_ + dy * t0], pb]; }\n        if (t1 < 1 - 1e-9) { if (cur.length > 1) ctx.add(layer, cur); cur = null; }\n      }\n      if (!nv && cur) { if (cur.length > 1) ctx.add(layer, cur); cur = null; }\n    }\n    if (cur && cur.length > 1) ctx.add(layer, cur);\n  }\n  function emitIn(layer, path, regions) {\n    for (let i = 0; i < path.length - 1; i++) { const a = path[i], b = path[i + 1];\n      for (const [t0, t1] of intervals(a, b, regions, true)) emit(layer, [[a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1]]); }\n  }\n  /* is a point already hidden by something drawn in front? */\n  function covered(x, y) {\n    const c = cells[cyOf(y) * GW + cxOf(x)];\n    const test = P => { if (x < P.x0 || x > P.x1 || y < P.y0 || y > P.y1) return false; for (let i = 0; i < P.n; i++) if (P.EX[i] * (y - P.Y[i]) - P.EY[i] * (x - P.X[i]) < 0) return false; return true; };\n    if (c) for (let k = 0; k < c.length; k++) if (test(occ[c[k]])) return true;\n    for (const P of big) if (test(P)) return true;\n    return false;\n  }\n  /* a shape whose corners, edge midpoints and centre are all hidden is skipped altogether */\n  function hiddenPoly(pts) {\n    let mx = 0, my = 0; for (const q of pts) { mx += q[0]; my += q[1]; } mx /= pts.length; my /= pts.length;\n    if (!covered(mx, my)) return false;\n    for (let i = 0; i < pts.length; i++) { const q = pts[i], r = pts[(i + 1) % pts.length]; if (!covered(q[0], q[1]) || !covered((q[0] + r[0]) / 2, (q[1] + r[1]) / 2)) return false; }\n    return true;\n  }\n  /* a disk occluder: 12 sides, just outside the drawn outline (nothing behind can show through) */\n  function blockDisk(cx, cy, r, sy = 1) { const k = 1 / Math.cos(Math.PI / 12), q = []; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; q.push([cx + r * k * Math.cos(a), cy + r * k * sy * Math.sin(a)]); } block(q); }\n  const hatch = (layer, poly, ang, sp) => { for (const s of lib.hatchPolygon(poly, ang, sp)) emit(layer, s); };\n  const outline = (layer, poly) => emit(layer, poly.concat([poly[0]]));\n  const R = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];\n  const disk = (cx, cy, r, n = 24, sy = 1) => { const q = []; for (let i = 0; i < n; i++) { const a = i / n * TAU; q.push([cx + r * Math.cos(a), cy + r * sy * Math.sin(a)]); } return q; };\n  /* convex strips under a curve (for occluding everything below a ridge) */\n  function blockBelow(curve, bottom) { for (let i = 0; i + 1 < curve.length; i++) block([curve[i], curve[i + 1], [curve[i + 1][0], bottom], [curve[i][0], bottom]]); }\n  /* horizon buffer: lines are visible only above everything drawn in front */\n  function horizon(step) {\n    const n = Math.ceil(aw / step) + 3, a = new Float64Array(n).fill(Infinity);\n    const idx = x => Math.round((x - ax) / step);\n    return {\n      step, xs: Array.from({ length: n }, (_, i) => ax + i * step),\n      vis(i, y) { return i >= 0 && i < n && y < a[i] - 0.05; },\n      up(i, y) { if (i >= 0 && i < n && y < a[i]) a[i] = y; },\n      at(x) { const i = idx(x); return i >= 0 && i < n ? a[i] : Infinity; },\n      upX(x, y) { const i = idx(x); if (i >= 0 && i < n && y < a[i]) a[i] = y; }\n    };\n  }\n  /* draw a sampled row (y per buffer column) with per-point colour, visible parts only; then raise the horizon */\n  function horizonRow(H, ys, colourAt, keepAt) {\n    let cur = null, curL = -1;\n    const flush = () => { if (cur && cur.length > 1) emit(curL, cur); cur = null; };\n    for (let i = 0; i < ys.length; i++) {\n      const y = ys[i], x = H.xs[i];\n      if (!isFinite(y)) { flush(); continue; }\n      const v = H.vis(i, y) && (!keepAt || keepAt(i));\n      if (v) { const c = colourAt(i); if (cur && c !== curL) { cur.push([x, y]); flush(); } if (!cur) { cur = (i > 0 && isFinite(ys[i - 1]) && H.vis(i - 1, ys[i - 1])) ? [[H.xs[i - 1], ys[i - 1]]] : []; curL = c; } cur.push([x, y]); }\n      else flush();\n    }\n    flush();\n    for (let i = 0; i < ys.length; i++) if (isFinite(ys[i])) H.up(i, ys[i]);\n  }\n  function sun(layer, cx, cy, r, bands) {\n    for (let rr = r; rr > 0.8; rr -= 1.3) emit(layer, disk(cx, cy, rr, Math.max(24, Math.round(rr * 2))).concat([[cx + rr, cy]]));\n    if (bands) for (let k = 1; k <= 5; k++) { const yy = cy + r * (0.15 + k * 0.15), hw = Math.sqrt(Math.max(0, r * r - (yy - cy) ** 2)); if (hw > 1) emit(L(bands), [[cx - hw, yy], [cx + hw, yy]]); }\n    block(disk(cx, cy, r + 0.5, 32));\n  }\n  function ridged(x, y, oct, warp) {\n    const wx = warp * noise.fbm(x + 3.1, y - 1.7, 2), wy = warp * noise.fbm(x - 5.3, y + 2.9, 2);\n    let s = 0, a = 0.5, f = 1, prev = 1, n = 0;\n    for (let o = 0; o < oct; o++) { let r = 1 - Math.abs(noise.n2((x + wx) * f, (y + wy) * f)); r *= r; s += r * a * prev; n += a; prev = clamp(r * 1.6, 0, 1); a *= 0.5; f *= 2.03; }\n    return s / n;\n  }\n\n  const FOR = L(0), EM = L(1), LEAF = L(2), OLIVE = L(3), SKY = L(4), SLATE = L(5), OCHRE = L(6), BARK = L(7);\n  const horizonY = ay + ah * rng.range(0.3, 0.42), floorY = area.y1 + ah * 0.04;\n  const Kp = 3.2, sOf = v => 1 / (1 + Kp * v), ybOf = v => horizonY + (floorY - horizonY) * sOf(v);\n  const cx = ax + aw * rng.range(0.42, 0.58);\n  // river centre line in plan coordinates (u across, v depth)\n  const mf = rng.range(5, 9), mph = rng.range(0, TAU);\n  const riverU = v => 0.5 + p.meander * 0.22 * Math.sin(v * mf + mph) * (1 - 0.4 * v) + 0.04 * noise.n2(v * 3, 9.1);\n  const toX = (u, v) => cx + (u - 0.5) * aw * 2.4 * sOf(v);\n  const riverW = 0.025 + 0.06 * p.river;\n  const LK = Math.round(p.layers);\n  const layerV = k => 0.12 + 0.88 * Math.pow(k / Math.max(1, LK - 1), 0.85);\n  const fade = k => 1 + p.aerial * 1.6 * k / Math.max(1, LK - 1);          // farther = sparser lines\n  const hillCol = k => { const t = k / Math.max(1, LK - 1); return t < 0.2 ? FOR : t < 0.4 ? EM : t < 0.6 ? OLIVE : t < 0.8 ? SLATE : SKY; };\n\n  /* ---------- birds and big foreground trees: nearest, drawn first ---------- */\n  if (rng.chance(p.birds)) { const nb = rng.int(4, 12), bx = ax + aw * rng.range(0.2, 0.8), by = ay + ah * rng.range(0.06, 0.22);\n    for (let i = 0; i < nb; i++) { const x = bx + rng.range(-0.15, 0.15) * aw, y = by + rng.range(-0.06, 0.06) * ah, w = rng.range(1.5, 3.5) * S;\n      emit(SLATE, [[x - w, y - w * 0.3], [x - w * 0.45, y - w * 0.5], [x, y], [x + w * 0.45, y - w * 0.5], [x + w, y - w * 0.3]]); } }\n  function fractalTree(x0, y0, len, depth, layerLeaf) {\n    const branches = [], leaves = [];\n    const grow = (x, y, l, a, d, w) => {\n      const x1 = x + Math.cos(a) * l, y1 = y + Math.sin(a) * l;\n      branches.push([x, y, x1, y1, w, w * 0.68]);\n      if (d <= 0 || l < 1.2 * S) { leaves.push([x1, y1, Math.max(1.8 * S, l * 1.25)]); return; }\n      const n = rng.chance(0.3) ? 3 : 2;\n      for (let i = 0; i < n; i++) { const spread = rng.range(0.25, 0.6), na = a + (n === 2 ? (i ? spread : -spread) : (i - 1) * spread) + rng.range(-0.15, 0.15);\n        grow(x1, y1, l * rng.range(0.66, 0.8), na - 0.08 * Math.cos(na), d - 1, w * 0.68); }\n      if (d < depth - 2 && rng.chance(0.4)) leaves.push([x1, y1, l * 1.1]);\n    };\n    grow(x0, y0, len, -Math.PI / 2 + rng.range(-0.12, 0.12), depth, len * 0.13);\n    leaves.sort((a, b) => b[1] - a[1]);\n    for (const [x, y, r] of leaves) { const d = disk(x + rng.range(-0.3, 0.3) * r, y, r, 14).map(q => [q[0] + rng.range(-0.08, 0.08) * r, q[1] + rng.range(-0.08, 0.08) * r]);\n      const hA = rng.range(20, 70); if (hiddenPoly(d)) continue;\n      outline(layerLeaf, d); hatch(layerLeaf, d, hA, Math.max(0.6, 1.1 * S)); hatch(layerLeaf, d.filter(q => q[0] > x), 135, Math.max(0.6, 0.9 * S)); block(d); }\n    for (const [x, y, x1, y1, w0, w1] of branches) { const dx = x1 - x, dy = y1 - y, l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;\n      const q = [[x + nx * w0, y + ny * w0], [x1 + nx * w1, y1 + ny * w1], [x1 - nx * w1, y1 - ny * w1], [x - nx * w0, y - ny * w0]];\n      emit(BARK, [q[0], q[1]]); emit(BARK, [q[3], q[2]]); if (w0 > 0.6) hatch(BARK, [q[0], q[1], [(x1 + q[1][0]) / 2, (y1 + q[1][1]) / 2], [(x + q[0][0]) / 2, (y + q[0][1]) / 2]], 80, 0.55); block(q); }\n  }\n  const nBig = Math.round(p.bigTrees);\n  for (let i = 0; i < nBig; i++) { const side = i % 2 ? 1 : 0; fractalTree(side ? area.x1 - aw * rng.range(0.04, 0.18) : ax + aw * rng.range(0.04, 0.18), area.y1, ah * rng.range(0.065, 0.1), Math.round(p.branchDepth), i % 2 ? LEAF : EM); }\n  // grass tufts along the bottom\n  for (let i = 0; i < Math.round(aw / (3 * S)); i++) { const x = ax + rng.next() * aw, y = area.y1 - rng.range(0, 6) * S, h = rng.range(2, 5) * S;\n    for (let k = 0; k < 3; k++) emit(OLIVE, [[x + k * 0.6, y], [x + k * 0.6 + rng.range(-1, 1) * h * 0.4, y - h]]); }\n\n  /* ---------- valley floor + river between two depths ---------- */\n  function floorBand(v0, v1) {\n    const n = Math.max(2, Math.round((v1 - v0) * 90));\n    for (let i = 0; i < n; i++) {\n      const va = v0 + (v1 - v0) * i / n, vb = v0 + (v1 - v0) * (i + 1) / n, ya = ybOf(va), yb = ybOf(vb);\n      const ua = riverU(va), ub = riverU(vb), wa = riverW, wb = riverW;\n      const la = toX(ua - wa, va), ra = toX(ua + wa, va), lb = toX(ub - wb, vb), rb = toX(ub + wb, vb);\n      const strip = [[la, ya], [ra, ya], [rb, yb], [lb, yb]];\n      if (p.river > 0.02) {\n        emit(SKY, [[la, ya], [lb, yb]]); emit(SKY, [[ra, ya], [rb, yb]]);\n        if (i % 2 === 0) { const t = rng.range(0.15, 0.45); emit(SKY, [[la + (ra - la) * t, (ya + yb) / 2], [la + (ra - la) * (t + rng.range(0.2, 0.4)), (ya + yb) / 2]]); }\n        block(strip);\n      }\n      // meadow rows on both sides (sparser far away)\n      if (i % Math.max(1, Math.round(1 + va * 4)) === 0) { emit(OLIVE, [[ax - 5, ya], [la - 0.5, ya]]); emit(OLIVE, [[ra + 0.5, ya], [area.x1 + 5, ya]]); }\n    }\n    block([[ax - 5, ybOf(v1)], [area.x1 + 5, ybOf(v1)], [area.x1 + 5, ybOf(v0)], [ax - 5, ybOf(v0)]]);\n  }\n  /* ---------- a hill layer at depth v with a gap where the river runs ---------- */\n  function hillLayer(k) {\n    const v = layerV(k), base = ybOf(v), s = sOf(v), amp = ah * p.hillHeight * (0.45 + 0.55 * s) * rng.range(0.7, 1.1);\n    const rx = toX(riverU(v), v), gap = aw * (0.05 + 0.12 * s) * (0.6 + p.river);\n    const f = rng.range(1.2, 2.4) / aw, ph = rng.range(0, 99), col = hillCol(k), sp = Math.max(0.6, 0.8 * S) * fade(k);\n    const ridge = []; for (let x = ax - 2; x <= area.x1 + 2; x += 1.5) {\n      const dip = p.river > 0.02 ? Math.exp(-(((x - rx) / gap) ** 2)) : 0;\n      ridge.push([x, base - amp * (0.35 + 0.65 * (0.5 + 0.5 * noise.fbm(x * f + ph, k * 3.1, 3))) * (1 - 0.92 * dip) - (k === LK - 1 ? amp * 0.4 * Math.abs(noise.n2(x * f * 4, 7)) : 0)]);\n    }\n    // conifers along the ridge and on the slopes (in front of the hill fill)\n    if (p.trees > 0) {\n      const nt = Math.round(aw / (2.2 * S) * p.trees * (0.4 + s));\n      for (let i = 0; i < nt; i++) {\n        const j = rng.int(0, ridge.length - 1), [x, ry] = ridge[j]; if (ry > base - 1) continue;\n        const y = ry + rng.range(0, 1) ** 2 * (base - ry) * 0.85, th = (2.5 + rng.next() * 3.5) * S * (0.35 + s * 1.2), tw = th * 0.3;\n        const tri = [[x - tw, y], [x, y - th], [x + tw, y]];\n        emit(k < 2 ? FOR : col, [[x - tw, y], [x, y - th], [x + tw, y]]); emit(k < 2 ? FOR : col, [[x, y - th], [x, y + th * 0.15]]);\n        if (k < 3) for (const sg of lib.hatchPolygon([[x, y - th], [x + tw, y], [x, y]], 75, Math.max(0.5, 0.6 * S))) emit(k < 2 ? FOR : col, sg);\n        block(tri);\n      }\n    }\n    // the hill: ridge + contour fill, with a mist band at its foot\n    emit(col, ridge);\n    const depthX = ridge.map(q => (base - q[1]) + 2);\n    const nC = Math.round(ah * 0.25 / sp);\n    const mistTop = p.mist > 0.05 && rng.chance(p.mist) ? rng.range(0.55, 0.8) : 2;\n    for (let c = 1; c <= nC; c++) {\n      const g = c / nC; if (g > mistTop) break;\n      emit(col, ridge.map((q, i) => [q[0], Math.min(base, q[1] + depthX[i] * g)]));\n    }\n    blockBelow(ridge, base + 0.2);\n  }\n  let prevV = 0;\n  for (let k = 0; k < LK; k++) { const v = layerV(k); floorBand(prevV, v); hillLayer(k); prevV = v; }\n  floorBand(prevV, 1.6);\n  /* ---------- sun low in the sky, behind the hills ---------- */\n  if (rng.chance(p.sky)) { const r = aw * rng.range(0.06, 0.1), sx = ax + aw * rng.range(0.2, 0.8), sy = horizonY - ah * rng.range(0.05, 0.2);\n    for (let rr = r; rr > 0.8; rr -= Math.max(0.9, 1.2 * S)) emit(OCHRE, disk(sx, sy, rr, 40).concat([[sx + rr, sy]])); }\n}\n"
+ }
+}
