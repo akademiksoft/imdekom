@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImDeKom v25.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v26.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -179,6 +179,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 .lib-item{display:grid;grid-template-columns:78px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .lib-item:last-child{border-bottom:0}
 .lib-item[draggable=true]{cursor:grab}.lib-item.dragging{opacity:.4}.lib-item.drop-before{box-shadow:inset 0 3px 0 var(--accent)}.lib-item.drop-after{box-shadow:inset 0 -3px 0 var(--accent)}
+.mcol{display:flex;flex-direction:column;gap:inherit;min-width:0}.mcol>.card+.card{margin-top:16px}#site-badge{font-size:12px;padding:5px 10px;border-radius:7px;margin-right:8px;background:#2b2621;color:#cfc6bb;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis}#site-badge[data-k=ok]{color:#9fd39a}#site-badge[data-k=err]{color:#ffab91}#site-badge[data-k=busy],#site-badge[data-k=pending]{color:#f6d6bd}#site-status[data-k=ok]{color:#3c7a37}#site-status[data-k=err]{color:#b3401c}
 #lnk-gen{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:7px;background:#f4efe6;color:#1d1a17;font-weight:600;text-decoration:none;font-size:13px;margin-right:8px}#lnk-gen:hover{background:#fff}
 .lib-item .lt{width:78px;aspect-ratio:10/13;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff}
 .lib-item .lt svg{width:100%;height:100%;display:block}
@@ -194,7 +195,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v25.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v26.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -287,6 +288,21 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
   <!-- ============ MANAGE STYLES ============ -->
   <section class="view" id="view-manage" hidden>
     <div class="manage">
+      <div class="mcol">
+      <div class="card" id="site-card">
+        <div class="bar"><h2>Site (GitHub)</h2><span class="muted small" id="site-status" data-k="off"></span></div>
+        <div id="site-off">
+          <p class="muted" style="margin:4px 0 8px">Connect once and this library is written to the repository folder <span class="mono">styles/</span> after every change (install, batch import, delete, rename, reorder). The Generator (index.html) reads that folder, so <b>everyone sees exactly these styles</b>. On the first connection, styles already on the site that are missing here are added to this library first, so nothing is lost.</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap"><label class="small">Repository <input id="site-repo" style="width:190px" placeholder="owner/name"></label>
+          <label class="small">Token <input id="site-token" type="password" autocomplete="off" style="width:300px" placeholder="github_pat_…"></label>
+          <button class="primary" id="site-connect">Connect</button></div>
+          <p class="small muted" style="margin:8px 0 0">Token: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">create one here</a> (GitHub → Settings → Developer settings → Fine-grained tokens) → Repository access: <b>Only select repositories</b> → this repository → Permissions → <b>Contents: Read and write</b>. It is kept only in this browser (never written to a file or to the site).</p>
+        </div>
+        <div id="site-on" hidden>
+          <p class="muted" style="margin:4px 0 8px">Connected to <b class="mono" id="site-repo-l"></b>. Every change here is published automatically; the Generator shows it in about a minute (Ctrl+F5).</p>
+          <div class="row" style="gap:8px"><button class="primary" id="site-pub">Publish now</button><button id="site-disc" class="ghost">Disconnect this browser</button></div>
+        </div>
+      </div>
       <div class="card">
         <h2>Add Style</h2>
         <h4 style="margin-top:4px">A · Install one style file</h4>
@@ -308,6 +324,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
         <label class="small muted" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="as-batch-test" checked> test-run each style before installing (a style whose code fails is not installed)</label>
         <div id="as-batch-res" hidden style="margin-top:10px"></div>
       </div>
+      </div>
 
       <div class="card">
         <div class="bar">
@@ -317,7 +334,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
           <button id="lib-export">Export styles…</button>
         </div>
         <div id="lib-list"></div>
-        <div class="note">Styles are kept in this browser's storage. Drag a style up or down to change its order in this library. The public <b>Generator</b> shows the styles published in the site's <span class="mono">styles/</span> folder, the same for every visitor. Use <b>Export styles…</b> to back them up or move them to another computer or browser.</div>
+        <div class="note">Drag a style up or down to change its order. With <b>Site (GitHub)</b> connected (below), this library — styles and order — is what the Generator shows to everyone. Use <b>Export styles…</b> to save copies.</div>
       </div>
     </div>
   </section>
@@ -344,7 +361,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '25.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '26.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -1234,11 +1251,111 @@ const Store = {
   },
   _tx(store, mode, fn) { return new Promise((res, rej) => { const t = this.db.transaction(store, mode); const s = t.objectStore(store); const r = fn(s); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }); },
   async all() { if (!this.db) return [...this.mem.values()]; try { return await this._tx('styles', 'readonly', s => s.getAll()) || []; } catch (e) { return [...this.mem.values()]; } },
-  async put(st) { this.mem.set(st.id, st); if (this.db) try { await this._tx('styles', 'readwrite', s => s.put(st)); } catch (e) { } },
-  async del(id) { this.mem.delete(id); if (this.db) try { await this._tx('styles', 'readwrite', s => s.delete(id)); } catch (e) { } },
+  async put(st) { this.mem.set(st.id, st); if (this.db) try { await this._tx('styles', 'readwrite', s => s.put(st)); } catch (e) { } siteSyncSoon(); },
+  async del(id) { this.mem.delete(id); if (this.db) try { await this._tx('styles', 'readwrite', s => s.delete(id)); } catch (e) { } siteSyncSoon(); },
   async getMeta(k) { if (!this.db) return this.meta.get(k); try { const r = await this._tx('meta', 'readonly', s => s.get(k)); return r ? r.v : undefined; } catch (e) { return undefined; } },
-  async setMeta(k, v) { this.meta.set(k, v); if (this.db) try { await this._tx('meta', 'readwrite', s => s.put({ k, v })); } catch (e) { } }
+  async setMeta(k, v) { this.meta.set(k, v); if (this.db) try { await this._tx('meta', 'readwrite', s => s.put({ k, v })); } catch (e) { } if (k === 'order') siteSyncSoon(); }
 };
+
+
+/* =====================================================================
+   SITE SYNC (manage.html): the library is written to the GitHub repository,
+   folder styles/ (one .json per style + styles.json with the order).
+   index.html reads that folder, so every visitor sees the same styles.
+   The token is kept only in this browser (localStorage), never in a file.
+   ===================================================================== */
+const Site = {
+  armed: false, t: 0, busy: false, again: false,
+  token() { return Prefs.get('ghToken', '') || ''; },
+  repo() { return Prefs.get('ghRepo', '') || Site.guess(); },
+  linked() { return Prefs.get('ghLinked', '') === Site.repo(); },
+  guess() { try { const h = location.hostname; if (h.endsWith('.github.io')) { const r = location.pathname.split('/').filter(Boolean)[0]; return h.split('.')[0] + '/' + (r && !/\.html?$/.test(r) ? r : h); } } catch (e) { } return 'akademiksoft/imdekom'; }
+};
+async function gh(path, opt = {}, raw) {
+  const r = await fetch('https://api.github.com/repos/' + Site.repo() + path, Object.assign({}, opt, { cache: 'no-store', headers: Object.assign({ Accept: raw ? 'application/vnd.github.raw' : 'application/vnd.github+json', Authorization: 'Bearer ' + Site.token(), 'X-GitHub-Api-Version': '2022-11-28' }, opt.body ? { 'Content-Type': 'application/json' } : {}) }));
+  if (!r.ok) { let m = ''; try { m = (await r.json()).message || ''; } catch (e) { } const err = new Error(r.status + (m ? ' ' + m : '')); err.status = r.status; throw err; }
+  return r.status === 204 ? null : (raw ? r.text() : r.json());
+}
+function siteFileName(st) { return `ImDeKom_style_${slug(st.name).replace(/-/g, '_')}_v${st.version}.json`; }
+function siteFileJSON(st) { const o = clone(st); return JSON.stringify({ format: 'imdecom-style', formatVersion: APP.styleFormat, app: APP.name, style: o }, null, 1); }
+function siteStatus(kind, msg) {
+  S.siteState = { kind, msg };
+  const b = $('#site-badge'); if (b) { b.dataset.k = kind; b.textContent = { ok: '● Site: ', busy: '◌ Site: ', pending: '◌ Site: ', err: '▲ Site: ', off: '○ Site: ' }[kind] + msg; }
+  const st = $('#site-status'); if (st) { st.textContent = msg; st.dataset.k = kind; }
+}
+function siteSyncSoon() {
+  if (IS_PUBLIC || !Site.armed || !Site.token() || !Site.linked()) return;
+  clearTimeout(Site.t); Site.t = setTimeout(() => siteSync(false), 1500); siteStatus('pending', 'changes waiting to be published…');
+}
+async function libraryInOrder() {
+  const all = (await Store.all()).sort((a, b) => (a.created || '').localeCompare(b.created || '') || a.name.localeCompare(b.name));
+  const order = (await Store.getMeta('order')) || [], pos = new Map(order.map((id, i) => [id, i]));
+  return all.map((st, i) => [st, pos.has(st.id) ? pos.get(st.id) : order.length + i]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+}
+/* write the whole library to styles/ in ONE commit; files of styles no longer in the library are removed */
+async function siteSync(manual) {
+  if (Site.busy) { Site.again = true; return; }
+  Site.busy = true; siteStatus('busy', 'publishing to GitHub…');
+  try {
+    const list = await libraryInOrder(), used = new Set(), files = [];
+    for (const st of list) { let fn = siteFileName(st); if (used.has(fn)) fn = fn.replace(/\.json$/, '_' + String(st.id).replace(/[^a-zA-Z0-9]/g, '').slice(-6) + '.json'); used.add(fn); files.push([fn, siteFileJSON(st)]); }
+    const manifest = JSON.stringify({ format: 'imdecom-site-styles', note: 'Styles shown by the Generator (index.html), in this order. Written by Manage Styles (manage.html).', styles: files.map(f => f[0]) }, null, 1);
+    const ref = await gh('/git/ref/heads/main'), base = await gh('/git/commits/' + ref.object.sha), tree = await gh('/git/trees/' + base.tree.sha + '?recursive=1');
+    const have = tree.tree.filter(t => t.type === 'blob' && /^styles\/[^/]+$/.test(t.path)).map(t => t.path);
+    const entries = files.map(([fn, txt]) => ({ path: 'styles/' + fn, mode: '100644', type: 'blob', content: txt }));
+    entries.push({ path: 'styles/styles.json', mode: '100644', type: 'blob', content: manifest });
+    for (const p of have) if (p !== 'styles/styles.json' && !used.has(p.slice(7))) entries.push({ path: p, mode: '100644', type: 'blob', sha: null });
+    const nt = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree: entries }) });
+    if (nt.sha === base.tree.sha) siteStatus('ok', `up to date · ${files.length} styles`);
+    else {
+      const cm = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: `Styles from Manage Styles: ${files.length} styles`, tree: nt.sha, parents: [ref.object.sha] }) });
+      await gh('/git/refs/heads/main', { method: 'PATCH', body: JSON.stringify({ sha: cm.sha }) });
+      siteStatus('ok', `published ${files.length} styles · on the site in about 1 minute`);
+      if (manual) toast('Published. The Generator shows them in about 1 minute.', 3500);
+    }
+  } catch (e) {
+    const m = e.status === 401 ? 'token not accepted (401)' : e.status === 403 || e.status === 404 ? `no write access to ${Site.repo()} (${e.status})` : e.status === 409 || e.status === 422 ? 'GitHub busy, retrying…' : (e.message || 'network error');
+    siteStatus('err', 'publish failed: ' + m);
+    if (e.status === 409 || e.status === 422) Site.again = true; else if (manual) toast('Publish failed: ' + m, 5000);
+  } finally { Site.busy = false; if (Site.again) { Site.again = false; clearTimeout(Site.t); Site.t = setTimeout(() => siteSync(false), 2500); } }
+}
+/* first connection in a browser: styles already on the site that this library lacks (or has in a lower version) are added here first, so nothing on the site is lost */
+async function sitePull() {
+  let man; try { man = JSON.parse(await gh('/contents/styles/styles.json', {}, true)); } catch (e) { if (e.status === 404) return 0; throw e; }
+  const files = (man.styles || []).map(x => typeof x === 'string' ? x : x.file).filter(Boolean), lib = await Store.all();
+  let n = 0; const was = Site.armed; Site.armed = false;
+  try {
+    for (const fn of files) {
+      let st; try { st = parseStyleFile(JSON.parse(await gh('/contents/styles/' + encodeURIComponent(fn), {}, true))); } catch (e) { continue; }
+      const cur = lib.find(x => x.id === st.id);
+      if (!cur || (cur.version || 0) < st.version) { const now = new Date().toISOString(); await Store.put(Object.assign(clone(st), { created: cur ? cur.created : now, updated: now })); n++; }
+    }
+  } finally { Site.armed = was; }
+  return n;
+}
+async function siteConnect() {
+  const tok = $('#site-token').value.trim(), repo = $('#site-repo').value.trim() || Site.guess();
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { siteStatus('err', 'repository must look like owner/name'); return; }
+  if (tok) Prefs.set('ghToken', tok); Prefs.set('ghRepo', repo); $('#site-token').value = '';
+  if (!Site.token()) { siteStatus('err', 'paste a token first'); return; }
+  siteStatus('busy', 'checking access…');
+  try {
+    const info = await gh('');
+    if (!(info.permissions && (info.permissions.push || info.permissions.admin))) { siteStatus('err', `the token cannot write to ${repo}`); return; }
+    siteStatus('busy', 'reading the styles already on the site…');
+    const n = await sitePull(); await loadStyles(); renderLibrary();
+    Prefs.set('ghLinked', repo); siteUI();
+    if (n) toast(`${n} style${n === 1 ? '' : 's'} from the site added to this library`, 3500);
+    await siteSync(true);
+  } catch (e) { siteStatus('err', e.status === 401 ? 'token not accepted (401)' : e.status === 404 ? `repository ${repo} not found for this token (404)` : 'connection failed: ' + (e.message || e)); }
+}
+function siteDisconnect() { Prefs.set('ghToken', null); Prefs.set('ghLinked', null); siteUI(); siteStatus('off', 'not connected — changes stay in this browser'); }
+function siteUI() {
+  const on = !!Site.token() && Site.linked();
+  $('#site-repo').value = Site.repo();
+  $('#site-off').hidden = on; $('#site-on').hidden = !on;
+  $('#site-repo-l').textContent = Site.repo();
+}
 
 /* =====================================================================
    UI
@@ -2006,9 +2123,9 @@ async function boot() {
     /* the site's styles/ folder (styles/styles.json lists the files in order): everyone sees the same, current styles; the styles built into this page are the fallback */
     S.styles = PUBLIC_STYLES.slice();
     try {
-      const r = await fetch('styles/styles.json', { cache: 'no-store' }); if (!r.ok) throw new Error('no list');
+      const r = await fetch('styles/styles.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('no list');
       const list = await r.json(), files = (list.styles || []).map(x => typeof x === 'string' ? x : x.file).filter(Boolean);
-      const got = await Promise.all(files.map(fn => fetch('styles/' + fn, { cache: 'no-store' }).then(q => q.ok ? q.json() : null).then(j => { try { return j ? parseStyleFile(j) : null; } catch (e) { return null; } }).catch(() => null)));
+      const got = await Promise.all(files.map(fn => fetch('styles/' + encodeURIComponent(fn) + '?t=' + Date.now(), { cache: 'no-store' }).then(q => q.ok ? q.json() : null).then(j => { try { return j ? parseStyleFile(j) : null; } catch (e) { return null; } }).catch(() => null)));
       const ok = got.filter(Boolean); if (ok.length) S.styles = ok;
     } catch (e) { }
     S.siteOrder = S.styles.map(st => st.id); applyPubOrder();
@@ -2027,6 +2144,10 @@ async function boot() {
   await loadStyles();
   const gb = $('nav.tabs [data-tab=generators]'); if (gb) gb.hidden = true;
   const lg = el('a', { id: 'lnk-gen', href: 'index.html', target: 'imdekom-generator', title: 'Open the Generator page (index.html at the same address); it uses this library' }, '▶ Open Generator'); $('#btn-export-public').before(lg);
+  const sb = el('span', { id: 'site-badge', 'data-k': 'off', title: 'Where the Generator gets its styles from' }, ''); lg.before(sb);
+  $('#site-connect').addEventListener('click', siteConnect); $('#site-pub').addEventListener('click', () => siteSync(true)); $('#site-disc').addEventListener('click', siteDisconnect);
+  siteUI(); Site.armed = true;
+  if (Site.token() && Site.linked()) { siteStatus('ok', 'connected · ' + Site.repo()); siteSyncSoon(); } else siteStatus('off', 'not connected — changes stay in this browser');
   showTab('manage');
   if (nb) toast(`${nb} built-in style${nb === 1 ? '' : 's'} installed or updated`, 3500);
 }
