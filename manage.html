@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImDeKom v27.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v28.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -196,7 +196,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v27.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v28.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -215,7 +215,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
         <input type="text" id="style-search" placeholder="Search styles…" style="width:200px;margin-left:8px">
         <span id="order-hint" class="muted" hidden>drag the cards to arrange them</span>
         <div class="sp"></div>
-        <button id="btn-mix" class="primary" title="Mix 2 or 3 styles on one sheet">✦ Style Mix</button>
+        <button id="btn-mix" class="primary" title="Combine styles into one picture: a subject, a background behind it, a texture inside it">✦ Smart Mix</button>
       </div>
       <div id="style-grid" class="grid"></div>
     </div>
@@ -361,11 +361,14 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 </div>
 <div id="mix-modal" class="modal" hidden>
   <div class="modal-box">
-    <div class="row"><h2 style="margin:0;font-size:17px">Style Mix</h2><div class="sp"></div><button id="mix-close" class="ghost">✕</button></div>
-    <p class="muted" style="margin:6px 0 8px">Choose <b>2 or 3 styles</b>. They are drawn on one sheet, each with its own inks: overlaid, split, in a window, in bands, in patches or in rings (you choose, or let Generate pick). The first style ticked is the main one.</p>
-    <div class="row"><input type="text" id="mix-search" placeholder="Search styles…" style="width:220px"><div class="sp"></div><span id="mix-count" class="small muted"></span></div>
-    <div id="mix-list" class="exp-list"></div>
-    <div class="row" style="margin-top:12px"><span class="small muted" id="mix-order"></span><div class="sp"></div><button id="mix-cancel">Cancel</button><button id="mix-go" class="primary" disabled>Mix</button></div>
+    <div class="row"><h2 style="margin:0;font-size:17px">Smart Mix</h2><div class="sp"></div><button id="mix-close" class="ghost">✕</button></div>
+    <p class="muted" style="margin:6px 0 10px">One picture made from 2 or 3 styles, each with a role. The <b>subject</b> keeps its objects (its own background lines are left out) and stands in front. The <b>background</b> is drawn behind it and hidden where the subject is, as in a real drawing. The <b>texture</b> fills the inside of the subject's shapes instead of its usual hatching. Choose a subject and at least one of the other two.</p>
+    <div class="fld" style="grid-template-columns:150px 1fr"><span><b>Subject</b> (in front)</span><select id="mix-subj"></select></div>
+    <div class="row" style="justify-content:flex-end;margin:-2px 0 2px"><button id="mix-swap" class="ghost small" title="Swap subject and background">⇅ swap subject / background</button></div>
+    <div class="fld" style="grid-template-columns:150px 1fr"><span><b>Background</b> (behind)</span><select id="mix-bg"></select></div>
+    <div class="fld" style="grid-template-columns:150px 1fr"><span><b>Texture</b> (inside the subject)</span><select id="mix-tex"></select></div>
+    <p class="small muted" style="margin:8px 0 0">Works best with a subject made of closed shapes (a tree, buildings, capsules, a planet) and a background that fills the sheet (a landscape, a city, patterns).</p>
+    <div class="row" style="margin-top:12px"><span class="small" id="mix-msg" style="color:#b3401c"></span><div class="sp"></div><button id="mix-cancel">Cancel</button><button id="mix-go" class="primary" disabled>Mix</button></div>
   </div>
 </div>
 <div id="toast"></div>
@@ -379,7 +382,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '27.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '28.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -974,67 +977,38 @@ function rangeFor(def, v, frac = 0.15) {
   return [snapParam(def, v - span), snapParam(def, v + span)];
 }
 const CODE_ENGINE = 'code';
-/* ---------------- Style Mix: 2–3 styles drawn on one sheet ----------------
-   Each style draws the whole sheet with its own inks; a region map decides which style keeps which part. */
+/* ---------------- Smart Mix: styles combined by role, into one readable picture ----------------
+   subject  : the objects of one style (its enclosed shapes and the lines that belong to them), in front;
+   background: a second style drawn behind it, hidden where the subject stands (hidden-line removal);
+   texture  : a third style that fills the inside of the subject's shapes, in place of the subject's own fill lines.
+   The shapes are found by drawing the subject on a grid and looking for the areas its lines close. */
 const MIX_ENGINE = 'mix';
-const MIX_MODES = ['random', 'overlay', 'split', 'window', 'bands', 'patchwork', 'rings'];
 const MIX_DEFS = [
-  { k: 'mode', l: 'Mix mode (0 random · 1 overlay · 2 split · 3 window · 4 bands · 5 patchwork · 6 rings)', min: 0, max: 6, step: 1, d: 0 },
-  { k: 'balance', l: 'Share of the first style', min: 0.15, max: 0.85, step: 0.01, d: 0.5 },
-  { k: 'angle', l: 'Angle of split and bands (°)', min: 0, max: 180, step: 1, d: 90 },
-  { k: 'count', l: 'Count (bands, patches, rings)', min: 2, max: 14, step: 1, d: 5 },
-  { k: 'gap', l: 'Empty gap between styles (mm)', min: 0, max: 12, step: 0.5, d: 3 },
-  { k: 'wobble', l: 'Wavy borders (0 straight)', min: 0, max: 1, step: 0.05, d: 0 },
-  { k: 'shape', l: 'Window shape (0 random · 1 circle · 2 rectangle · 3 arch)', min: 0, max: 3, step: 1, d: 0 },
+  { k: 'gap', role: 'background', l: 'Clearance around the subject (mm)', min: 0, max: 10, step: 0.5, d: 2.5 },
+  { k: 'bgDensity', role: 'background', l: 'Background density', min: 0.15, max: 1, step: 0.05, d: 0.8 },
+  { k: 'bgFade', role: 'background', l: 'Background fades out near the subject (0 none)', min: 0, max: 1, step: 0.05, d: 0.35 },
+  { k: 'texDensity', role: 'texture', l: 'Texture density', min: 0.2, max: 1, step: 0.05, d: 1 },
+  { k: 'seal', l: 'Close small breaks in the subject outlines (mm)', min: 0.3, max: 3, step: 0.1, d: 1.2 },
+  { k: 'bigShape', l: 'Largest shape kept as part of the subject (% of sheet)', min: 10, max: 90, step: 1, d: 40 },
+  { k: 'solid', l: 'Solid silhouette: dense lines hide what is behind (mm)', min: 0, max: 15, step: 0.5, d: 6 },
+  { k: 'loose', l: 'Leave out the subject\'s long background lines (0/1)', min: 0, max: 1, step: 1, d: 1, toggle: true },
   { k: 'vary', l: 'New parameters for each style at every Generate (0/1)', min: 0, max: 1, step: 1, d: 1, toggle: true }
 ];
-function makeMixStyle(list) {
-  const parts = list.map(s => clone(s)), k = parts.length, per = Math.max(1, Math.floor(8 / k));
-  const palette = [], seen = new Set();
-  parts.forEach(s => { let n = 0; for (const p of s.palette || []) { if (n >= per) break; const h = p.hex.toLowerCase(); if (seen.has(h)) continue; seen.add(h); palette.push(clone(p)); n++; } });
-  for (const s of parts) for (const p of s.palette || []) { if (palette.length >= 8) break; const h = p.hex.toLowerCase(); if (!seen.has(h)) { seen.add(h); palette.push(clone(p)); } }
-  const pens = clamp(parts.reduce((a, s) => a + clamp(s.pens || 2, 1, per), 0), k, 8);
+const MIX_ROLES = ['subject', 'background', 'texture'];
+function makeMixStyle(subject, background, texture) {
+  const roles = [], parts = [];
+  for (const [r, st] of [['subject', subject], ['background', background], ['texture', texture]]) if (st) { roles.push(r); parts.push(clone(st)); }
+  const palette = [], seen = new Set(), add = p => { const h = p.hex.toLowerCase(); if (!seen.has(h) && palette.length < 8) { seen.add(h); palette.push(clone(p)); } };
+  const take = [5, 2, 2]; parts.forEach((st, i) => (st.palette || []).slice(0, i === 0 ? take[0] : 2).forEach(add));
+  parts.forEach(st => (st.palette || []).forEach(add));
+  const pens = clamp((subject.pens || 3) + parts.length - 1, parts.length, 8);
   const params = {}; for (const d of MIX_DEFS) params[d.k] = d.d;
+  const nm = subject.name + (background ? ' on ' + background.name : '') + (texture ? ' · ' + texture.name + ' texture' : '');
   return {
-    id: 'mix__' + parts.map(s => s.id).join('__'), name: 'Mix: ' + parts.map(s => s.name).join(' + '), version: 1, engine: MIX_ENGINE, parts,
-    description: 'Style mix of ' + parts.map(s => s.name + ' v' + s.version).join(', ') + '. Each style draws with its own inks; the mix mode decides which part of the sheet each one keeps.',
-    palette, pens, background: '#ffffff', penWidth: parts[0].penWidth || 0.35, params,
-    ranges: { balance: [0.3, 0.7], angle: [0, 180], count: [3, 9], gap: [1.5, 5] }
+    id: 'mix__' + parts.map(st => st.id).join('__'), name: nm, version: 1, engine: MIX_ENGINE, parts, roles,
+    description: `Smart mix: ${subject.name} as the subject` + (background ? `, in front of ${background.name}` : '') + (texture ? `, its shapes filled with ${texture.name}` : '') + '.',
+    palette, pens, background: '#ffffff', penWidth: subject.penWidth || 0.35, params, ranges: {}
   };
-}
-/* region map: (x,y) -> index of the style that keeps that point; -1 = every style (overlay) */
-function mixRegion(mode, p, a, k, rng) {
-  const w = a.x1 - a.x0, h = a.y1 - a.y0, m = Math.min(w, h);
-  const cx = (a.x0 + a.x1) / 2 + (rng.next() - 0.5) * 0.24 * w * (mode === 3 || mode === 6 ? 1 : 0), cy = (a.y0 + a.y1) / 2 + (rng.next() - 0.5) * 0.24 * h * (mode === 3 || mode === 6 ? 1 : 0);
-  const b = clamp(+p.balance || 0.5, 0.05, 0.95), th = (+p.angle || 0) * Math.PI / 180, c = Math.cos(th), sn = Math.sin(th), ext = Math.abs(w * c) + Math.abs(h * sn) || 1;
-  const cnt = clamp(Math.round(+p.count) || 5, 2, 30);
-  const cum = []; { let acc = b; cum.push(acc); for (let i = 1; i < k; i++) { acc += (1 - b) / (k - 1); cum.push(acc); } cum[k - 1] = 2; }
-  const pick = t => { for (let i = 0; i < k; i++) if (t < cum[i]) return i; return k - 1; };
-  const wob = clamp(+p.wobble || 0, 0, 1) * 0.045 * m, f1 = (2 + rng.next() * 4) / m * Math.PI, f2 = (2 + rng.next() * 4) / m * Math.PI, ph1 = rng.next() * 7, ph2 = rng.next() * 7;
-  const warp = (x, y) => wob ? [x + wob * Math.sin(y * f1 + ph1), y + wob * Math.sin(x * f2 + ph2)] : [x, y];
-  const along = (x, y) => ((x - (a.x0 + a.x1) / 2) * c + (y - (a.y0 + a.y1) / 2) * sn) / ext + 0.5;
-  if (mode === 1) return () => -1;
-  if (mode === 2) return (x, y) => { [x, y] = warp(x, y); return pick(along(x, y)); };
-  if (mode === 4) return (x, y) => { [x, y] = warp(x, y); const t = along(x, y), i = Math.floor(t * cnt); return ((i % k) + k) % k; };
-  if (mode === 5) {
-    const cols = cnt, rows = Math.max(1, Math.round(cnt * h / w)), cells = [];
-    for (let i = 0; i < cols * rows; i++) { const r = rng.next(); cells.push(r < b ? 0 : 1 + Math.min(k - 2, Math.floor((r - b) / (1 - b) * (k - 1)))); }
-    return (x, y) => { [x, y] = warp(x, y); const ci = clamp(Math.floor((x - a.x0) / w * cols), 0, cols - 1), ri = clamp(Math.floor((y - a.y0) / h * rows), 0, rows - 1); return cells[ri * cols + ci]; };
-  }
-  if (mode === 6) {
-    const R = Math.hypot(Math.max(cx - a.x0, a.x1 - cx), Math.max(cy - a.y0, a.y1 - cy)), rw = R / cnt;
-    return (x, y) => { [x, y] = warp(x, y); const i = Math.floor(Math.hypot(x - cx, y - cy) / rw); return i % k; };
-  }
-  /* 3 window: the first style inside, the others in rings around it */
-  let shape = Math.round(+p.shape) || 0; if (!shape) shape = 1 + Math.floor(rng.next() * 3);
-  const r1 = Math.sqrt(b), r2 = r1 + (1 - r1) * 0.5;
-  const dist = (x, y) => {
-    const dx = (x - cx) / (w / 2), dy = (y - cy) / (h / 2);
-    if (shape === 2) return Math.max(Math.abs(dx), Math.abs(dy)) * 0.92;
-    if (shape === 3) return dy < 0 ? Math.hypot(dx, dy * 1.1) : Math.max(Math.abs(dx), dy * 0.75);
-    return Math.hypot(dx * w / m, dy * h / m) * 0.92;
-  };
-  return (x, y) => { [x, y] = warp(x, y); const d = dist(x, y); return d < r1 ? 0 : (k === 2 || d < r2 ? 1 : 2); };
 }
 /* keep the parts of a path where test(x,y) is true; boundaries found by bisection */
 function clipByTest(path, test, step = 1.2) {
@@ -1055,30 +1029,116 @@ function clipByTest(path, test, step = 1.2) {
   if (cur && cur.length > 1) out.push(cur);
   return out;
 }
+/* ---- grid helpers for the subject's shapes ---- */
+function mixGrid(W, H) { const res = clamp(Math.sqrt(1.1e6 / (W * H)), 1, 3); const gw = Math.ceil(W * res) + 2, gh = Math.ceil(H * res) + 2; return { res, gw, gh, n: gw * gh }; }
+function gridStroke(G, mark, paths, rad) {
+  const { res, gw, gh } = G, r = Math.max(0, Math.round(rad * res)), offs = [];
+  for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (dx * dx + dy * dy <= r * r + 0.5) offs.push(dy * gw + dx);
+  const dot = (x, y) => { const gx = Math.round(x * res) + 1, gy = Math.round(y * res) + 1; if (gx < r + 1 || gy < r + 1 || gx >= gw - r - 1 || gy >= gh - r - 1) { for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const X = gx + dx, Y = gy + dy; if (X >= 0 && Y >= 0 && X < gw && Y < gh && dx * dx + dy * dy <= r * r + 0.5) mark[Y * gw + X] = 1; } return; } const c = gy * gw + gx; for (const o of offs) mark[c + o] = 1; };
+  for (const p of paths) for (let i = 0; i < p.length; i++) {
+    if (i === 0) { dot(p[0][0], p[0][1]); continue; }
+    const a = p[i - 1], b = p[i], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) * res * 1.5));
+    for (let j = 1; j <= n; j++) dot(a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n);
+  }
+}
+/* label the empty areas closed by the strokes; 0 = stroke, -1 = open (reaches the sheet edge), k>0 = closed area k */
+function gridAreas(G, stroke) {
+  const { gw, gh, n } = G, lab = new Int32Array(n), q = new Int32Array(n), sizes = [0];
+  for (let i = 0; i < n; i++) lab[i] = stroke[i] ? 0 : -2;
+  const flood = (start, id) => { let h = 0, t = 0; q[t++] = start; lab[start] = id; let c = 0; while (h < t) { const i = q[h++]; c++; const x = i % gw; if (x > 0 && lab[i - 1] === -2) { lab[i - 1] = id; q[t++] = i - 1; } if (x < gw - 1 && lab[i + 1] === -2) { lab[i + 1] = id; q[t++] = i + 1; } if (i >= gw && lab[i - gw] === -2) { lab[i - gw] = id; q[t++] = i - gw; } if (i < n - gw && lab[i + gw] === -2) { lab[i + gw] = id; q[t++] = i + gw; } } return c; };
+  for (let x = 0; x < gw; x++) { if (lab[x] === -2) flood(x, -1); if (lab[n - gw + x] === -2) flood(n - gw + x, -1); }
+  for (let y = 0; y < gh; y++) { if (lab[y * gw] === -2) flood(y * gw, -1); if (lab[y * gw + gw - 1] === -2) flood(y * gw + gw - 1, -1); }
+  for (let i = 0; i < n; i++) if (lab[i] === -2) sizes.push(flood(i, sizes.length));
+  return { lab, sizes };
+}
+/* chamfer distance (in grid cells) to the nearest cell where src is set */
+function gridDist(G, src) {
+  const { gw, gh, n } = G, d = new Float32Array(n), BIG = 1e9;
+  for (let i = 0; i < n; i++) d[i] = src[i] ? 0 : BIG;
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { const i = y * gw + x; let v = d[i]; if (v === 0) continue; if (x > 0) v = Math.min(v, d[i - 1] + 1); if (y > 0) { v = Math.min(v, d[i - gw] + 1); if (x > 0) v = Math.min(v, d[i - gw - 1] + 1.414); if (x < gw - 1) v = Math.min(v, d[i - gw + 1] + 1.414); } d[i] = v; }
+  for (let y = gh - 1; y >= 0; y--) for (let x = gw - 1; x >= 0; x--) { const i = y * gw + x; let v = d[i]; if (v === 0) continue; if (x < gw - 1) v = Math.min(v, d[i + 1] + 1); if (y < gh - 1) { v = Math.min(v, d[i + gw] + 1); if (x < gw - 1) v = Math.min(v, d[i + gw + 1] + 1.414); if (x > 0) v = Math.min(v, d[i + gw - 1] + 1.414); } d[i] = v; }
+  return d;
+}
+async function mixPart(st, sseed, n, L, settings, vary) {
+  const sp = vary ? sampleParams(st, makeRng((sseed ^ 0x5bd1e995) >>> 0)) : fillParams(st, st.params);
+  const SL = { W: L.W, H: L.H, area: L.area, nL: n, palette: L.palette };
+  let lay = st.engine === CODE_ENGINE ? await CodeRT.run({ code: st.code, params: fillParams(st, sp), W: L.W, H: L.H, area: L.area, seed: sseed, nL: n }) : builtinLayers(st, sp, SL, sseed);
+  const inks = lay.inks || null;
+  if (settings.spread !== false) lay = spreadLayers(lay, SL, sseed);
+  return { lay, inks };
+}
 async function mixScene(style, params, settings, seed, t0, L) {
-  const p = fillParams(style, params), parts = style.parts || [], k = parts.length, nL = L.nL, rng = makeRng((seed ^ 0x6d2b79f5) >>> 0);
-  const mode = (Math.round(+p.mode) || 0) || 1 + Math.floor(rng.next() * 6);
-  const region = mixRegion(mode, p, L.area, k, rng), g = Math.max(0, +p.gap || 0) / 2;
-  const D8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [0.71, 0.71], [-0.71, 0.71], [0.71, -0.71], [-0.71, -0.71]];
-  const keeps = i => (x, y) => { if (region(x, y) !== i) return false; if (!g) return true; for (const [dx, dy] of D8) if (region(x + dx * g, y + dy * g) !== i) return false; return true; };
-  const alloc = []; { let off = 0; for (let i = 0; i < k; i++) { if (nL >= k) { const n = Math.floor(nL / k) + (i < nL % k ? 1 : 0); alloc.push([off, n]); off += n; } else alloc.push([i % nL, 1]); } }
+  const p = fillParams(style, params), parts = style.parts || [], roles = style.roles || ['subject', 'background', 'texture'].slice(0, parts.length);
+  const nL = L.nL, vary = +p.vary >= 0.5, rng = makeRng((seed ^ 0x6d2b79f5) >>> 0);
+  const iS = roles.indexOf('subject'), iB = roles.indexOf('background'), iT = roles.indexOf('texture');
+  /* inks: the subject keeps most of them; background and texture get 1–2 each */
+  const others = (iB >= 0 ? 1 : 0) + (iT >= 0 ? 1 : 0), nOther = nL >= 2 + others ? Math.max(1, Math.min(2, Math.floor(nL / 4))) : 1;
+  const alloc = {}; let off = 0;
+  const nS = Math.max(1, nL - (nL > others ? nOther * others : 0)); alloc.subject = [0, Math.min(nS, nL)]; off = alloc.subject[1] % nL;
+  if (iB >= 0) { alloc.background = [off % nL, nL > others ? nOther : 1]; off += alloc.background[1]; }
+  if (iT >= 0) { alloc.texture = [off % nL, nL > others ? nOther : 1]; }
   const palette = L.palette.map(x => clone(x)), out = []; for (let i = 0; i < nL; i++) out.push([]);
-  for (let i = 0; i < k; i++) {
-    const s = parts[i], sseed = (seed ^ Math.imul(i + 1, 0x9e3779b1)) >>> 0, [off, n] = alloc[i];
-    const sp = +p.vary >= 0.5 ? sampleParams(s, makeRng((sseed ^ 0x5bd1e995) >>> 0)) : fillParams(s, s.params);
-    const SL = { W: L.W, H: L.H, area: L.area, nL: n, palette: L.palette };
-    let lay = s.engine === CODE_ENGINE ? await CodeRT.run({ code: s.code, params: fillParams(s, sp), W: L.W, H: L.H, area: L.area, seed: sseed, nL: n }) : builtinLayers(s, sp, SL, sseed);
-    const inks = lay.inks;
-    if (settings.spread !== false) lay = spreadLayers(lay, SL, sseed);
-    if (inks && settings.palMode !== 'random' && nL >= k) for (let j = 0; j < n && j < inks.length; j++) palette[off + j] = { hex: inks[j], name: colorName(inks[j]) };
-    const test = mode === 1 ? null : keeps(i);
-    lay.forEach((paths, j) => { const dst = out[(off + j) % nL]; for (const path of paths) { if (!test) dst.push(path); else for (const q of clipByTest(path, test)) dst.push(q); } });
+  const seedOf = i => (seed ^ Math.imul(i + 1, 0x9e3779b1)) >>> 0;
+  const S0 = await mixPart(parts[iS], seedOf(0), alloc.subject[1], L, settings, vary);
+  const setInks = (role, inks) => { if (!inks || settings.palMode === 'random') return; const [o, n] = alloc[role]; for (let j = 0; j < n && j < inks.length; j++) if (o + j < nL) palette[o + j] = { hex: inks[j], name: colorName(inks[j]) }; };
+  /* 1. the subject's shapes */
+  const G = mixGrid(L.W, L.H), all = []; S0.lay.forEach(ps => ps.forEach(q => all.push(q)));
+  let st1 = new Uint8Array(G.n); gridStroke(G, st1, all, +p.seal || 1.2);
+  let ar = gridAreas(G, st1);
+  const sheetCells = (L.area.x1 - L.area.x0) * (L.area.y1 - L.area.y0) * G.res * G.res, maxA = (+p.bigShape || 40) / 100 * sheetCells, minA = 4 * G.res * G.res;
+  let keep = ar.sizes.map((c, k) => k > 0 && c <= maxA && c >= minA);
+  /* which subject lines belong to its shapes (touch a kept area); the rest is the subject's own background */
+  const touches = path => { for (let i = 0; i < path.length; i++) { const a = path[i], b = path[Math.min(i + 1, path.length - 1)], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) * G.res)); for (let j = 0; j <= n; j++) { const x = a[0] + (b[0] - a[0]) * j / n, y = a[1] + (b[1] - a[1]) * j / n, gx = Math.round(x * G.res) + 1, gy = Math.round(y * G.res) + 1, R = Math.round((+p.seal || 1.2) * G.res) + 2; for (const [dx, dy] of [[R, 0], [-R, 0], [0, R], [0, -R], [0, 0]]) { const X = gx + dx, Y = gy + dy; if (X < 0 || Y < 0 || X >= G.gw || Y >= G.gh) continue; const l = ar.lab[Y * G.gw + X]; if (l > 0 && keep[l]) return true; } } } return false; };
+  let subjLay = S0.lay;
+  if (+p.loose >= 0.5) {
+    let lenObj = 0, lenAll = 0; const plen = q => { let s = 0; for (let i = 1; i < q.length; i++) s += Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]); return s; };
+    const longL = 0.45 * Math.min(L.W, L.H), wide = q => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of q) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } return x1 - x0 > 0.55 * (L.area.x1 - L.area.x0) || y1 - y0 > 0.55 * (L.area.y1 - L.area.y0); };
+    const filtered = S0.lay.map(ps => ps.filter(q => { const l = plen(q); lenAll += l; if ((l < longL && !wide(q)) || touches(q)) { lenObj += l; return true; } return false; }));
+    if (lenObj > 0.06 * lenAll) {
+      subjLay = filtered;
+      const objs = []; subjLay.forEach(ps => ps.forEach(q => objs.push(q)));
+      st1 = new Uint8Array(G.n); gridStroke(G, st1, objs, +p.seal || 1.2); ar = gridAreas(G, st1); keep = ar.sizes.map((c, k) => k > 0 && c <= maxA && c >= minA);
+    }
+  }
+  const body = new Uint8Array(G.n), inside = new Uint8Array(G.n);
+  for (let i = 0; i < G.n; i++) { const l = ar.lab[i]; if (l === 0) body[i] = 1; else if (l > 0 && keep[l]) { body[i] = 1; inside[i] = 1; } }
+  /* solid silhouette: morphological closing of the subject (dilate, then erode), so dense lines (foliage, hatching) become one body */
+  const solid = Math.max(0, +p.solid || 0) * G.res;
+  if (solid > 0) {
+    const d1 = gridDist(G, body), outside = new Uint8Array(G.n); for (let i = 0; i < G.n; i++) outside[i] = d1[i] > solid ? 1 : 0;
+    const d2 = gridDist(G, outside); for (let i = 0; i < G.n; i++) if (d2[i] > solid) body[i] = 1;
+  }
+  const cell = (x, y) => clamp(Math.round(y * G.res) + 1, 0, G.gh - 1) * G.gw + clamp(Math.round(x * G.res) + 1, 0, G.gw - 1);
+  /* 2. texture inside the shapes, in place of the subject's fill lines */
+  if (iT >= 0) {
+    const notIn = new Uint8Array(G.n); for (let i = 0; i < G.n; i++) notIn[i] = inside[i] ? 0 : 1;
+    const dIn = gridDist(G, notIn), deep = 0.9 * G.res;
+    const isFill = q => { for (let i = 0; i < q.length; i++) if (dIn[cell(q[i][0], q[i][1])] < deep) return false; return true; };
+    subjLay = subjLay.map(ps => ps.filter(q => !isFill(q)));
+    const T = await mixPart(parts[iT], seedOf(2), alloc.texture[1], L, settings, vary); setInks('texture', T.inks);
+    const keepT = clamp(+p.texDensity || 1, 0.05, 1), tr = makeRng((seed ^ 0x2c1b3c6d) >>> 0), inTest = (x, y) => dIn[cell(x, y)] >= 0.5 * G.res;
+    T.lay.forEach((ps, j) => { const dst = out[(alloc.texture[0] + j) % nL]; for (const q of ps) { if (tr.next() > keepT) continue; for (const c of clipByTest(q, inTest, 0.8)) dst.push(c); } });
+  }
+  setInks('subject', S0.inks);
+  subjLay.forEach((ps, j) => { const dst = out[(alloc.subject[0] + j) % nL]; for (const q of ps) dst.push(q); });
+  /* 3. background behind the subject */
+  if (iB >= 0) {
+    const B = await mixPart(parts[iB], seedOf(1), alloc.background[1], L, settings, vary); setInks('background', B.inks);
+    const dB = gridDist(G, body), gap = Math.max(0, +p.gap || 0) * G.res, fade = clamp(+p.bgFade || 0, 0, 1) * 0.25 * Math.min(L.W, L.H) * G.res;
+    const keepB = clamp(+p.bgDensity || 1, 0.05, 1), br = makeRng((seed ^ 0x1f123bb5) >>> 0);
+    /* fade: near the subject only part of the background lines are kept (decided per line, so lines stay whole) */
+    const bgTest = (x, y) => dB[cell(x, y)] > gap;
+    B.lay.forEach((ps, j) => { const dst = out[(alloc.background[0] + j) % nL]; for (const q of ps) {
+      if (br.next() > keepB) continue;
+      if (fade > 0) { const m = q[Math.floor(q.length / 2)], dd = dB[cell(m[0], m[1])] - gap; if (dd < fade && br.next() > 0.25 + 0.75 * Math.max(0, dd) / fade) continue; }
+      for (const c of clipByTest(q, bgTest, 0.8)) dst.push(c);
+    } });
   }
   const sc = finalizeScene(out, Object.assign({}, L, { palette }), Object.assign({}, settings, { spread: false }), seed, t0);
-  sc.mixMode = MIX_MODES[mode];
+  sc.mixMode = 'smart';
   return sc;
 }
-function paramDefs(st) { return st.engine === CODE_ENGINE ? (st.paramDefs || []) : st.engine === MIX_ENGINE ? MIX_DEFS : (ENGINES[st.engine] ? ENGINES[st.engine].params : []); }
+function paramDefs(st) { return st.engine === CODE_ENGINE ? (st.paramDefs || []) : st.engine === MIX_ENGINE ? MIX_DEFS.filter(d => !d.role || (st.roles || []).includes(d.role)) : (ENGINES[st.engine] ? ENGINES[st.engine].params : []); }
 function engineLabel(st) { return st.engine === CODE_ENGINE ? 'Code generator' : st.engine === MIX_ENGINE ? 'Style mix' : ENGINES[st.engine] ? ENGINES[st.engine].label : st.engine; }
 function engineDesc(st) { return st.description || (ENGINES[st.engine] ? ENGINES[st.engine].desc : ''); }
 function makeParamsDefs(defs, over = {}, frac = 0.15) {
@@ -1684,8 +1744,8 @@ function renderWorkspaceMeta() {
   const st = S.style; $('#ws-style-name').textContent = st.name;
   $('#stage-name').innerHTML = esc(st.name) + `<small>v${st.version}</small>`; S.lastId = st.id;
   document.title = `${st.name} · ImDeKom`;
-  $('#ws-style-meta').textContent = st.engine === MIX_ENGINE ? `style mix · ${st.parts.length} styles` : `v${st.version}`;
-  if (st.engine === MIX_ENGINE) $('#stage-name').innerHTML = esc(st.name) + '<small>mix</small>';
+  $('#ws-style-meta').textContent = st.engine === MIX_ENGINE ? 'Smart Mix · ' + st.roles.map((r, i) => r + ': ' + st.parts[i].name).join(' · ') : `v${st.version}`;
+  if (st.engine === MIX_ENGINE) $('#stage-name').innerHTML = esc(st.name) + '<small>smart mix</small>';
 }
 function renderImportNote() {
   const box = $('#ws-import-note'); if (!box) return; box.innerHTML = '';
@@ -1837,7 +1897,7 @@ function sceneJSON() {
 }
 function sceneFromJSON(j) {
   if (!j || j.format !== 'imdecom-scene') throw new Error('Not an ImDeKom scene file');
-  if (!j.style || !(ENGINES[j.style.engine] || j.style.engine === CODE_ENGINE || (j.style.engine === MIX_ENGINE && Array.isArray(j.style.parts)))) throw new Error('Scene has an unknown style engine');
+  if (!j.style || !(ENGINES[j.style.engine] || j.style.engine === CODE_ENGINE || (j.style.engine === MIX_ENGINE && Array.isArray(j.style.parts) && Array.isArray(j.style.roles)))) throw new Error('Scene has an unknown style engine');
   const scene = { W: j.document.width_mm, H: j.document.height_mm, background: j.document.background || '#ffffff', penWidth: j.document.penWidth_mm || 0.35, seed: j.generator.seed, ms: 0, layers: (j.layers || []).map((L, i) => ({ index: i, name: L.name, color: L.color, paths: (L.paths || []).filter(p => p.length > 1) })) };
   return scene;
 }
@@ -2116,25 +2176,20 @@ async function installStyle() {
 
 /* ---------- export chosen styles ---------- */
 function expCount() { const all = document.querySelectorAll('#exp-list input'), n = [...all].filter(c => c.checked).length; $('#exp-count').textContent = `${n} of ${all.length} selected`; $('#exp-go').disabled = !n; }
-let mixPick = [];
-function mixUI() {
-  const q = ($('#mix-search').value || '').trim().toLowerCase(), box = $('#mix-list'); box.innerHTML = '';
-  for (const st of S.styles) {
-    if (q && !st.name.toLowerCase().includes(q)) continue;
-    const lb = el('label'), cb = el('input', { type: 'checkbox' }), on = mixPick.includes(st.id);
-    cb.checked = on; cb.disabled = !on && mixPick.length >= 3;
-    cb.addEventListener('change', () => { if (cb.checked) { if (mixPick.length < 3) mixPick.push(st.id); } else mixPick = mixPick.filter(x => x !== st.id); mixUI(); });
-    const ord = on ? el('span', { class: 'chip', style: 'margin-left:6px;background:var(--accent);color:#fff;border-color:var(--accent)' }, String(mixPick.indexOf(st.id) + 1)) : el('span', {});
-    lb.append(cb, el('span', {}, esc(st.name)), ord, el('span', { class: 'chip' }, 'v' + st.version)); box.appendChild(lb);
-  }
-  const n = mixPick.length; $('#mix-count').textContent = `${n} of 3 chosen`;
-  $('#mix-go').disabled = n < 2;
-  $('#mix-order').textContent = n ? mixPick.map(id => (S.styles.find(s => s.id === id) || {}).name).join(' + ') : '';
+function mixFill(sel, none) {
+  const v = sel.value; sel.innerHTML = (none ? '<option value="">— none —</option>' : '<option value="">— choose —</option>') + S.styles.map(st => `<option value="${esc(st.id)}">${esc(st.name)} v${st.version}</option>`).join('');
+  if ([...sel.options].some(o => o.value === v)) sel.value = v;
 }
-function openMix() { mixPick = mixPick.filter(id => S.styles.some(s => s.id === id)); $('#mix-search').value = ''; mixUI(); $('#mix-modal').hidden = false; }
+function mixUI() {
+  const a = $('#mix-subj').value, b = $('#mix-bg').value, c = $('#mix-tex').value; let msg = '';
+  if (!a) msg = 'Choose a subject.'; else if (!b && !c) msg = 'Choose a background or a texture.';
+  else if (a === b || a === c || (b && b === c)) msg = 'Use a different style for each role.';
+  $('#mix-msg').textContent = msg; $('#mix-go').disabled = !!msg;
+}
+function openMix() { mixFill($('#mix-subj'), false); mixFill($('#mix-bg'), true); mixFill($('#mix-tex'), true); mixUI(); $('#mix-modal').hidden = false; }
 function doMix() {
-  const list = mixPick.map(id => S.styles.find(s => s.id === id)).filter(Boolean); if (list.length < 2) return;
-  $('#mix-modal').hidden = true; openWorkspace(makeMixStyle(list));
+  const f = id => S.styles.find(st => st.id === id) || null, a = f($('#mix-subj').value), b = f($('#mix-bg').value), c = f($('#mix-tex').value);
+  if (!a || (!b && !c)) return; $('#mix-modal').hidden = true; openWorkspace(makeMixStyle(a, b, c));
 }
 function openExportStyles() {
   const box = $('#exp-list'); box.innerHTML = '';
@@ -2217,7 +2272,8 @@ function wire() {
   $('#btn-prev').addEventListener('click', histBack);
   $('#btn-mix').addEventListener('click', openMix); $('#mix-go').addEventListener('click', doMix);
   $('#mix-close').addEventListener('click', () => $('#mix-modal').hidden = true); $('#mix-cancel').addEventListener('click', () => $('#mix-modal').hidden = true);
-  $('#mix-search').addEventListener('input', mixUI);
+  ['#mix-subj', '#mix-bg', '#mix-tex'].forEach(q => $(q).addEventListener('change', mixUI));
+  $('#mix-swap').addEventListener('click', () => { const a = $('#mix-subj').value; $('#mix-subj').value = $('#mix-bg').value; $('#mix-bg').value = a; mixUI(); });
   $('#mix-modal').addEventListener('click', e => { if (e.target.id === 'mix-modal') $('#mix-modal').hidden = true; });
   $('#btn-next').addEventListener('click', histFwd);
   $('#btn-generate').addEventListener('click', () => {

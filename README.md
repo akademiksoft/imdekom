@@ -6,8 +6,8 @@
 
 Generator de imagini pentru pen plotter (SVG, SVG pe straturi de culoare, PNG, JPG).
 
-- `index.html` — Generatorul. Ia stilurile din `styles/` (lista și ordinea sunt în `styles/styles.json`), deci toți vizitatorii văd aceleași stiluri; un stil nou pus în `styles/` și în listă apare la toată lumea. În fiecare stil: numele lângă Generate, ◀ Previous / Next ▶ până la 8 generări înapoi (și tastele ← →). Fiecare vizitator își aranjează stilurile prin drag & drop; ordinea rămâne în browserul lui (Reset order revine la ordinea site-ului). **✦ Style Mix**: alegi 2–3 stiluri și le amesteci pe aceeași foaie (overlay, split, window, bands, patchwork, rings). Butonul ☕ Buy me a coffee apare dacă e setat în Manage.
+- `index.html` — Generatorul. Ia stilurile din `styles/` (lista și ordinea sunt în `styles/styles.json`), deci toți vizitatorii văd aceleași stiluri; un stil nou pus în `styles/` și în listă apare la toată lumea. În fiecare stil: numele lângă Generate, ◀ Previous / Next ▶ până la 8 generări înapoi (și tastele ← →). Fiecare vizitator își aranjează stilurile prin drag & drop; ordinea rămâne în browserul lui (Reset order revine la ordinea site-ului). **✦ Smart Mix**: combini stiluri pe roluri într-o singură imagine: subiectul în față (fără liniile lui de fundal), fundalul în spate (ascuns unde e subiectul) și, opțional, textura care umple formele subiectului. Butonul ☕ Buy me a coffee apare dacă e setat în Manage.
 - `manage.html` — Manage Styles: A · Install one style file, B · Batch style files, Export styles…, ștergere, redenumire, ordine prin drag & drop. Cu **Site (GitHub)** conectat (o singură dată, cu un token păstrat doar în browser), biblioteca — stiluri și ordine — se scrie automat în `styles/` după fiecare modificare, deci Generatorul arată exact aceste stiluri tuturor. Stilurile publicate direct din Claude (skill-ul Publish2ImDeKom) sunt preluate automat în bibliotecă. Pagina poate fi protejată cu parolă, iar Buy Me a Coffee se setează tot aici (ambele în `site.json`).
 - `styles/` — scris de Manage Styles: un fișier `.json` pe stil și `styles.json` (lista și ordinea folosite de Generator).
 
-Versiune: 27.2026
+Versiune: 28.2026
