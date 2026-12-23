@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImDeKom v28.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v29.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -196,7 +196,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v28.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v29.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -215,7 +215,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
         <input type="text" id="style-search" placeholder="Search styles…" style="width:200px;margin-left:8px">
         <span id="order-hint" class="muted" hidden>drag the cards to arrange them</span>
         <div class="sp"></div>
-        <button id="btn-mix" class="primary" title="Combine styles into one picture: a subject, a background behind it, a texture inside it">✦ Smart Mix</button>
+        <button id="btn-mix" class="primary" title="Make a new hybrid style from 2 or 3 styles">✦ Hybrid</button>
       </div>
       <div id="style-grid" class="grid"></div>
     </div>
@@ -361,14 +361,14 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 </div>
 <div id="mix-modal" class="modal" hidden>
   <div class="modal-box">
-    <div class="row"><h2 style="margin:0;font-size:17px">Smart Mix</h2><div class="sp"></div><button id="mix-close" class="ghost">✕</button></div>
-    <p class="muted" style="margin:6px 0 10px">One picture made from 2 or 3 styles, each with a role. The <b>subject</b> keeps its objects (its own background lines are left out) and stands in front. The <b>background</b> is drawn behind it and hidden where the subject is, as in a real drawing. The <b>texture</b> fills the inside of the subject's shapes instead of its usual hatching. Choose a subject and at least one of the other two.</p>
-    <div class="fld" style="grid-template-columns:150px 1fr"><span><b>Subject</b> (in front)</span><select id="mix-subj"></select></div>
-    <div class="row" style="justify-content:flex-end;margin:-2px 0 2px"><button id="mix-swap" class="ghost small" title="Swap subject and background">⇅ swap subject / background</button></div>
-    <div class="fld" style="grid-template-columns:150px 1fr"><span><b>Background</b> (behind)</span><select id="mix-bg"></select></div>
-    <div class="fld" style="grid-template-columns:150px 1fr"><span><b>Texture</b> (inside the subject)</span><select id="mix-tex"></select></div>
-    <p class="small muted" style="margin:8px 0 0">Works best with a subject made of closed shapes (a tree, buildings, capsules, a planet) and a background that fills the sheet (a landscape, a city, patterns).</p>
-    <div class="row" style="margin-top:12px"><span class="small" id="mix-msg" style="color:#b3401c"></span><div class="sp"></div><button id="mix-cancel">Cancel</button><button id="mix-go" class="primary" disabled>Mix</button></div>
+    <div class="row"><h2 style="margin:0;font-size:17px">Hybrid style</h2><div class="sp"></div><button id="mix-close" class="ghost">✕</button></div>
+    <p class="muted" style="margin:6px 0 10px">A new style made from 2 or 3 styles. Each Generate takes <b>whole objects</b> from them (a tree, a house, a capsule, a planet…) and arranges them together in a new composition: a landscape on a ground line, a centrepiece, a specimen grid or rows. Textures are exchanged between the styles, so the objects of one are drawn with the hatching of the other.</p>
+    <div class="fld" style="grid-template-columns:130px 1fr"><span><b>Style 1</b></span><select id="mix-subj"></select></div>
+    <div class="row" style="justify-content:flex-end;margin:-2px 0 2px"><button id="mix-swap" class="ghost small" title="Swap style 1 and style 2">⇅ swap</button></div>
+    <div class="fld" style="grid-template-columns:130px 1fr"><span><b>Style 2</b></span><select id="mix-bg"></select></div>
+    <div class="fld" style="grid-template-columns:130px 1fr"><span>Style 3 <span class="muted">(optional)</span></span><select id="mix-tex"></select></div>
+    <p class="small muted" style="margin:8px 0 0">The first Generate reads the styles (a few seconds); the next ones are quick. Change the layout in the panel on the left.</p>
+    <div class="row" style="margin-top:12px"><span class="small" id="mix-msg" style="color:#b3401c"></span><div class="sp"></div><button id="mix-cancel">Cancel</button><button id="mix-go" class="primary" disabled>Create hybrid</button></div>
   </div>
 </div>
 <div id="toast"></div>
@@ -382,7 +382,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '28.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '29.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -984,30 +984,28 @@ const CODE_ENGINE = 'code';
    The shapes are found by drawing the subject on a grid and looking for the areas its lines close. */
 const MIX_ENGINE = 'mix';
 const MIX_DEFS = [
-  { k: 'gap', role: 'background', l: 'Clearance around the subject (mm)', min: 0, max: 10, step: 0.5, d: 2.5 },
-  { k: 'bgDensity', role: 'background', l: 'Background density', min: 0.15, max: 1, step: 0.05, d: 0.8 },
-  { k: 'bgFade', role: 'background', l: 'Background fades out near the subject (0 none)', min: 0, max: 1, step: 0.05, d: 0.35 },
-  { k: 'texDensity', role: 'texture', l: 'Texture density', min: 0.2, max: 1, step: 0.05, d: 1 },
-  { k: 'seal', l: 'Close small breaks in the subject outlines (mm)', min: 0.3, max: 3, step: 0.1, d: 1.2 },
-  { k: 'bigShape', l: 'Largest shape kept as part of the subject (% of sheet)', min: 10, max: 90, step: 1, d: 40 },
-  { k: 'solid', l: 'Solid silhouette: dense lines hide what is behind (mm)', min: 0, max: 15, step: 0.5, d: 6 },
-  { k: 'loose', l: 'Leave out the subject\'s long background lines (0/1)', min: 0, max: 1, step: 1, d: 1, toggle: true },
-  { k: 'vary', l: 'New parameters for each style at every Generate (0/1)', min: 0, max: 1, step: 1, d: 1, toggle: true }
+  { k: 'layout', l: 'Layout (0 random · 1 landscape · 2 centrepiece · 3 specimen grid · 4 rows · 5 style 1 in front of style 2)', min: 0, max: 5, step: 1, d: 0 },
+  { k: 'balance', l: 'Share of style 1 objects', min: 0.15, max: 0.85, step: 0.05, d: 0.5 },
+  { k: 'count', l: 'Number of objects', min: 2, max: 18, step: 1, d: 7 },
+  { k: 'scale', l: 'Object size', min: 0.5, max: 1.6, step: 0.05, d: 1 },
+  { k: 'cross', l: 'Swap textures between the styles', min: 0, max: 1, step: 0.05, d: 0.5 },
+  { k: 'ground', l: 'Ground / backdrop texture', min: 0, max: 1, step: 0.05, d: 0.6 },
+  { k: 'gap', l: 'Clearance between objects (mm)', min: 0, max: 6, step: 0.5, d: 1.5 },
+  { k: 'frame', l: 'Frames in the specimen grid (0/1)', min: 0, max: 1, step: 1, d: 1, toggle: true },
+  { k: 'mirror', l: 'Mirror some objects (0/1)', min: 0, max: 1, step: 1, d: 1, toggle: true },
+  { k: 'vary', l: 'Fresh objects from the styles (0/1)', min: 0, max: 1, step: 1, d: 1, toggle: true }
 ];
-const MIX_ROLES = ['subject', 'background', 'texture'];
-function makeMixStyle(subject, background, texture) {
-  const roles = [], parts = [];
-  for (const [r, st] of [['subject', subject], ['background', background], ['texture', texture]]) if (st) { roles.push(r); parts.push(clone(st)); }
+const MIX_LAYOUTS = ['random', 'landscape', 'centrepiece', 'specimen grid', 'rows', 'in front of'];
+function makeMixStyle(a, b, c) {
+  const parts = [a, b, c].filter(Boolean).map(st => clone(st)), roles = ['subject', 'background', 'texture'].slice(0, parts.length);
   const palette = [], seen = new Set(), add = p => { const h = p.hex.toLowerCase(); if (!seen.has(h) && palette.length < 8) { seen.add(h); palette.push(clone(p)); } };
-  const take = [5, 2, 2]; parts.forEach((st, i) => (st.palette || []).slice(0, i === 0 ? take[0] : 2).forEach(add));
-  parts.forEach(st => (st.palette || []).forEach(add));
-  const pens = clamp((subject.pens || 3) + parts.length - 1, parts.length, 8);
+  const per = Math.max(1, Math.floor(8 / parts.length)); parts.forEach(st => (st.palette || []).slice(0, per).forEach(add)); parts.forEach(st => (st.palette || []).forEach(add));
+  const pens = clamp(parts.reduce((t, st) => t + Math.min(st.pens || 2, 3), 0), parts.length, 8);
   const params = {}; for (const d of MIX_DEFS) params[d.k] = d.d;
-  const nm = subject.name + (background ? ' on ' + background.name : '') + (texture ? ' · ' + texture.name + ' texture' : '');
   return {
-    id: 'mix__' + parts.map(st => st.id).join('__'), name: nm, version: 1, engine: MIX_ENGINE, parts, roles,
-    description: `Smart mix: ${subject.name} as the subject` + (background ? `, in front of ${background.name}` : '') + (texture ? `, its shapes filled with ${texture.name}` : '') + '.',
-    palette, pens, background: '#ffffff', penWidth: subject.penWidth || 0.35, params, ranges: {}
+    id: 'mix__' + parts.map(st => st.id).join('__'), name: 'Hybrid: ' + parts.map(st => st.name).join(' × '), version: 1, engine: MIX_ENGINE, parts, roles,
+    description: 'Hybrid of ' + parts.map(st => st.name + ' v' + st.version).join(', ') + ': whole objects from each style, arranged together in a new composition, with textures exchanged between them.',
+    palette, pens, background: '#ffffff', penWidth: parts[0].penWidth || 0.35, params, ranges: { balance: [0.35, 0.65], count: [5, 11], scale: [0.85, 1.2], cross: [0.3, 0.8] }
   };
 }
 /* keep the parts of a path where test(x,y) is true; boundaries found by bisection */
@@ -1067,8 +1065,9 @@ async function mixPart(st, sseed, n, L, settings, vary) {
   if (settings.spread !== false) lay = spreadLayers(lay, SL, sseed);
   return { lay, inks };
 }
-async function mixScene(style, params, settings, seed, t0, L) {
-  const p = fillParams(style, params), parts = style.parts || [], roles = style.roles || ['subject', 'background', 'texture'].slice(0, parts.length);
+async function smartScene(style, p, settings, seed, t0, L) {
+  p = Object.assign({ seal: 1.2, bigShape: 40, solid: 6, loose: 1, bgFade: 0.35, texDensity: 1 }, p, { bgDensity: 0.3 + 0.7 * (+p.ground || 0.6), gap: 1 + (+p.gap || 0) });
+  const parts = style.parts || [], roles = style.roles || ['subject', 'background', 'texture'].slice(0, parts.length);
   const nL = L.nL, vary = +p.vary >= 0.5, rng = makeRng((seed ^ 0x6d2b79f5) >>> 0);
   const iS = roles.indexOf('subject'), iB = roles.indexOf('background'), iT = roles.indexOf('texture');
   /* inks: the subject keeps most of them; background and texture get 1–2 each */
@@ -1135,8 +1134,198 @@ async function mixScene(style, params, settings, seed, t0, L) {
     } });
   }
   const sc = finalizeScene(out, Object.assign({}, L, { palette }), Object.assign({}, settings, { spread: false }), seed, t0);
-  sc.mixMode = 'smart';
+  sc.mixMode = 'in front of';
   return sc;
+}
+/* ---------------- Hybrid: whole objects from each style in a new composition ---------------- */
+const MixLib = new Map();
+const hashStr = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const bboxOf = q => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of q) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } return [x0, y0, x1, y1]; };
+/* split a drawing into objects: groups of touching lines; dense drawings are split by their closed areas */
+function extractMotifs(lay, L) {
+  const aw = L.area.x1 - L.area.x0, ah = L.area.y1 - L.area.y0, G = mixGrid(L.W, L.H);
+  let paths = []; lay.forEach((ps, li) => ps.forEach(q => { if (q.length > 1) paths.push({ li, q, b: bboxOf(q) }); }));
+  /* long lines that cross the sheet are background (horizons, frames, sky hatching): they are not part of any object */
+  paths = paths.filter(p => !((p.b[2] - p.b[0] > 0.55 * aw) || (p.b[3] - p.b[1] > 0.55 * ah)));
+  if (!paths.length) return [];
+  const mk = new Uint8Array(G.n); gridStroke(G, mk, paths.map(p => p.q), 0.8);
+  const cellOf = (x, y) => clamp(Math.round(y * G.res) + 1, 0, G.gh - 1) * G.gw + clamp(Math.round(x * G.res) + 1, 0, G.gw - 1);
+  const mkMotif = ps => {
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, len = 0;
+    for (const p of ps) for (let i = 0; i < p.q.length; i++) { const [x, y] = p.q[i]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (i) len += Math.hypot(x - p.q[i - 1][0], y - p.q[i - 1][1]); }
+    const w = x1 - x0, h = y1 - y0;
+    return { paths: ps.map(p => ({ li: p.li, q: p.q.map(([x, y]) => [x - x0, y - y0]) })), w, h, len, n: ps.length, cy: ((y0 + y1) / 2 - L.area.y0) / ah, frac: w * h / (aw * ah), rich: len / (2 * (w + h) || 1) };
+  };
+  const ok = m => m.w > 4 && m.h > 4 && m.frac > 0.002 && m.frac < 0.32 && m.w < 0.8 * aw && m.h < 0.8 * ah && m.h / m.w < 6 && m.w / m.h < 6 && m.rich >= 1.6 && m.n >= 2;
+  const cand = [];
+  /* components of the (closed) strokes of a set of paths; returns groups of paths */
+  const groupsOf = (ps, R, stroke = 0.8) => {
+    const m = new Uint8Array(G.n); gridStroke(G, m, ps.map(p => p.q), stroke);
+    let C = m;
+    if (R > 0) { const d1 = gridDist(G, m), o = new Uint8Array(G.n); for (let i = 0; i < G.n; i++) o[i] = d1[i] > R * G.res ? 1 : 0; const d2 = gridDist(G, o); C = new Uint8Array(G.n); for (let i = 0; i < G.n; i++) C[i] = (m[i] || d2[i] > R * G.res) ? 1 : 0; }
+    const comp = new Int32Array(G.n), qq = new Int32Array(G.n); let nc = 0;
+    for (let i = 0; i < G.n; i++) {
+      if (!C[i] || comp[i]) continue; nc++; let h = 0, t = 0; qq[t++] = i; comp[i] = nc;
+      while (h < t) { const c = qq[h++], x = c % G.gw; for (const d of [x > 0 ? c - 1 : -1, x < G.gw - 1 ? c + 1 : -1, c - G.gw, c + G.gw]) if (d >= 0 && d < G.n && C[d] && !comp[d]) { comp[d] = nc; qq[t++] = d; } }
+    }
+    const groups = new Map(); for (const p of ps) { const c = comp[cellOf(p.q[0][0], p.q[0][1])] || 0; if (!c) continue; if (!groups.has(c)) groups.set(c, []); groups.get(c).push(p); }
+    return [...groups.values()];
+  };
+  /* A. objects = groups of lines joined by a solid silhouette, at three scales */
+  for (const R of [1.2, 2.5, 5]) for (const ps of groupsOf(paths, R)) { const m = mkMotif(ps); if (ok(m)) cand.push(m); }
+  /* C. objects drawn in one ink (neighbouring objects usually have different inks), with the lines of other inks that lie inside them */
+  const nLay = lay.length;
+  if (nLay > 1) for (let li = 0; li < nLay; li++) {
+    const own = paths.filter(p => p.li === li); if (own.length < 2) continue;
+    for (const ps of groupsOf(own, 0.6, 0.5)) {
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of ps) { x0 = Math.min(x0, p.b[0]); y0 = Math.min(y0, p.b[1]); x1 = Math.max(x1, p.b[2]); y1 = Math.max(y1, p.b[3]); }
+      const fr = (x1 - x0) * (y1 - y0) / (aw * ah); if (fr < 0.002 || fr > 0.3) continue;
+      const inner = paths.filter(p => p.li !== li && p.b[0] >= x0 - 0.5 && p.b[1] >= y0 - 0.5 && p.b[2] <= x1 + 0.5 && p.b[3] <= y1 + 0.5);
+      const m = mkMotif(ps.concat(inner)); if (ok(m)) cand.push(m);
+    }
+  }
+  /* B. objects = closed areas (a facade, a tile, a window) with the lines inside and around them */
+  {
+    const ar = gridAreas(G, mk), cells = aw * ah * G.res * G.res, bb = new Map();
+    for (let i = 0; i < G.n; i++) { const k = ar.lab[i]; if (k <= 0) continue; const sz = ar.sizes[k]; if (sz < 0.004 * cells || sz > 0.22 * cells) continue; const x = i % G.gw, y = (i - x) / G.gw; let b = bb.get(k); if (!b) bb.set(k, [x, y, x, y]); else { if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; } }
+    [...bb.keys()].sort((k1, k2) => ar.sizes[k2] - ar.sizes[k1]).slice(0, 40).forEach(k => {
+      const b = bb.get(k), X0 = (b[0] - 3) / G.res, Y0 = (b[1] - 3) / G.res, X1 = (b[2] + 1) / G.res, Y1 = (b[3] + 1) / G.res;
+      const test = (x, y) => { const c = cellOf(x, y); if (ar.lab[c] === k) return true; for (const o of [1, -1, G.gw, -G.gw, 2, -2, 2 * G.gw, -2 * G.gw]) if (ar.lab[c + o] === k) return true; return false; };
+      const ps = []; for (const p of paths) { const q = p.b; if (q[2] < X0 || q[0] > X1 || q[3] < Y0 || q[1] > Y1) continue; for (const c of clipByTest(p.q, test, 0.8)) ps.push({ li: p.li, q: c }); }
+      if (ps.length) { const m = mkMotif(ps); if (ok(m)) cand.push(m); }
+    });
+  }
+  /* the richest, best sized objects first */
+  cand.forEach(m => { m.score = Math.min(m.rich, 8) * Math.sqrt(Math.min(m.frac, 0.08)) * Math.min(1, m.n / 6); });
+  cand.sort((x, y) => y.score - x.score);
+  const res = []; for (const m of cand) { if (res.some(q => Math.abs(q.w - m.w) < 1 && Math.abs(q.h - m.h) < 1 && Math.abs(q.len - m.len) < 2)) continue; res.push(m); if (res.length >= 30) break; }
+  return res;
+}
+async function motifLib(st, n, L, settings, vary) {
+  const key = [st.id, st.version, L.W, L.H, L.area.x0, n, vary ? 1 : 0, settings.palMode === 'random' ? 'r' : 's'].join('|');
+  if (MixLib.has(key)) return MixLib.get(key);
+  const runs = [], motifs = [];
+  for (let r = 0; r < 3; r++) {
+    const R = await mixPart(st, (hashStr(st.id) + r * 7919) >>> 0, n, L, settings, vary);
+    const flat = []; R.lay.forEach((ps, li) => ps.forEach(q => { if (q.length > 1) flat.push({ li, q, b: bboxOf(q) }); }));
+    runs.push({ inks: R.inks, flat });
+    extractMotifs(R.lay, L).forEach(m => motifs.push(m));
+  }
+  const lib = { runs, motifs, inks: runs[0].inks };
+  MixLib.set(key, lib); if (MixLib.size > 16) MixLib.delete(MixLib.keys().next().value);
+  return lib;
+}
+async function hybridScene(style, p, settings, seed, t0, L, layout) {
+  const parts = style.parts, k = parts.length, nL = L.nL, rng = makeRng((seed ^ 0x3c6ef372) >>> 0), r = () => rng.next(), rr = (x, y) => x + (y - x) * r();
+  const alloc = []; { let off = 0; for (let i = 0; i < k; i++) { if (nL >= k) { const n = Math.floor(nL / k) + (i < nL % k ? 1 : 0); alloc.push([off, n]); off += n; } else alloc.push([i % nL, 1]); } }
+  const vary = +p.vary >= 0.5, libs = [];
+  for (let i = 0; i < k; i++) libs.push(await motifLib(parts[i], alloc[i][1], L, settings, vary));
+  const palette = L.palette.map(x => clone(x));
+  if (settings.palMode !== 'random' && nL >= k) libs.forEach((lb, i) => { if (lb.inks) for (let j = 0; j < alloc[i][1] && j < lb.inks.length; j++) palette[alloc[i][0] + j] = { hex: lb.inks[j], name: colorName(lb.inks[j]) }; });
+  const out = []; for (let i = 0; i < nL; i++) out.push([]);
+  const ink = (si, li) => (alloc[si][0] + (li % alloc[si][1])) % nL;
+  const a = L.area, aw = a.x1 - a.x0, ah = a.y1 - a.y0;
+  const GG = mixGrid(L.W, L.H), occ = new Uint8Array(GG.n);
+  const cellG = (x, y) => clamp(Math.round(y * GG.res) + 1, 0, GG.gh - 1) * GG.gw + clamp(Math.round(x * GG.res) + 1, 0, GG.gw - 1);
+  const free = (x, y) => !occ[cellG(x, y)];
+  const gap = Math.max(0, +p.gap || 0), cross = clamp(+p.cross || 0, 0, 1), scaleP = +p.scale || 1;
+  const bal = clamp(+p.balance || 0.5, 0, 1), pickStyle = () => { if (k === 2) return r() < bal ? 0 : 1; const x = r(); return x < bal ? 0 : (x < bal + (1 - bal) / 2 ? 1 : 2); };
+  const used = libs.map(() => new Set());
+  const pickMotif = (si, want) => {
+    const ms = libs[si].motifs; if (!ms.length) return null;
+    let pool = ms.map((m, i) => i);
+    if (want === 'sky') { const sky = pool.filter(i => ms[i].cy < 0.4 && ms[i].frac < 0.05); pool = sky.length ? sky : pool.sort((i, j) => ms[i].frac - ms[j].frac).slice(0, Math.max(1, Math.ceil(pool.length / 3))); }
+    else if (want === 'big') { pool = pool.sort((i, j) => ms[j].frac * Math.min(1, ms[j].len / 400) - ms[i].frac * Math.min(1, ms[i].len / 400)).slice(0, Math.max(1, Math.ceil(pool.length / 3))); }
+    else { const g = pool.filter(i => ms[i].cy >= 0.3 || ms[i].frac >= 0.01); if (g.length) pool = g; }
+    const fresh = pool.filter(i => !used[si].has(i)); if (fresh.length) pool = fresh;
+    pool.sort((i, j) => ms[j].score - ms[i].score); pool = pool.slice(0, Math.max(3, Math.ceil(pool.length * 0.6)));
+    const i = pool[Math.floor(r() * pool.length)]; used[si].add(i); return ms[i];
+  };
+  /* the shape of a placed object on a small local grid: its strokes, the areas they close, and a solid silhouette */
+  const shapeOf = (qs, solid) => {
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const q of qs) for (const [x, y] of q) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const pad = solid + gap + 3, res = GG.res, ox = x0 - pad, oy = y0 - pad;
+    const G = { res, gw: Math.ceil((x1 - x0 + 2 * pad) * res) + 3, gh: Math.ceil((y1 - y0 + 2 * pad) * res) + 3 }; G.n = G.gw * G.gh;
+    const st = new Uint8Array(G.n); gridStroke(G, st, qs.map(q => q.map(([x, y]) => [x - ox, y - oy])), 1.0);
+    const ar = gridAreas(G, st), body = new Uint8Array(G.n), inside = new Uint8Array(G.n);
+    for (let i = 0; i < G.n; i++) { if (st[i]) body[i] = 1; else if (ar.lab[i] > 0) { body[i] = 1; inside[i] = 1; } }
+    if (solid > 0) { const d1 = gridDist(G, body), o = new Uint8Array(G.n); for (let i = 0; i < G.n; i++) o[i] = d1[i] > solid * res ? 1 : 0; const d2 = gridDist(G, o); for (let i = 0; i < G.n; i++) if (d2[i] > solid * res) body[i] = 1; }
+    const cl = (x, y) => clamp(Math.round((y - oy) * res) + 1, 0, G.gh - 1) * G.gw + clamp(Math.round((x - ox) * res) + 1, 0, G.gw - 1);
+    return { G, ox, oy, body, inside, cl, bb: [x0, y0, x1, y1] };
+  };
+  const stamp = sh => {
+    const d = gridDist(sh.G, sh.body), lim = gap * GG.res;
+    for (let i = 0; i < sh.G.n; i++) if (d[i] <= lim) { const lx = i % sh.G.gw, ly = (i - lx) / sh.G.gw; occ[cellG((lx - 1) / GG.res + sh.ox, (ly - 1) / GG.res + sh.oy)] = 1; }
+  };
+  const textureInto = (si, sh, test, density = 1) => {
+    const run = libs[si].runs[Math.floor(r() * libs[si].runs.length)], [X0, Y0, X1, Y1] = sh ? sh.bb : [a.x0, a.y0, a.x1, a.y1];
+    for (const f of run.flat) { const b = f.b; if (b[2] < X0 || b[0] > X1 || b[3] < Y0 || b[1] > Y1) continue; if (density < 1 && r() > density) continue; for (const c of clipByTest(f.q, test, 0.8)) out[ink(si, f.li)].push(c); }
+  };
+  /* place one object (front to back: later objects are hidden behind earlier ones) */
+  const place = (si, m, s, x0, y0, opt = {}) => {
+    if (!m || !(s > 0)) return null;
+    const mir = opt.mirror && +p.mirror >= 0.5;
+    const tp = m.paths.map(pp => ({ li: pp.li, q: pp.q.map(([x, y]) => [x0 + (mir ? m.w - x : x) * s, y0 + y * s]) }));
+    const sh = shapeOf(tp.map(t => t.q), Math.min(5, 0.05 * Math.max(m.w, m.h) * s));
+    let keep = tp;
+    if (k > 1 && r() < cross) {
+      const notIn = new Uint8Array(sh.G.n); let nin = 0; for (let i = 0; i < sh.G.n; i++) { notIn[i] = sh.inside[i] ? 0 : 1; nin += sh.inside[i]; }
+      if (nin > 30) {
+        const dIn = gridDist(sh.G, notIn), deep = 0.9 * GG.res;
+        keep = tp.filter(t => { for (const [x, y] of t.q) if (dIn[sh.cl(x, y)] < deep) return true; return false; });
+        let other = Math.floor(r() * (k - 1)); if (other >= si) other++;
+        textureInto(other, sh, (x, y) => dIn[sh.cl(x, y)] >= 0.5 * GG.res && free(x, y));
+      }
+    }
+    for (const t of keep) for (const c of clipByTest(t.q, free, 0.8)) out[ink(si, t.li)].push(c);
+    stamp(sh);
+    return sh;
+  };
+  const fit = (m, w, h) => Math.min(w / m.w, h / m.h);
+  const n = clamp(Math.round(+p.count) || 7, 2, 30);
+  if (layout === 1) { /* landscape: objects standing on a ground line, a few in the sky, textured ground */
+    const ground = a.y0 + ah * rr(0.6, 0.8), items = [];
+    for (let i = 0; i < n; i++) { const si = pickStyle(), m = pickMotif(si, 'ground'); if (!m) continue; const back = i >= Math.ceil(n * 0.6); items.push({ si, m, back, slot: i }); }
+    const slots = items.length || 1; rng.shuffle(items);
+    items.forEach((it, j) => { it.x = a.x0 + aw * ((j + 0.5) / slots + rr(-0.25, 0.25) / slots); const hT = ah * (it.back ? rr(0.12, 0.24) : rr(0.2, 0.42)) * scaleP; it.s = Math.min(hT / it.m.h, aw * 0.45 / it.m.w); it.bottom = it.back ? ground - ah * rr(0.01, 0.04) : Math.min(a.y1 - 2, ground + ah * rr(0, 0.07)); });
+    items.sort((u, v) => v.bottom - u.bottom);
+    for (const it of items) place(it.si, it.m, it.s, it.x - it.m.w * it.s / 2, it.bottom - it.m.h * it.s, { mirror: r() < 0.35 });
+    const ns = 1 + Math.floor(r() * 3);
+    for (let i = 0; i < ns; i++) { const si = pickStyle(), m = pickMotif(si, 'sky'); if (!m) continue; const s = aw * rr(0.07, 0.17) * scaleP / Math.max(m.w, m.h); const x = a.x0 + aw * rr(0.08, 0.92) - m.w * s / 2, y = a.y0 + (ground - a.y0) * rr(0.05, 0.45); place(si, m, s, x, y); }
+    if (+p.ground > 0.02) textureInto(Math.floor(r() * k), null, (x, y) => y > ground + 0.5 && free(x, y), clamp(+p.ground, 0, 1));
+  } else if (layout === 2) { /* centrepiece: one large object, smaller ones around it, a textured disc behind */
+    const si = pickStyle(), m = pickMotif(si, 'big'), cx = (a.x0 + a.x1) / 2, cy = (a.y0 + a.y1) / 2;
+    if (m) { const s = fit(m, aw * 0.58, ah * 0.58) * scaleP; place(si, m, s, cx - m.w * s / 2, cy - m.h * s / 2); }
+    const ring = n - 1, ph = r() * Math.PI * 2;
+    for (let i = 0; i < ring; i++) { const sj = pickStyle(), q = pickMotif(sj, 'any'); if (!q) continue; const ang = ph + i / ring * Math.PI * 2, px = cx + Math.cos(ang) * aw * 0.37, py = cy + Math.sin(ang) * ah * 0.37, s = Math.min(aw, ah) * rr(0.11, 0.18) * scaleP / Math.max(q.w, q.h); place(sj, q, s, px - q.w * s / 2, py - q.h * s / 2, { mirror: r() < 0.4 }); }
+    if (+p.ground > 0.02) { const R = Math.min(aw, ah) * 0.47, other = k > 1 ? (si + 1) % k : 0; textureInto(other, null, (x, y) => Math.hypot(x - cx, y - cy) < R && free(x, y), clamp(+p.ground, 0, 1)); }
+  } else if (layout === 3) { /* specimen grid: one object per cell, optional frames */
+    const cols = Math.max(1, Math.round(Math.sqrt(n * aw / ah))), rows = Math.max(1, Math.ceil(n / cols)), cw = aw / cols, ch = ah / rows;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const x0 = a.x0 + i * cw, y0 = a.y0 + j * ch, si = (i + j) % 2 === 0 ? (r() < bal ? 0 : 1 % k) : (r() < bal ? 1 % k : 0), m = pickMotif(si, 'any');
+      if (+p.frame >= 0.5) { const pd = Math.min(cw, ch) * 0.04, fr = [[x0 + pd, y0 + pd], [x0 + cw - pd, y0 + pd], [x0 + cw - pd, y0 + ch - pd], [x0 + pd, y0 + ch - pd], [x0 + pd, y0 + pd]]; out[0].push(fr); }
+      if (m) { const s = fit(m, cw * 0.74, ch * 0.74) * Math.min(1, scaleP); place(si, m, s, x0 + (cw - m.w * s) / 2, y0 + (ch - m.h * s) / 2, { mirror: r() < 0.3 }); }
+    }
+  } else { /* rows: 2–3 friezes of objects standing on lines */
+    const nr = ah > aw ? (n > 8 ? 3 : 2) : 2, rh = ah / nr, per = Math.ceil(n / nr);
+    for (let j = 0; j < nr; j++) {
+      const base = a.y0 + rh * (j + 0.86), its = [];
+      for (let i = 0; i < per; i++) { const si = pickStyle(), m = pickMotif(si, 'ground'); if (m) its.push({ si, m }); }
+      const cw = aw / Math.max(1, its.length);
+      its.forEach((it, i) => { const s = Math.min(rh * 0.7 * scaleP / it.m.h, cw * 0.9 / it.m.w); place(it.si, it.m, s, a.x0 + cw * (i + 0.5) - it.m.w * s / 2, base - it.m.h * s, { mirror: r() < 0.35 }); });
+      out[0].push([[a.x0, base + 0.8], [a.x1, base + 0.8]]);
+      if (+p.ground > 0.02) textureInto(j % k, null, (x, y) => y > base + 1.6 && y < base + rh * 0.12 && free(x, y), clamp(+p.ground, 0, 1));
+    }
+  }
+  const sc = finalizeScene(out, Object.assign({}, L, { palette }), Object.assign({}, settings, { spread: false }), seed, t0);
+  sc.mixMode = MIX_LAYOUTS[layout];
+  return sc;
+}
+async function mixScene(style, params, settings, seed, t0, L) {
+  const p = fillParams(style, params), rng = makeRng((seed ^ 0x6a09e667) >>> 0);
+  let layout = Math.round(+p.layout) || 0; if (!layout) layout = 1 + Math.floor(rng.next() * 4);
+  if (layout === 5) return smartScene(style, p, settings, seed, t0, L);
+  return hybridScene(style, p, settings, seed, t0, L, layout);
 }
 function paramDefs(st) { return st.engine === CODE_ENGINE ? (st.paramDefs || []) : st.engine === MIX_ENGINE ? MIX_DEFS.filter(d => !d.role || (st.roles || []).includes(d.role)) : (ENGINES[st.engine] ? ENGINES[st.engine].params : []); }
 function engineLabel(st) { return st.engine === CODE_ENGINE ? 'Code generator' : st.engine === MIX_ENGINE ? 'Style mix' : ENGINES[st.engine] ? ENGINES[st.engine].label : st.engine; }
@@ -1744,8 +1933,8 @@ function renderWorkspaceMeta() {
   const st = S.style; $('#ws-style-name').textContent = st.name;
   $('#stage-name').innerHTML = esc(st.name) + `<small>v${st.version}</small>`; S.lastId = st.id;
   document.title = `${st.name} · ImDeKom`;
-  $('#ws-style-meta').textContent = st.engine === MIX_ENGINE ? 'Smart Mix · ' + st.roles.map((r, i) => r + ': ' + st.parts[i].name).join(' · ') : `v${st.version}`;
-  if (st.engine === MIX_ENGINE) $('#stage-name').innerHTML = esc(st.name) + '<small>smart mix</small>';
+  $('#ws-style-meta').textContent = st.engine === MIX_ENGINE ? 'Hybrid · ' + st.parts.map(p => p.name + ' v' + p.version).join(' × ') : `v${st.version}`;
+  if (st.engine === MIX_ENGINE) $('#stage-name').innerHTML = esc(st.name) + '<small>hybrid</small>';
 }
 function renderImportNote() {
   const box = $('#ws-import-note'); if (!box) return; box.innerHTML = '';
@@ -2182,14 +2371,14 @@ function mixFill(sel, none) {
 }
 function mixUI() {
   const a = $('#mix-subj').value, b = $('#mix-bg').value, c = $('#mix-tex').value; let msg = '';
-  if (!a) msg = 'Choose a subject.'; else if (!b && !c) msg = 'Choose a background or a texture.';
+  if (!a || !b) msg = 'Choose style 1 and style 2.';
   else if (a === b || a === c || (b && b === c)) msg = 'Use a different style for each role.';
   $('#mix-msg').textContent = msg; $('#mix-go').disabled = !!msg;
 }
 function openMix() { mixFill($('#mix-subj'), false); mixFill($('#mix-bg'), true); mixFill($('#mix-tex'), true); mixUI(); $('#mix-modal').hidden = false; }
 function doMix() {
   const f = id => S.styles.find(st => st.id === id) || null, a = f($('#mix-subj').value), b = f($('#mix-bg').value), c = f($('#mix-tex').value);
-  if (!a || (!b && !c)) return; $('#mix-modal').hidden = true; openWorkspace(makeMixStyle(a, b, c));
+  if (!a || !b) return; $('#mix-modal').hidden = true; openWorkspace(makeMixStyle(a, b, c));
 }
 function openExportStyles() {
   const box = $('#exp-list'); box.innerHTML = '';
