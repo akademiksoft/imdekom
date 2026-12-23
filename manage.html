@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImDeKom v29.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v30.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -196,7 +196,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v29.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v30.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -299,6 +299,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
           <label class="small">Token <input id="site-token" type="password" autocomplete="off" style="width:300px" placeholder="github_pat_…"></label>
           <button class="primary" id="site-connect">Connect</button></div>
           <p class="small muted" style="margin:8px 0 0">Token: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">create one here</a> (GitHub → Settings → Developer settings → Fine-grained tokens) → Repository access: <b>Only select repositories</b> → this repository → Permissions → <b>Contents: Read and write</b>. It is kept only in this browser (never written to a file or to the site).</p>
+          <p class="note" style="margin-top:10px">After <b>Connect</b>, this panel also shows <b>Password for this page</b> and <b>Buy Me a Coffee</b>. The token stays only in the browser where you paste it: in another browser or on another computer, connect again.</p>
         </div>
         <div id="site-on" hidden>
           <p class="muted" style="margin:4px 0 8px">Connected to <b class="mono" id="site-repo-l"></b>. Every change here is published automatically; the Generator shows it in about a minute (Ctrl+F5).</p>
@@ -382,7 +383,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '29.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '30.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
