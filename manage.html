@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImDeKom v24.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v25.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -194,7 +194,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v24.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v25.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -211,7 +211,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
       <div class="bar">
         <h2>Choose a style</h2><span class="muted" id="style-count"></span>
         <input type="text" id="style-search" placeholder="Search styles…" style="width:200px;margin-left:8px">
-        <span id="order-hint" class="muted" hidden>drag cards to reorder</span>
+        <span id="order-hint" class="muted" hidden>drag the cards to arrange them</span>
         <div class="sp"></div>
       </div>
       <div id="style-grid" class="grid"></div>
@@ -344,7 +344,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '24.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '25.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -1308,7 +1308,7 @@ function renderStyleGrid() {
   if (!thumbIO) pump();
   const lastCard = g.querySelector('.scard.last'); if (lastCard && !$('#gen-pick').hidden) setTimeout(() => lastCard.scrollIntoView({ block: 'center', behavior: 'instant' }), 30);
   /* reorder by drag & drop: internal app only, and only on the full list (not while searching) */
-  const canDrag = !IS_PUBLIC && !q && list.length > 1;
+  const canDrag = !q && list.length > 1;
   g.classList.toggle('reorder', canDrag);
   const hint = $('#order-hint'); if (hint) hint.hidden = !canDrag;
   if (canDrag) wireReorder(g);
@@ -1331,7 +1331,7 @@ function wireReorder(g) {
       card.parentNode.insertBefore(drag, after ? card.nextSibling : card);
       const byId = new Map(S.styles.map(st => [st.id, st]));
       S.styles = [...g.querySelectorAll('.scard')].map(n => byId.get(n.dataset.id)).filter(Boolean);
-      await saveOrder(); toast('Order saved — the public export uses the same order', 2200);
+      await saveOrder(); toast(IS_PUBLIC ? 'Order saved in this browser' : 'Order saved', 2000);
     });
   });
 }
@@ -1554,7 +1554,11 @@ async function loadStyles() {
   const order = (await Store.getMeta('order')) || [], pos = new Map(order.map((id, i) => [id, i]));
   S.styles = all.map((st, i) => [st, pos.has(st.id) ? pos.get(st.id) : order.length + i]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
 }
-async function saveOrder() { await Store.setMeta('order', S.styles.map(st => st.id)); }
+async function saveOrder() { const ids = S.styles.map(st => st.id); if (IS_PUBLIC) { Prefs.set('pubOrder', JSON.stringify(ids)); pubResetUI(); return; } await Store.setMeta('order', ids); }
+/* public page: each visitor arranges the styles by drag & drop; the order is kept in that visitor's browser, new styles go at the end */
+function pubOrder() { try { const o = JSON.parse(Prefs.get('pubOrder', 'null')); return Array.isArray(o) ? o : null; } catch (e) { return null; } }
+function applyPubOrder() { const o = pubOrder(); if (!o) return; const pos = new Map(o.map((id, i) => [id, i])); S.styles = S.styles.map((st, i) => [st, pos.has(st.id) ? pos.get(st.id) : o.length + i]).sort((a, b) => a[1] - b[1]).map(x => x[0]); }
+function pubResetUI() { const b = $('#btn-order-reset'); if (b) b.hidden = !pubOrder(); }
 async function saveStyle(st) { st.updated = new Date().toISOString(); await Store.put(st); await loadStyles(); }
 function renderLibrary() {
   const box = $('#lib-list'); box.innerHTML = '';
@@ -1843,7 +1847,7 @@ function buildPublicHTML(styles) {
   let js = OWN_SOURCE.js; const a = js.indexOf(AIB), b = js.indexOf(AIE);
   if (a >= 0 && b > a) js = js.slice(0, a) + '/* AI tools are not part of the public version */' + js.slice(b + AIE.length);
   const doc = new DOMParser().parseFromString('<body>' + OWN_SOURCE.body + '</body>', 'text/html');
-  for (const sel of ['#view-manage', '#exp-modal', 'nav.tabs [data-tab=manage]', '#btn-config', '#cfg-badge', '#btn-export-public', '#ws-panel details[data-k=defaults]', '#file-lib', '#btn-goto-manage', '#order-hint'])
+  for (const sel of ['#view-manage', '#exp-modal', 'nav.tabs [data-tab=manage]', '#btn-config', '#cfg-badge', '#btn-export-public', '#ws-panel details[data-k=defaults]', '#file-lib', '#btn-goto-manage'])
     doc.querySelectorAll(sel).forEach(n => n.remove());
   const safe = x => JSON.stringify(x).replace(/</g, '\\u003c');
   const endTag = '<' + '/script>';
@@ -2007,6 +2011,13 @@ async function boot() {
       const got = await Promise.all(files.map(fn => fetch('styles/' + fn, { cache: 'no-store' }).then(q => q.ok ? q.json() : null).then(j => { try { return j ? parseStyleFile(j) : null; } catch (e) { return null; } }).catch(() => null)));
       const ok = got.filter(Boolean); if (ok.length) S.styles = ok;
     } catch (e) { }
+    S.siteOrder = S.styles.map(st => st.id); applyPubOrder();
+    const sb = $('#style-search');
+    if (sb && !$('#btn-order-reset')) {
+      const rb = el('button', { id: 'btn-order-reset', class: 'small', style: 'margin-left:8px', title: 'Back to the site order' }, 'Reset order');
+      rb.addEventListener('click', () => { Prefs.set('pubOrder', null); const pos = new Map(S.siteOrder.map((id, i) => [id, i])); S.styles.sort((a, b) => (pos.get(a.id) ?? 1e9) - (pos.get(b.id) ?? 1e9)); pubResetUI(); renderStyleGrid(); toast('Site order restored', 1800); });
+      sb.parentNode.appendChild(rb); pubResetUI();
+    }
     renderStyleGrid();
     return;
   }
