@@ -6,8 +6,8 @@
 
 Generator de imagini pentru pen plotter (SVG, SVG pe straturi de culoare, PNG, JPG).
 
-- `index.html` — Generatorul. Folosește stilurile din Manage Styles (aceeași adresă, același browser), în ordinea de acolo. Un vizitator care n-a instalat nimic vede stilurile incluse în pagină.
+- `index.html` — Generatorul. Ia stilurile din `styles/` (lista și ordinea sunt în `styles/styles.json`), deci toți vizitatorii văd aceleași stiluri; un stil nou pus în `styles/` și în listă apare la toată lumea. În fiecare stil: numele lângă Generate, ◀ Previous / Next ▶ până la 8 generări înapoi (și tastele ← →).
 - `manage.html` — doar Manage Styles: A · Install one style file, B · Batch style files, Export styles…, ștergere, redenumire și ordinea stilurilor prin drag & drop. Butonul ▶ Open Generator deschide index.html.
-- `styles/` — fișierele de stil din proiect, unul câte unul și împreună în `ImDeKom_styles_project.zip` (se încarcă în `manage.html` la Manage Styles → B · Batch style files).
+- `styles/` — un fișier `.json` pe stil, `styles.json` (lista folosită de Generator) și `ImDeKom_styles_all.zip` cu toate stilurile (se încarcă în `manage.html` la B · Batch style files).
 
-Versiune: 23.2026
+Versiune: 24.2026

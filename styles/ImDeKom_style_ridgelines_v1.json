@@ -1,0 +1,68 @@
+{
+ "format": "imdecom-style",
+ "formatVersion": 2,
+ "app": "ImDeKom",
+ "appVersion": "24.2026",
+ "style": {
+  "id": "demo_ridge",
+  "name": "Ridgelines",
+  "engine": "waves",
+  "version": 1,
+  "created": "2026-12-12T00:00:00.000Z",
+  "updated": "2026-12-12T00:00:00.000Z",
+  "source": "demo",
+  "palette": [
+   {
+    "hex": "#111111",
+    "name": "black"
+   },
+   {
+    "hex": "#d62828",
+    "name": "red"
+   }
+  ],
+  "background": "#f3ead7",
+  "pens": 2,
+  "penWidth": 0.35,
+  "symmetry": "none",
+  "params": {
+   "lines": 70,
+   "amplitude": 30,
+   "noiseScale": 0.028,
+   "focus": 0.7,
+   "sample": 0.6,
+   "occlusion": 1,
+   "colorBands": 1
+  },
+  "ranges": {
+   "lines": [
+    47,
+    93
+   ],
+   "amplitude": [
+    16.5,
+    43.5
+   ],
+   "noiseScale": [
+    0.015,
+    0.041
+   ],
+   "focus": [
+    0.55,
+    0.85
+   ],
+   "sample": [
+    0.3,
+    0.9
+   ],
+   "occlusion": [
+    1,
+    1
+   ],
+   "colorBands": [
+    1,
+    1
+   ]
+  }
+ }
+}

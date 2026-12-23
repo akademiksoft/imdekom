@@ -1,9 +1,8 @@
 {
  "format": "imdecom-style",
  "formatVersion": 2,
- "app": "IMDECOM",
- "appVersion": "11.2026",
- "exported": "2026-12-12T17:10:00.000Z",
+ "app": "ImDeKom",
+ "appVersion": "24.2026",
  "style": {
   "id": "ai_style_mxkkk6ms",
   "name": "Chromatic Medina",
@@ -324,6 +323,8 @@
     0.6,
     1
    ]
-  }
+  },
+  "created": "2026-12-23T13:50:59.026Z",
+  "updated": "2026-12-23T13:50:59.026Z"
  }
 }

@@ -1,0 +1,22 @@
+{
+ "format": "imdecom-site-styles",
+ "note": "Styles shown by the Generator (index.html), in this order.",
+ "styles": [
+  "ImDeKom_style_ink_currents_v1.json",
+  "ImDeKom_style_ridgelines_v1.json",
+  "ImDeKom_style_strata_hatch_v1.json",
+  "ImDeKom_style_topo_lines_v1.json",
+  "ImDeKom_style_truchet_weave_v1.json",
+  "ImDeKom_style_chromatic_medina_v5.json",
+  "ImDeKom_style_alpine_panorama_v2.json",
+  "ImDeKom_style_fractal_forest_valley_v2.json",
+  "ImDeKom_style_coral_reef_abyss_v2.json",
+  "ImDeKom_style_neon_megacity_v2.json",
+  "ImDeKom_style_ringed_planetscape_v2.json",
+  "ImDeKom_style_metabolist_capsules_v4.json",
+  "ImDeKom_style_neurografik_alpha_v4.json",
+  "ImDeKom_style_bonsai_v3.json",
+  "ImDeKom_style_hatchland_vistas_v2.json",
+  "ImDeKom_style_tangle_tiles_v2.json"
+ ]
+}

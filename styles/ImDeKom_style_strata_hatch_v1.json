@@ -1,0 +1,86 @@
+{
+ "format": "imdecom-style",
+ "formatVersion": 2,
+ "app": "ImDeKom",
+ "appVersion": "24.2026",
+ "style": {
+  "id": "demo_strata",
+  "name": "Strata Hatch",
+  "engine": "strata",
+  "version": 1,
+  "created": "2026-12-12T00:00:00.000Z",
+  "updated": "2026-12-12T00:00:00.000Z",
+  "source": "demo",
+  "palette": [
+   {
+    "hex": "#1c1b19",
+    "name": "black"
+   },
+   {
+    "hex": "#c2410c",
+    "name": "vermilion"
+   },
+   {
+    "hex": "#0f766e",
+    "name": "teal"
+   },
+   {
+    "hex": "#c8963e",
+    "name": "ochre"
+   }
+  ],
+  "background": "#f6f1e7",
+  "pens": 4,
+  "penWidth": 0.35,
+  "symmetry": "none",
+  "params": {
+   "bands": 14,
+   "amplitude": 18,
+   "noiseScale": 0.012,
+   "hatch": 1.5,
+   "spacingVar": 0.5,
+   "angle": 45,
+   "angleJitter": 65,
+   "emptyProb": 0.15,
+   "outline": 1
+  },
+  "ranges": {
+   "bands": [
+    8,
+    20
+   ],
+   "amplitude": [
+    9,
+    27
+   ],
+   "noiseScale": [
+    0.005,
+    0.019
+   ],
+   "hatch": [
+    0.5,
+    2.6
+   ],
+   "spacingVar": [
+    0.35,
+    0.65
+   ],
+   "angle": [
+    18,
+    72
+   ],
+   "angleJitter": [
+    52,
+    79
+   ],
+   "emptyProb": [
+    0.03,
+    0.27
+   ],
+   "outline": [
+    1,
+    1
+   ]
+  }
+ }
+}

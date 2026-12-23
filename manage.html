@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImDeKom v23.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v24.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -169,6 +169,9 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 .stats.off{display:none}
 .qbar{display:flex;gap:6px;align-items:center;margin-left:4px}
 .qs{width:auto;padding:5px 4px 5px 7px}
+.stage-name{font-weight:700;font-size:15px;color:var(--ink,#1d1a17);margin-right:4px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stage-name small{font-weight:600;color:#8a8178;font-size:12px;margin-left:5px}
+.scard.last{outline:3px solid var(--accent);outline-offset:2px}
+.qbar .hist{padding:5px 10px;white-space:nowrap}.qbar .hist:disabled{opacity:.4;cursor:default}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .seg button{border:0;border-radius:0;padding:6px 10px;background:var(--panel)}
 .seg button+button{border-left:1px solid var(--line)}
@@ -191,7 +194,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v23.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v24.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -246,13 +249,14 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
       <div class="stage">
         <div class="stagebar">
           <button id="btn-panel-show" title="Show panel (P)" hidden>☰ Panel</button>
-          <button class="primary big" id="btn-generate" title="New random image (G)">Generate</button>
+          <span id="stage-name" class="stage-name" title="The style you are in"></span><button class="primary big" id="btn-generate" title="New random image (G)">Generate</button>
           <input type="hidden" id="seed"><button id="btn-rerender" hidden></button>
           <div class="qbar">
             <select id="q-paper" class="qs" title="Paper size"></select>
             <select id="q-orient" class="qs" title="Orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select>
             <select id="q-pens" class="qs" title="Number of colours / pens (Random = new count at every Generate)"></select>
             <select id="q-pal" class="qs" title="Which inks: the style's own palette, or random inks at every Generate"><option value="style">Style inks</option><option value="random">Random inks</option></select>
+            <button id="btn-prev" class="qs hist" title="Previous image (up to 8 generations back)" disabled>◀ Previous</button><button id="btn-next" class="qs hist" title="Forward again, after going back" disabled>Next ▶</button>
           </div>
           <div class="sp"></div>
           <div class="pop" id="pop-opt"><button class="pop-btn">Options ▾</button>
@@ -313,7 +317,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
           <button id="lib-export">Export styles…</button>
         </div>
         <div id="lib-list"></div>
-        <div class="note">Styles are kept in this browser's storage. Drag a style up or down to change the order: the <b>Generator</b> page (index.html, same address) shows these styles in this order. Use <b>Export styles…</b> to back them up or move them to another computer or browser.</div>
+        <div class="note">Styles are kept in this browser's storage. Drag a style up or down to change its order in this library. The public <b>Generator</b> shows the styles published in the site's <span class="mono">styles/</span> folder, the same for every visitor. Use <b>Export styles…</b> to back them up or move them to another computer or browser.</div>
       </div>
     </div>
   </section>
@@ -340,7 +344,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '23.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '24.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -1247,6 +1251,7 @@ function download(blob, name) { const a = el('a', { href: URL.createObjectURL(bl
 function armDanger(btn, label, fn) { if (btn.classList.contains('armed')) { fn(); return; } const old = btn.textContent; btn.classList.add('armed'); btn.textContent = label; setTimeout(() => { btn.classList.remove('armed'); btn.textContent = old; }, 3000); }
 
 const S = {
+  hist: [], fwd: [],
   styles: [], style: null, params: null, settings: null, seed: 1, scene: null, visible: [],
   importedScene: false, asStyle: null, asSeedBase: 1, asFiles: [], aiMaxTokens: 0, aiSession: null, chatFiles: []
 };
@@ -1291,7 +1296,7 @@ function renderStyleGrid() {
   const pump = async () => { if (running) return; running = true; while (queue.length) { const [node, st] = queue.shift(); if (node.isConnected && !node.dataset.done) { node.dataset.done = '1'; node.innerHTML = await thumbSVG(st); } } running = false; };
   thumbIO = 'IntersectionObserver' in window ? new IntersectionObserver(entries => { for (const e of entries) if (e.isIntersecting) { thumbIO.unobserve(e.target); queue.push([e.target, e.target._style]); } pump(); }, { rootMargin: '300px' }) : null;
   for (const st of list) {
-    const card = el('div', { class: 'scard', title: st.name + ' · v' + st.version }); card.dataset.id = st.id;
+    const card = el('div', { class: 'scard' + (st.id === S.lastId ? ' last' : ''), title: st.name + ' · v' + st.version }); card.dataset.id = st.id;
     card.addEventListener('click', () => openWorkspace(st));
     const th = el('div', { class: 'thumb' }); th._style = st;
     th.innerHTML = '<span class="muted small">…</span>';
@@ -1301,6 +1306,7 @@ function renderStyleGrid() {
     if (thumbIO) thumbIO.observe(th); else queue.push([th, st]);
   }
   if (!thumbIO) pump();
+  const lastCard = g.querySelector('.scard.last'); if (lastCard && !$('#gen-pick').hidden) setTimeout(() => lastCard.scrollIntoView({ block: 'center', behavior: 'instant' }), 30);
   /* reorder by drag & drop: internal app only, and only on the full list (not while searching) */
   const canDrag = !IS_PUBLIC && !q && list.length > 1;
   g.classList.toggle('reorder', canDrag);
@@ -1332,6 +1338,7 @@ function wireReorder(g) {
 function goHome() {
   if (!IS_PUBLIC) { showTab('manage'); return; }
   document.body.classList.remove('focus');
+  document.title = `ImDeKom v${APP.version}`;
   showTab('generators'); $('#gen-work').hidden = true; $('#gen-pick').hidden = false; renderStyleGrid();
 }
 
@@ -1339,7 +1346,24 @@ function goHome() {
 function defaultSettings(style) {
   return { spread: true, paper: 'A3', customW: 300, customH: 400, orient: 'portrait', margin: 15, pens: style.pens, palette: clone(style.palette), background: style.background || '#ffffff', penWidth: style.penWidth || 0.35, symmetry: 'none', optimize: true, vary: true, pensMode: Prefs.get('pensMode', 'fixed'), palMode: Prefs.get('palMode', 'style') };
 }
+/* ---------- generation history: up to 8 images back, per opened style ---------- */
+const HIST_MAX = 8;
+function histSnap() { return S.scene ? { seed: S.seed, params: clone(S.params), settings: clone(S.settings), scene: S.scene, visible: S.visible.slice() } : null; }
+function histRestore(h) {
+  genToken++; showBusy(false);
+  S.seed = h.seed; S.params = clone(h.params); S.settings = clone(h.settings); S.scene = h.scene; S.visible = h.visible.slice(); $('#seed').value = S.seed;
+  syncParamInputs(); renderSettings(); drawScene();
+}
+function histUI() {
+  const b = $('#btn-prev'), n = $('#btn-next'); if (!b) return;
+  b.disabled = !S.hist.length; b.textContent = S.hist.length ? `◀ Previous (${S.hist.length})` : '◀ Previous';
+  n.disabled = !S.fwd.length; n.textContent = S.fwd.length ? `Next (${S.fwd.length}) ▶` : 'Next ▶';
+}
+function histPush() { const h = histSnap(); if (!h) return; S.hist.push(h); if (S.hist.length > HIST_MAX) S.hist.shift(); S.fwd = []; histUI(); }
+function histBack() { if (!S.hist.length) return; const cur = histSnap(); if (cur) S.fwd.push(cur); histRestore(S.hist.pop()); histUI(); }
+function histFwd() { if (!S.fwd.length) return; const cur = histSnap(); if (cur) { S.hist.push(cur); if (S.hist.length > HIST_MAX) S.hist.shift(); } histRestore(S.fwd.pop()); histUI(); }
 function openWorkspace(style, opts = {}) {
+  S.hist = []; S.fwd = []; histUI();
   S.style = clone(style);
   S.params = opts.params ? fillParams(style, opts.params) : clone(fillParams(style, style.params));
   S.settings = opts.settings ? Object.assign(defaultSettings(style), opts.settings) : defaultSettings(style);
@@ -1355,6 +1379,8 @@ function openWorkspace(style, opts = {}) {
 }
 function renderWorkspaceMeta() {
   const st = S.style; $('#ws-style-name').textContent = st.name;
+  $('#stage-name').innerHTML = esc(st.name) + `<small>v${st.version}</small>`; S.lastId = st.id;
+  document.title = `${st.name} · ImDeKom`;
   $('#ws-style-meta').textContent = `v${st.version}`;
 }
 function renderImportNote() {
@@ -1859,7 +1885,10 @@ function wire() {
   $('#chk-stats').checked = Prefs.get('stats', '1') !== '0'; $('#ws-stats').classList.toggle('off', !$('#chk-stats').checked);
   $('#chk-stats').addEventListener('change', e => { Prefs.set('stats', e.target.checked ? '1' : '0'); $('#ws-stats').classList.toggle('off', !e.target.checked); });
   $('#btn-back').addEventListener('click', goHome);
+  $('#btn-prev').addEventListener('click', histBack);
+  $('#btn-next').addEventListener('click', histFwd);
   $('#btn-generate').addEventListener('click', () => {
+    histPush();
     S.seed = randomSeed(); $('#seed').value = S.seed;
     if (S.settings.vary) { S.params = sampleParams(S.style, makeRng(S.seed ^ 0x5bd1e995)); syncParamInputs(); }
     if (S.settings.pensMode === 'random' || S.settings.palMode === 'random') { applyColourModes(makeRng(S.seed ^ 0x2545f491)); renderSettings(); }
@@ -1959,6 +1988,8 @@ function wire() {
     if (e.key === 'Escape') document.querySelectorAll('.pop.open').forEach(q => q.classList.remove('open'));
     if (e.target.matches('input,select,textarea') || $('#gen-work').hidden || $('#view-generators').hidden) return;
     if (e.key === 'g' || e.key === 'G') $('#btn-generate').click();
+    if (e.key === 'ArrowLeft' && !e.ctrlKey && !e.metaKey) histBack();
+    if (e.key === 'ArrowRight' && !e.ctrlKey && !e.metaKey) histFwd();
     if (e.key === 'p' || e.key === 'P') ($('#gen-work').classList.contains('nopanel') ? $('#btn-panel-show') : $('#btn-panel-hide')).click();
     if (e.key === 'f' || e.key === 'F') $('#btn-focus').click();
   });
@@ -1968,10 +1999,15 @@ async function boot() {
   wire();
   if ('ResizeObserver' in window) new ResizeObserver(() => fitPreview()).observe($('#preview'));
   if (IS_PUBLIC) {
-    /* same address as manage.html: use the library managed there (same browser storage); otherwise the styles built into this page */
-    const pick = async () => { let local = []; try { if (Store.db) local = await Store.all(); } catch (e) { } if (local.length) await loadStyles(); else S.styles = PUBLIC_STYLES.slice(); };
-    await Store.init(); await pick(); renderStyleGrid();
-    document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && !$('#gen-pick').hidden) { await pick(); renderStyleGrid(); } });
+    /* the site's styles/ folder (styles/styles.json lists the files in order): everyone sees the same, current styles; the styles built into this page are the fallback */
+    S.styles = PUBLIC_STYLES.slice();
+    try {
+      const r = await fetch('styles/styles.json', { cache: 'no-store' }); if (!r.ok) throw new Error('no list');
+      const list = await r.json(), files = (list.styles || []).map(x => typeof x === 'string' ? x : x.file).filter(Boolean);
+      const got = await Promise.all(files.map(fn => fetch('styles/' + fn, { cache: 'no-store' }).then(q => q.ok ? q.json() : null).then(j => { try { return j ? parseStyleFile(j) : null; } catch (e) { return null; } }).catch(() => null)));
+      const ok = got.filter(Boolean); if (ok.length) S.styles = ok;
+    } catch (e) { }
+    renderStyleGrid();
     return;
   }
   await Store.init();

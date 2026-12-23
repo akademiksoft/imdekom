@@ -1,0 +1,77 @@
+{
+ "format": "imdecom-style",
+ "formatVersion": 2,
+ "app": "ImDeKom",
+ "appVersion": "24.2026",
+ "style": {
+  "id": "demo_flow",
+  "name": "Ink Currents",
+  "engine": "flow",
+  "version": 1,
+  "created": "2026-12-12T00:00:00.000Z",
+  "updated": "2026-12-12T00:00:00.000Z",
+  "source": "demo",
+  "palette": [
+   {
+    "hex": "#14213d",
+    "name": "navy"
+   },
+   {
+    "hex": "#1f4fd1",
+    "name": "blue"
+   },
+   {
+    "hex": "#e34234",
+    "name": "vermilion"
+   }
+  ],
+  "background": "#f6f1e7",
+  "pens": 3,
+  "penWidth": 0.35,
+  "symmetry": "none",
+  "params": {
+   "spacing": 2.2,
+   "noiseScale": 0.007,
+   "octaves": 2,
+   "angle": 15,
+   "curl": 0.85,
+   "maxLen": 220,
+   "minLen": 8,
+   "colorScale": 0.004
+  },
+  "ranges": {
+   "spacing": [
+    0.8,
+    3.6
+   ],
+   "noiseScale": [
+    0.001,
+    0.013
+   ],
+   "octaves": [
+    2,
+    2
+   ],
+   "angle": [
+    0,
+    42
+   ],
+   "curl": [
+    0.63,
+    1.08
+   ],
+   "maxLen": [
+    146,
+    294
+   ],
+   "minLen": [
+    1,
+    17
+   ],
+   "colorScale": [
+    0,
+    0.0085
+   ]
+  }
+ }
+}
