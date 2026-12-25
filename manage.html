@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImDeKom v31.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v32.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -100,6 +100,10 @@ details>.inner{padding:2px 14px 14px}
 .stagebar label{display:flex;gap:5px;align-items:center;font-size:12px}
 #seed{width:110px;font-family:var(--mono)}
 .paperwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden;position:relative}
+.pvwrap{flex:1;min-height:0;display:flex;position:relative}.pvwrap>.paperwrap{flex:1;min-width:0}
+#zoombar{position:absolute;left:12px;bottom:10px;z-index:5;display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.92);border:1px solid var(--line,#ddd5cb);border-radius:8px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#zoombar button{padding:3px 9px;min-width:30px;font-size:13px;border:0;background:transparent;border-radius:6px;cursor:pointer}#zoombar button:hover{background:rgba(0,0,0,.07)}#zm-val{font:12px ui-monospace,monospace;min-width:48px;text-align:center;color:#555}
+.paperwrap.zoomed{cursor:grab}.paperwrap.panning{cursor:grabbing}.paperwrap svg{transform-origin:0 0}
 .paperwrap svg{display:block;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.08),0 12px 40px rgba(40,30,20,.16);background:#fff}
 .busy{position:absolute;top:14px;right:18px;font-size:11px;color:var(--muted);font-family:var(--mono)}
 .stats{display:flex;gap:18px;padding:8px 14px;border-top:1px solid var(--line);background:var(--panel2);font-size:11.5px;color:var(--muted);flex-wrap:wrap;font-family:var(--mono)}
@@ -197,7 +201,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v31.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v32.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -282,7 +286,10 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
             </div></div>
           <button id="btn-focus" title="Full screen preview (F) — Esc to exit">⛶</button>
         </div>
-        <div class="paperwrap" id="preview"></div>
+        <div class="pvwrap"><div class="paperwrap" id="preview"></div>
+          <div id="zoombar" title="Zoom: mouse wheel or + / −, drag to move, double-click to zoom in, 0 to fit">
+            <button id="zm-out" title="Zoom out (−)">−</button><span id="zm-val">100%</span><button id="zm-in" title="Zoom in (+)">+</button><button id="zm-fit" title="Fit the whole sheet (0)">Fit</button><button id="zm-1" title="Actual size on screen: 1 mm = 1 mm (1)">1:1</button>
+          </div></div>
         <div class="stats" id="ws-stats"></div>
       </div>
     </div>
@@ -385,7 +392,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '31.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '32.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -1918,7 +1925,7 @@ function histPush() { const h = histSnap(); if (!h) return; S.hist.push(h); if (
 function histBack() { if (!S.hist.length) return; const cur = histSnap(); if (cur) S.fwd.push(cur); histRestore(S.hist.pop()); histUI(); }
 function histFwd() { if (!S.fwd.length) return; const cur = histSnap(); if (cur) { S.hist.push(cur); if (S.hist.length > HIST_MAX) S.hist.shift(); } histRestore(S.fwd.pop()); histUI(); }
 function openWorkspace(style, opts = {}) {
-  S.hist = []; S.fwd = []; histUI();
+  S.hist = []; S.fwd = []; Z.k = 1; Z.x = 0; Z.y = 0; histUI();
   S.style = clone(style);
   S.params = opts.params ? fillParams(style, opts.params) : clone(fillParams(style, style.params));
   S.settings = opts.settings ? Object.assign(defaultSettings(style), opts.settings) : defaultSettings(style);
@@ -2067,11 +2074,59 @@ function drawScene() {
   const mins = (draw / 25 + travel / 80) / 60;
   $('#ws-stats').innerHTML = `<span><b>${fmt(sc.W)}×${fmt(sc.H)}</b> mm</span><span>paths <b>${paths}</b></span><span>pen-down <b>${(draw / 1000).toFixed(2)}</b> m</span><span>travel <b>${(travel / 1000).toFixed(2)}</b> m</span><span>≈ <b>${mins < 1 ? '<1' : Math.round(mins)}</b> min plot</span><span>seed <b>${sc.seed}</b></span><span>${Math.round(sc.ms)} ms</span>`;
 }
+/* ---------------- Zoom & pan of the preview (every style) ---------------- */
+const Z = { k: 1, x: 0, y: 0, MIN: 1, MAX: 16 };
+function zoomApply() {
+  const svg = $('#preview svg'); if (!svg) return;
+  if (Z.k <= 1.0001) { Z.k = 1; Z.x = 0; Z.y = 0; }
+  else { /* keep the sheet on screen */
+    const pv = $('#preview'), w = parseFloat(svg.style.width) || 1, h = parseFloat(svg.style.height) || 1;
+    const PW = pv.clientWidth, PH = pv.clientHeight, ox = (PW - w) / 2, oy = (PH - h) / 2, m = 60;
+    Z.x = clamp(Z.x, Math.min(m - ox - w * Z.k, 0) , Math.max(PW - m - ox, 0)); Z.y = clamp(Z.y, Math.min(m - oy - h * Z.k, 0), Math.max(PH - m - oy, 0));
+  }
+  svg.style.transform = Z.k === 1 ? '' : `translate(${Z.x}px,${Z.y}px) scale(${Z.k})`;
+  const pv = $('#preview'); pv.classList.toggle('zoomed', Z.k > 1);
+  const v = $('#zm-val'); if (v) v.textContent = Math.round(Z.k * 100) + '%';
+}
+/* zoom by factor f around a point of the preview (client coordinates); default: its centre */
+function zoomBy(f, cx, cy) {
+  const svg = $('#preview svg'); if (!svg) return;
+  const k2 = clamp(Z.k * f, Z.MIN, Z.MAX); if (k2 === Z.k) return;
+  const r = svg.getBoundingClientRect(), pr = $('#preview').getBoundingClientRect();
+  if (cx == null) { cx = pr.left + pr.width / 2; cy = pr.top + pr.height / 2; }
+  const ox = r.left - Z.x, oy = r.top - Z.y; /* untransformed top-left */
+  const px = cx - ox, py = cy - oy;
+  Z.x = px - (px - Z.x) * (k2 / Z.k); Z.y = py - (py - Z.y) * (k2 / Z.k); Z.k = k2; zoomApply();
+}
+function zoomFit() { Z.k = 1; Z.x = 0; Z.y = 0; zoomApply(); }
+function zoomActual() { /* 1 mm of paper = 1 mm on screen (CSS: 96 px per inch) */
+  const svg = $('#preview svg'); if (!svg || !S.scene) return;
+  const want = 96 / 25.4 * S.scene.W / (parseFloat(svg.style.width) || 1); Z.k = 1; Z.x = 0; Z.y = 0; zoomApply(); zoomBy(want);
+}
+function wireZoom() {
+  const pv = $('#preview');
+  pv.addEventListener('wheel', e => { if (!S.scene) return; e.preventDefault(); const f = Math.exp(-(e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY) * 0.0018); zoomBy(f, e.clientX, e.clientY); }, { passive: false });
+  let drag = null;
+  pv.addEventListener('pointerdown', e => { if (Z.k <= 1 || e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, zx: Z.x, zy: Z.y }; pv.setPointerCapture(e.pointerId); pv.classList.add('panning'); });
+  pv.addEventListener('pointermove', e => { if (!drag) return; Z.x = drag.zx + e.clientX - drag.x; Z.y = drag.zy + e.clientY - drag.y; zoomApply(); });
+  const end = () => { drag = null; pv.classList.remove('panning'); };
+  pv.addEventListener('pointerup', end); pv.addEventListener('pointercancel', end);
+  pv.addEventListener('dblclick', e => { if (!S.scene) return; if (Z.k >= Z.MAX * 0.99) zoomFit(); else zoomBy(2.5, e.clientX, e.clientY); });
+  /* two fingers on a touch screen */
+  const pts = new Map(); let pinch = null;
+  pv.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); drag = null; } });
+  pv.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' || !pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomBy(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; } });
+  const tEnd = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; };
+  pv.addEventListener('pointerup', tEnd); pv.addEventListener('pointercancel', tEnd);
+  $('#zm-in').addEventListener('click', () => zoomBy(1.5)); $('#zm-out').addEventListener('click', () => zoomBy(1 / 1.5));
+  $('#zm-fit').addEventListener('click', zoomFit); $('#zm-1').addEventListener('click', zoomActual);
+}
 function fitPreview() {
   const pv = $('#preview'), svg = pv.querySelector('svg'); if (!svg || !S.scene) return;
   const cw = pv.clientWidth - 44, ch = pv.clientHeight - 44; if (cw <= 0 || ch <= 0) return;
   const k = Math.min(cw / S.scene.W, ch / S.scene.H);
   svg.style.width = Math.floor(S.scene.W * k) + 'px'; svg.style.height = Math.floor(S.scene.H * k) + 'px';
+  zoomApply();
 }
 function baseName() { return `ImDeKom_${slug(S.style.name)}_s${S.seed}_v${APP.version}`; }
 function metaLine() { return `${APP.name} v${APP.version} | style "${S.style.name}" v${S.style.version} | seed ${S.seed}`; }
@@ -2571,6 +2626,10 @@ function wire() {
     if (e.target.matches('input,select,textarea') || $('#gen-work').hidden || $('#view-generators').hidden) return;
     if (e.key === 'g' || e.key === 'G') $('#btn-generate').click();
     if (e.key === 'ArrowLeft' && !e.ctrlKey && !e.metaKey) histBack();
+    if ((e.key === '+' || e.key === '=') && !e.ctrlKey && !e.metaKey) zoomBy(1.5);
+    if ((e.key === '-' || e.key === '_') && !e.ctrlKey && !e.metaKey) zoomBy(1 / 1.5);
+    if (e.key === '0' && !e.ctrlKey && !e.metaKey) zoomFit();
+    if (e.key === '1' && !e.ctrlKey && !e.metaKey) zoomActual();
     if (e.key === 'ArrowRight' && !e.ctrlKey && !e.metaKey) histFwd();
     if (e.key === 'p' || e.key === 'P') ($('#gen-work').classList.contains('nopanel') ? $('#btn-panel-show') : $('#btn-panel-hide')).click();
     if (e.key === 'f' || e.key === 'F') $('#btn-focus').click();
@@ -2580,6 +2639,7 @@ function wire() {
 async function boot() {
   wire();
   if ('ResizeObserver' in window) new ResizeObserver(() => fitPreview()).observe($('#preview'));
+  wireZoom();
   if (IS_PUBLIC) {
     /* the site's styles/ folder (styles/styles.json lists the files in order): everyone sees the same, current styles; the styles built into this page are the fallback */
     S.styles = PUBLIC_STYLES.slice();
