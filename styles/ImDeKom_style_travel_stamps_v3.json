@@ -1,0 +1,242 @@
+{
+ "format": "imdecom-style",
+ "formatVersion": 2,
+ "app": "ImDeKom",
+ "appVersion": "21.2026",
+ "style": {
+  "id": "im_travel_stamps",
+  "name": "Travel Stamps",
+  "engine": "code",
+  "version": 3,
+  "description": "A perforated postage stamp with an engraved travel scene: waterfront cities, hill forts, avenues, beaches, mountain lakes, riverside steps or a tower, inside a single, double, ornate or arched frame, with optional plane mark and postmark. Pictures and outlines only: no text or letterforms.",
+  "palette": [
+   {
+    "hex": "#1f2a33",
+    "name": "ink"
+   },
+   {
+    "hex": "#2f6f8f",
+    "name": "water blue"
+   },
+   {
+    "hex": "#b5653a",
+    "name": "terracotta"
+   },
+   {
+    "hex": "#5d7f3a",
+    "name": "leaf green"
+   },
+   {
+    "hex": "#d9a232",
+    "name": "sun gold"
+   },
+   {
+    "hex": "#1d4a5c",
+    "name": "petrol"
+   },
+   {
+    "hex": "#a63a2a",
+    "name": "roof red"
+   },
+   {
+    "hex": "#7fa8bd",
+    "name": "sky blue"
+   }
+  ],
+  "pens": 5,
+  "background": "#ffffff",
+  "penWidth": 0.35,
+  "paramDefs": [
+   {
+    "k": "mode",
+    "l": "Scene (0 random, 1 waterfront city, 2 hill fort and town, 3 monument avenue, 4 palm beach, 5 mountain lake, 6 stepped riverside, 7 foreground tower)",
+    "min": 0,
+    "max": 7,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "scheme",
+    "l": "Colour scheme (0 random, 1 vintage, 2 royal blue and gold, 3 terracotta, 4 tropical, 5 winter teal, 6 indigo town, 7 sepia, 8 poster brights)",
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "frame",
+    "l": "Frame (0 random, 1 single line, 2 double line, 3 ornate band, 4 arch window)",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "perf",
+    "l": "Perforation (0 random, 1 fine, 2 bold, 3 pinked, 4 plain edge)",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "postmark",
+    "l": "Postmark chance",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.5
+   },
+   {
+    "k": "density",
+    "l": "Building detail",
+    "min": 0.5,
+    "max": 1.6,
+    "step": 0.05,
+    "d": 1
+   },
+   {
+    "k": "shade",
+    "l": "Shading amount",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.65
+   },
+   {
+    "k": "hatch",
+    "l": "Hatch spacing (mm)",
+    "min": 0.6,
+    "max": 2.5,
+    "step": 0.05,
+    "d": 1
+   },
+   {
+    "k": "sky",
+    "l": "Sky (0 random, 1 clear, 2 even lines, 3 graded lines)",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "clouds",
+    "l": "Clouds",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.5
+   },
+   {
+    "k": "sun",
+    "l": "Sun (0 random, 1 none, 2 disc, 3 rays, 4 rings)",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "birds",
+    "l": "Birds",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.4
+   },
+   {
+    "k": "veg",
+    "l": "Vegetation",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.6
+   },
+   {
+    "k": "refl",
+    "l": "Water reflections",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.7
+   },
+   {
+    "k": "people",
+    "l": "Figures",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.5
+   },
+   {
+    "k": "extras",
+    "l": "Stamp extras (plane mark)",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.6
+   },
+   {
+    "k": "margin",
+    "l": "Margin (mm)",
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "d": 10
+   }
+  ],
+  "params": {
+   "mode": 0,
+   "scheme": 0,
+   "frame": 0,
+   "perf": 0,
+   "postmark": 0.5,
+   "density": 1,
+   "shade": 0.65,
+   "hatch": 1,
+   "sky": 0,
+   "clouds": 0.5,
+   "sun": 0,
+   "birds": 0.4,
+   "veg": 0.6,
+   "refl": 0.7,
+   "people": 0.5,
+   "extras": 0.6,
+   "margin": 10
+  },
+  "ranges": {
+   "density": [
+    0.8,
+    1.25
+   ],
+   "shade": [
+    0.5,
+    0.9
+   ],
+   "hatch": [
+    0.8,
+    1.3
+   ],
+   "clouds": [
+    0.2,
+    0.9
+   ],
+   "birds": [
+    0,
+    0.8
+   ],
+   "veg": [
+    0.3,
+    0.9
+   ],
+   "refl": [
+    0.4,
+    1
+   ],
+   "people": [
+    0.2,
+    0.9
+   ]
+  },
+  "code": "function generate(ctx){\n// Travel Stamps v3: a perforated stamp with a frame and an engraved travel scene. No text of any kind (v3 removed all letterforms).\nvar W=ctx.W,H=ctx.H,P=ctx.p||{},NL=Math.max(1,ctx.nL||1);\nfunction gv(k,d){var v=P[k];return (v===undefined||v===null||v===''||isNaN(+v))?d:+v;}\nvar RS=Math.floor(ctx.rng.next()*4294967295)>>>0;\nfunction rnd(){RS|=0;RS=RS+0x6D2B79F5|0;var t=Math.imul(RS^RS>>>15,1|RS);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;}\nfunction U(a,b){return a+(b-a)*rnd();}function I(a,b){return Math.floor(U(a,b+1-1e-9));}function ch(p){return rnd()<p;}function pick(a){return a[Math.floor(rnd()*a.length)];}\nvar PI=Math.PI,TAU=2*PI,cos=Math.cos,sin=Math.sin,abs=Math.abs,sqrt=Math.sqrt,floor=Math.floor,ceil=Math.ceil,min=Math.min,max=Math.max,round=Math.round,hyp=Math.hypot,pow=Math.pow;\n// ---------- parameters\nvar MODE=round(gv('mode',0)),SCH=round(gv('scheme',0)),FRAME=round(gv('frame',0)),PERF=round(gv('perf',0)),TITLE=round(gv('title',0)),TSIZE=gv('tsize',1),\n CAP=round(gv('caption',1)),PMARK=gv('postmark',0.5),DENS=gv('density',1),SHADE=gv('shade',0.65),HS=gv('hatch',1),SKY=round(gv('sky',0)),CLOUDS=gv('clouds',0.5),\n SUN=round(gv('sun',0)),BIRDS=gv('birds',0.4),VEG=gv('veg',0.6),REFLA=gv('refl',0.7),PEOPLE=gv('people',0.5),EXTRA=gv('extras',0.6),MG=min(gv('margin',10),min(W,H)*0.3);\n// ---------- inks for white paper: [outline, water, building, vegetation, sun, title and frame, roof, sky]\nvar SCHEMES=[\n ['#1f2a33','#2f6f8f','#b5653a','#5d7f3a','#d9a232','#1d4a5c','#a63a2a','#7fa8bd'],\n ['#17255a','#2b4fa8','#b08a3c','#3f7f4f','#d4a72c','#1b3a8a','#8a5a2b','#6f8fd0'],\n ['#3a1f17','#3f7a8c','#c8623a','#6b7f3a','#e0a23a','#b24a2a','#8f2f24','#d99a6a'],\n ['#16323a','#1f8fa8','#e07a3a','#3f9a4f','#f0b020','#0f4f6f','#d2453a','#6fc0d0'],\n ['#12303a','#1f7f8a','#d2642a','#2f6f5f','#f0a23a','#143f5f','#a8431f','#6fb0b8'],\n ['#1b1f4a','#3f6fd0','#c89a4a','#4f8f4a','#e8b030','#27307f','#b05a3a','#7f9fe0'],\n ['#2a2420','#6a7f8a','#9a6a4a','#6f7a4a','#b8963a','#3a3f4a','#7a4030','#9aa8b0'],\n ['#1a1a1a','#1f6fb0','#e0902a','#4f8f3f','#f0c030','#1f2f5f','#d23a2a','#5fa8d8']];\nvar SS=SCHEMES[(SCH>=1&&SCH<=SCHEMES.length)?SCH-1:floor(rnd()*SCHEMES.length)];\nif(ctx.setInks)ctx.setInks(SS.slice(0,NL),'#ffffff');\n// roles -> layers; layer 0 is always the outline pen\nvar LM=[[0,0,0,0,0,0,0],[1,1,1,1,1,1,1],[1,2,1,2,1,2,1],[1,2,3,2,1,2,1],[1,2,3,4,1,4,1],[1,2,3,4,5,4,1],[1,2,3,4,5,6,1],[1,2,3,4,5,6,7]][min(8,NL)-1];\nvar L_WATER=LM[0],L_BUILD=LM[1],L_VEG=LM[2],L_SUN=LM[3],L_TITLE=LM[4],L_ROOF=LM[5],L_SKY=LM[6];\nvar HK=HS*(NL===1?1.45:1),SP=[0,2.5*HK,1.45*HK,0.85*HK,0.62*HK],HA=pick([PI/4,-PI/4,PI/4,0.5,2.2]);\nfunction tn(t){return rnd()<SHADE?t:max(0,t-1);}\n// ---------- hidden-line engine: objects are drawn nearest first into an occupancy grid\nvar res=max(0.22,sqrt(W*H/2.4e6)),gx=ceil(W/res)+2,gy=ceil(H/res)+2,M=new Uint8Array(gx*gy),ST=res*0.9;\nfunction cell(x,y){var i=floor(x/res),j=floor(y/res);return (i<0||j<0||i>=gx||j>=gy)?1:M[j*gx+i];}\nfunction vis0(p){return cell(p[0],p[1])===0;}function vis2(p){return cell(p[0],p[1])===2;}\nfunction rast(poly,bb){var n=poly.length,y0=1e9,y1=-1e9,i,xs=[];\n for(i=0;i<n;i++){var q=poly[i];if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1];if(q[0]<bb[0])bb[0]=q[0];if(q[0]>bb[2])bb[2]=q[0];}\n if(y0<bb[1])bb[1]=y0;if(y1>bb[3])bb[3]=y1;\n var j0=max(0,floor(y0/res)),j1=min(gy-1,floor(y1/res));\n for(var j=j0;j<=j1;j++){var yc=(j+0.5)*res;xs.length=0;\n  for(i=0;i<n;i++){var a=poly[i],b=poly[(i+1)%n];if((a[1]>yc)!==(b[1]>yc))xs.push(a[0]+(yc-a[1])/(b[1]-a[1])*(b[0]-a[0]));}\n  xs.sort(function(a,b){return a-b;});\n  for(var k=0;k+1<xs.length;k+=2){var i0=max(0,ceil(xs[k]/res-0.5)),i1=min(gx-1,floor(xs[k+1]/res-0.5)),row=j*gx;for(i=i0;i<=i1;i++)if(M[row+i]===0)M[row+i]=2;}}}\nfunction settle(bb){var i0=max(0,floor(bb[0]/res)-1),i1=min(gx-1,ceil(bb[2]/res)+1),j0=max(0,floor(bb[1]/res)-1),j1=min(gy-1,ceil(bb[3]/res)+1);\n for(var j=j0;j<=j1;j++){var row=j*gx;for(var i=i0;i<=i1;i++)if(M[row+i]===2)M[row+i]=1;}}\nfunction pip(poly,x,y){var b=poly.bb;if(!b){b=[1e9,1e9,-1e9,-1e9];for(var k=0;k<poly.length;k++){var q=poly[k];b[0]=min(b[0],q[0]);b[1]=min(b[1],q[1]);b[2]=max(b[2],q[0]);b[3]=max(b[3],q[1]);}poly.bb=b;}\n if(x<b[0]||x>b[2]||y<b[1]||y>b[3])return false;var c=false;\n for(var i=0,j=poly.length-1;i<poly.length;j=i++){var xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}\nfunction put(lay,run){if(run.length<2)return;var l=0;for(var i=1;i<run.length;i++)l+=hyp(run[i][0]-run[i-1][0],run[i][1]-run[i-1][1]);if(l<0.45)return;\n for(i=0;i<run.length;i++){run[i]=[min(W,max(0,run[i][0])),min(H,max(0,run[i][1]))];}ctx.add(lay,run);}\nfunction clip(lay,pts,test,closed){var n=pts.length,m=closed?n:n-1,run=null,last=null;\n for(var s=0;s<m;s++){var a=pts[s],b=pts[(s+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l=hyp(dx,dy);if(l<1e-6)continue;var k=max(1,ceil(l/ST));\n  for(var q=(s===0?0:1);q<=k;q++){var p=q===k?b:[a[0]+dx*q/k,a[1]+dy*q/k];\n   if(test(p)){if(!run)run=[p];else if(q===k)run.push(p);last=p;}\n   else if(run){if(run[run.length-1]!==last)run.push(last);put(lay,run);run=null;}}}\n if(run){if(run[run.length-1]!==last)run.push(last);put(lay,run);}}\nfunction hatch(lay,bb,ang,sp){var cx=(bb[0]+bb[2])/2,cy=(bb[1]+bb[3])/2,Rr=hyp(bb[2]-bb[0],bb[3]-bb[1])/2+1,c=cos(ang),s=sin(ang),fl=0;\n for(var v=-Rr+sp*0.5;v<=Rr;v+=sp){var runs=[],run=null;\n  for(var t=-Rr;t<=Rr+ST;t+=ST){var x=cx+t*c-v*s,y=cy+t*s+v*c;\n   if(x>=bb[0]&&x<=bb[2]&&y>=bb[1]&&y<=bb[3]&&cell(x,y)===2){if(!run)run=[x,y,x,y];else{run[2]=x;run[3]=y;}}else if(run){runs.push(run);run=null;}}\n  if(run)runs.push(run);if(fl)runs.reverse();\n  for(var r=0;r<runs.length;r++){var q=runs[r];if(hyp(q[2]-q[0],q[3]-q[1])<0.6)continue;ctx.add(lay,fl?[[q[2],q[3]],[q[0],q[1]]]:[[q[0],q[1]],[q[2],q[3]]]);}\n  if(runs.length)fl=1-fl;}}\nvar OB=[];\nfunction O(z,polys,lay,tone,o){o=o||{};var q={z:z,polys:polys,lay:lay===undefined?-1:lay,tone:tone||0,ang:o.ang===undefined?HA:o.ang,ol:o.ol===undefined?0:o.ol,det:o.det,fn:o.fn};OB.push(q);return q;}\nfunction Ln(z,lay,pts,closed){OB.push({z:z,lay:lay,pts:pts,closed:closed});}\nfunction render(){OB.forEach(function(o,i){o.i=i;});OB.sort(function(a,b){return a.z-b.z||a.i-b.i;});\n OB.forEach(function(o){\n  if(!o.polys){clip(o.lay,o.pts,vis0,!!o.closed);return;}\n  var bb=[1e9,1e9,-1e9,-1e9];o.polys.forEach(function(p){rast(p,bb);});\n  if(o.ol>=0)o.polys.forEach(function(p,pi){clip(o.ol,p,function(q){if(cell(q[0],q[1])===1)return false;for(var k=0;k<o.polys.length;k++)if(k!==pi&&pip(o.polys[k],q[0],q[1]))return false;return true;},true);});\n  if(o.tone>0&&o.lay>=0)hatch(o.lay,bb,o.ang,SP[o.tone]);\n  if(o.det)o.det.forEach(function(d){clip(d[0],d[1],vis2,false);});\n  if(o.fn)o.fn(bb);\n  settle(bb);});\n OB=[];}\n// ---------- shapes\nfunction R(x0,y0,x1,y1){return [[x0,y0],[x1,y0],[x1,y1],[x0,y1]];}\nfunction arc(cx,cy,rx,ry,a0,a1,n){var o=[];n=n||max(6,ceil(abs(a1-a0)*max(rx,ry)/1.1));for(var i=0;i<=n;i++){var a=a0+(a1-a0)*i/n;o.push([cx+rx*cos(a),cy+ry*sin(a)]);}return o;}\nfunction circ(cx,cy,r){var o=arc(cx,cy,r,r,0,TAU);o.pop();return o;}\nfunction dome(cx,yb,rx,ry){return arc(cx,yb,rx,ry,PI,TAU);}\n// ---------- stamp layout\nvar sx0=MG,sy0=MG,sx1=W-MG,sy1=H-MG,SW=sx1-sx0,SH=sy1-sy0,SM=min(SW,SH);\nif(PERF<1||PERF>4)PERF=pick([1,1,1,2,3,4]);\nif(FRAME<1||FRAME>4)FRAME=pick([1,1,2,2,3,4]);\nTITLE=3;CAP=0; // v3: no headline, no caption\nif(FRAME===4&&TITLE===1)TITLE=3;\nvar pitch=SM/(PERF===2?13:PERF===3?30:34),pr=PERF===4?0:pitch*(PERF===3?0.45:0.3);\n(function(){ // paper edge\n var p=[];function side(ax,ay,bx,by){var l=hyp(bx-ax,by-ay),n=max(3,round(l/pitch)),s=l/n,ux=(bx-ax)/l,uy=(by-ay)/l,nx=-uy,ny=ux;\n  for(var k=0;k<n;k++){var m=(k+0.5)*s;\n   if(PERF===3){p.push([ax+ux*k*s,ay+uy*k*s],[ax+ux*m+nx*pr,ay+uy*m+ny*pr]);}\n   else if(PERF===4){p.push([ax+ux*k*s,ay+uy*k*s]);}\n   else{p.push([ax+ux*k*s,ay+uy*k*s]);for(var q=0;q<=8;q++){var a=PI-q*PI/8;p.push([ax+ux*(m+pr*cos(a))+nx*pr*sin(a),ay+uy*(m+pr*cos(a))+ny*pr*sin(a)]);}}}}\n side(sx0,sy0,sx1,sy0);side(sx1,sy0,sx1,sy1);side(sx1,sy1,sx0,sy1);side(sx0,sy1,sx0,sy0);p.push(p[0]);put(0,p);})();\nvar pad=pr+max(2.5,SM*0.035),fx0=sx0+pad,fy0=sy0+pad,fx1=sx1-pad,fy1=sy1-pad;\nvar bw=FRAME>=3?SM*U(0.05,0.07):FRAME===2?SM*0.014:0;\nvar wx0=fx0+bw,wy0=fy0+bw,wx1=fx1-bw,wy1=fy1-bw;\nvar capH=CAP>0?SM*0.075:0,bandH=TITLE===2?(fy1-fy0)*0.12*TSIZE:0,archTop=FRAME===4?bw*1.3:0;\nif(FRAME<3){wy1-=capH;wy0+=bandH;}else{wy0+=archTop;}\nvar ww=wx1-wx0,wh=wy1-wy0,u=min(ww,wh),XC=(wx0+wx1)/2;\n// ---------- invented letterforms (no real words)\nfunction glyph(x,y,w,h){var T=w*U(0.26,0.34),t=max(0.7,w*0.09),s=T*0.4,k=I(0,9),p=[],x1=x+w,y1=y+h,xm=x+w/2,ym=y+h*U(0.42,0.56);\n function ser(cx,yy,hw){p.push(R(cx-hw,yy-t/2,cx+hw,yy+t/2));}\n function diag(xa,ya,xb,yb,th){p.push([[xa,ya],[xa+th,ya],[xb+th,yb],[xb,yb]]);}\n function ring(cx,cy,rx,ry,a0,a1,tx,ty){p.push(arc(cx,cy,rx,ry,a0,a1,18).concat(arc(cx,cy,max(0.3,rx-tx),max(0.3,ry-ty),a1,a0,18)));}\n if(k===0){p.push(R(xm-T/2,y,xm+T/2,y1));ser(xm,y+t/2,T/2+s);ser(xm,y1-t/2,T/2+s);}\n else if(k===1){p.push(R(x,y,x+t,y1),R(x1-t,y,x1,y1));diag(x,y,x1-T,y1,T);ser(x+t/2,y1-t/2,t/2+s);ser(x1-t/2,y+t/2,t/2+s);}\n else if(k===2){p.push(R(x,y,x+T,y1));ring(x+T*0.6,(y+ym)/2,w-T*0.6,(ym-y)/2,-PI/2,PI/2,T,t);ser(x+T/2,y1-t/2,T/2+s);if(ch(0.5))diag(x+T*0.8,ym-t,x1-t*1.6,y1,t*1.6);}\n else if(k===3){ring(xm,y+h/2,w/2,h/2,PI/2,PI*1.5,T,t);ring(xm,y+h/2,w/2,h/2,-PI/2,PI/2,T,t);}\n else if(k===4){diag(x,y1,xm-t/2,y,t);diag(xm-T/2,y,x1-T,y1,T);p.push(R(x+w*0.2,ym+h*0.1,x1-w*0.2,ym+h*0.1+t));ser(x+t/2,y1-t/2,t/2+s);ser(x1-T/2,y1-t/2,T/2+s);}\n else if(k===5){p.push(R(x,y,x+T,y1));if(ch(0.7))p.push(R(x,y,x1,y+t),R(x1-t,y,x1,y+T*0.7));if(ch(0.6))p.push(R(x,ym,x1-w*0.2,ym+t));p.push(R(x,y1-t,x1,y1),R(x1-t,y1-T*0.7,x1,y1));}\n else if(k===6){p.push(R(x,y,x+T,y1),R(x1-T,y,x1,y1),R(x,ym,x1,ym+t));ser(x+T/2,y+t/2,T/2+s*0.6);ser(x1-T/2,y1-t/2,T/2+s*0.6);}\n else if(k===7){p.push(R(xm-T/2,y,xm+T/2,y1),R(x,y,x1,y+t),R(x,y,x+t,y+T*0.7),R(x1-t,y,x1,y+T*0.7));ser(xm,y1-t/2,T/2+s);}\n else if(k===8){p.push(R(x,y,x+T,y1));ring(x+T*0.5,y+h/2,w-T*0.5,h/2,-PI/2,PI/2,T,t);}\n else{diag(x,y,xm-T/2,y1,T);diag(x1-t,y,xm-t/2,y1,t);ser(x+T/2,y+t/2,T/2+s);ser(x1-t/2,y+t/2,t/2+s);}\n return p;}\nfunction headline(){}\nfunction headline_unused(z,x0,y0,wd,ht,fillTone){var n=I(4,8),gw=min(wd/(n+(n-1)*0.14),ht*0.62),tot=gw*n+gw*0.14*(n-1),x=x0+(wd-tot)/2;\n for(var k=0;k<n;k++){O(z,glyph(x,y0,gw,ht),L_TITLE,fillTone,{ang:PI/2});x+=gw*1.14;}}\nfunction smallText(z,xc,yc,hh,n,lay){var gwd=hh*0.6,tot=n*gwd*1.35;return tot;} // v3: no letterforms\nfunction smallText_unused(z,xc,yc,hh,n,lay){var gwd=hh*0.6,tot=n*gwd*1.35,x=xc-tot/2;\n for(var k=0;k<n;k++){var t=I(0,6),a=x,b=x+gwd,y0=yc-hh/2,y1=yc+hh/2;\n  if(t===0)Ln(z,lay,[[a+gwd/2,y0],[a+gwd/2,y1]]);else if(t===1)Ln(z,lay,[[b,y0],[a,y0],[a,y1],[b,y1]]);else if(t===2)Ln(z,lay,arc(a+gwd/2,yc,gwd/2,hh/2,0,TAU,14));\n  else if(t===3)Ln(z,lay,[[a,y0],[a+gwd/2,y1],[b,y0]]);else if(t===4)Ln(z,lay,[[a,y1],[a,y0],[b,y1],[b,y0]]);else if(t===5)Ln(z,lay,[[a,y0],[b,y0],[a+gwd/2,y0],[a+gwd/2,y1]]);\n  else Ln(z,lay,[[a,y1],[a,y0],[b,y0],[b,y1],[b,yc],[a,yc]]);\n  x+=gwd*1.35;}return tot;}\n// ---------- frame and bands (drawn on the bare sheet)\nvar winPoly=R(wx0,wy0,wx1,wy1);\n(function(){\n if(FRAME===4){var k=I(0,2),ah=u*U(0.1,0.16),p=[[wx0,wy1],[wx0,wy0+ah]],i;\n  if(k===0)p=p.concat(arc(XC,wy0+ah,ww/2,ah,PI,TAU,36).slice(1,-1));\n  else if(k===1){for(i=1;i<24;i++){var f=i/24,g=1-abs(2*f-1);p.push([wx0+ww*f,wy0+ah-ah*pow(g,0.55)]);}}\n  else{var nf=7,rf=ww/(2*nf);for(i=0;i<nf;i++){var g2=1-abs((i+0.5)/nf*2-1),yy=wy0+ah-(ah-rf)*sqrt(g2);p=p.concat(arc(wx0+(2*i+1)*rf,yy,rf,rf,PI,TAU,8));p.push([wx0+(2*i+2)*rf,wy0+ah]);}p.pop();}\n  p.push([wx1,wy0+ah],[wx1,wy1]);winPoly=p;}\n if(FRAME>=3){ // ornate band: medallions and studs stay white, the band is hatched\n  var c=bw/2,cs=[[fx0+c,fy0+c],[fx1-c,fy0+c],[fx1-c,fy1-c],[fx0+c,fy1-c]],mt=I(0,2);\n  cs.forEach(function(q){O(1,[circ(q[0],q[1],bw*0.46)],-1,0,{det:[[0,arc(q[0],q[1],bw*0.3,bw*0.3,0,TAU,16)],[0,arc(q[0],q[1],bw*0.12,bw*0.12,0,TAU,8)]]});});\n  var st=bw*U(1.1,2.2);\n  function studs(ax,ay,bx,by){var l=hyp(bx-ax,by-ay),n=max(1,round(l/st));for(var k=1;k<n;k++){var x=ax+(bx-ax)*k/n,y=ay+(by-ay)*k/n,r=bw*0.2;\n   O(1,[mt===0?circ(x,y,r):mt===1?[[x-r*1.3,y],[x,y-r*1.3],[x+r*1.3,y],[x,y+r*1.3]]:R(x-r,y-r,x+r,y+r)],-1,0);}}\n  studs(cs[0][0],cs[0][1],cs[1][0],cs[1][1]);studs(cs[1][0],cs[1][1],cs[2][0],cs[2][1]);studs(cs[2][0],cs[2][1],cs[3][0],cs[3][1]);studs(cs[3][0],cs[3][1],cs[0][0],cs[0][1]);\n  if(FRAME===4){var ry=wy0+u*0.035;[wx0+ww*0.1,wx1-ww*0.1].forEach(function(x){O(1,[circ(x,ry,bw*0.5),circ(x-bw*0.42,ry,bw*0.28),circ(x+bw*0.42,ry,bw*0.28),circ(x,ry-bw*0.42,bw*0.28),circ(x,ry+bw*0.42,bw*0.28)],-1,0);});}\n  O(5,[winPoly],-1,0);O(10,[R(fx0,fy0,fx1,fy1)],L_TITLE,3,{ang:pick([PI/4,0,PI/2])});\n }else{\n  if(FRAME===2){O(5,[R(fx0+bw,fy0+bw,fx1-bw,fy1-bw)],-1,0);O(10,[R(fx0,fy0,fx1,fy1)],-1,0);var cq=SM*0.03,ct=I(0,2);\n   [[fx0+bw,fy0+bw,1,1],[fx1-bw,fy0+bw,-1,1],[fx1-bw,fy1-bw,-1,-1],[fx0+bw,fy1-bw,1,-1]].forEach(function(q){\n    if(ct===0)Ln(2,0,arc(q[0],q[1],cq,cq,q[2]>0?(q[3]>0?0:-PI/2):(q[3]>0?PI/2:PI),q[2]>0?(q[3]>0?PI/2:0):(q[3]>0?PI:PI*1.5),8));\n    else if(ct===1)Ln(2,0,[[q[0]+q[2]*cq,q[1]],[q[0]+q[2]*cq,q[1]+q[3]*cq],[q[0],q[1]+q[3]*cq]]);\n    else Ln(2,0,[[q[0]+q[2]*cq,q[1]],[q[0],q[1]+q[3]*cq]]);});}\n  if(FRAME===1||bandH>0||capH>0)O(4,[winPoly],-1,0);\n  if(bandH>0){headline(1,wx0,fy0+bw+bandH*0.14,ww,bandH*0.68,4);}\n  if(capH>0){var cy=wy1+capH*0.55,tw=smallText(1,XC,cy,capH*0.3,I(5,11),0);if(ch(0.7)){Ln(1,0,[[XC-tw/2-SM*0.09,cy],[XC-tw/2-SM*0.025,cy]]);Ln(1,0,[[XC+tw/2+SM*0.025,cy],[XC+tw/2+SM*0.09,cy]]);}}\n }\n render();})();\n// ---------- the picture opening: everything outside it is blocked\n(function(){M.fill(0);var bb=[1e9,1e9,-1e9,-1e9];rast(winPoly,bb);for(var i=0;i<M.length;i++)M[i]=M[i]===2?0:1;})();\nvar titleIn=TITLE===1,TH=titleIn?min(wh*0.24,wh*0.19*TSIZE*U(0.85,1.15)):0,TY=wy0+wh*0.04,SKYTOP=wy0+(titleIn?TH+wh*0.07:wh*0.1);\nvar overlap=ch(0.5),ZT=overlap?45:0.6,HY=wy1,REFL=[];\nfunction hl(){return pick([L_BUILD,L_BUILD,L_ROOF,L_SUN,L_WATER]);}\n// ---------- vocabulary\nfunction figure(x,yb,h,z){var w=h*0.3,lay=pick([0,L_ROOF,L_WATER,L_BUILD,0]);O(z,[[[x-w*0.5,yb],[x-w*0.35,yb-h*0.72],[x+w*0.35,yb-h*0.72],[x+w*0.5,yb]],circ(x,yb-h*0.86,h*0.13)],lay,4,{ang:PI/2});}\nfunction people(n,x0,x1,yb,h,z){n=round(n*PEOPLE*2);for(var k=0;k<n;k++)figure(U(x0,x1),yb,h*U(0.85,1.1),z);}\nfunction label(){} // v3: no text labels\nfunction plane(x,y,s,dir){function T(a){return a.map(function(q){return [x+dir*q[0]*s,y+q[1]*s];});}\n O(0.3,[T([[-1,0.09],[0.6,0.09],[1,0],[0.6,-0.09],[-1,-0.09]]),T([[-0.1,0],[-0.55,0.7],[-0.3,0.7],[0.35,0]]),T([[-0.1,0],[-0.55,-0.7],[-0.3,-0.7],[0.35,0]]),T([[-1,0],[-1.25,-0.38],[-1.02,-0.38],[-0.7,0]])],0,4,{ang:PI/4});\n for(var k=0;k<3;k++)Ln(0.3,0,T([[-1.5-k*0.15,-0.3+k*0.3],[-2.6+k*0.25,-0.3+k*0.3]]));\n O(0.35,[R(x-s*2.9,y-s*0.9,x+s*2.9,y+s*0.9)],-1,0,{ol:-1});}\nfunction shell(x,y,r,z,kind){if(kind===0){var p=[[x,y]].concat(arc(x,y,r,r,PI*1.12,PI*1.88,12)),det=[];for(var k=1;k<7;k++){var a=PI*1.12+k/7*PI*0.76;det.push([0,[[x,y],[x+r*cos(a),y+r*sin(a)]]]);}\n  O(z,[p,R(x-r*0.22,y-r*0.05,x+r*0.22,y+r*0.12)],L_SUN,tn(1),{det:det});}\n else{var sp=[];for(var i=0;i<=40;i++){var t=i/40*TAU*2.2,rr=r*0.8*(1-i/44);sp.push([x+rr*cos(t),y-r*0.6+rr*sin(t)*0.75]);}O(z,[arc(x,y-r*0.6,r*0.85,r*0.65,0,TAU,20).slice(0,-1)],L_SUN,tn(1),{det:[[0,sp]]});}}\nfunction wins(z,x0,y0,x1,y1,cols,rows,arched){cols=min(cols,14);rows=min(rows,10);var cw=(x1-x0)/cols,chh=(y1-y0)/rows;if(cw<1.7||chh<2)return;\n for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var a=x0+c*cw+cw*0.27,b=x0+(c+1)*cw-cw*0.27,t=y0+r*chh+chh*0.2,bt=y0+(r+1)*chh-chh*0.18,hw=(b-a)/2;\n  O(z,[arched&&bt-t>hw*1.3?[[a,bt],[a,t+hw]].concat(arc(a+hw,t+hw,hw,hw,PI,TAU,8).slice(1,-1),[[b,t+hw],[b,bt]]):R(a,t,b,bt)],0,4,{ang:PI/4});}}\nfunction house(xc,yb,w,h,z,lay,rt,lite){var x0=xc-w/2,x1=xc+w/2,yt=yb-h,polys=[R(x0,yt,x1,yb)],ov=w*0.06,t=tn(2),det=[],rh=w*U(0.3,0.55),ar=ch(0.3);\n if(rt===2){var n=3,sw=w/(2*n+1),sh=rh/n,p=[[x0,yt]];for(var k=1;k<=n;k++)p.push([x0+k*sw,yt-(k-1)*sh],[x0+k*sw,yt-k*sh]);for(k=n;k>=1;k--)p.push([x1-k*sw,yt-k*sh],[x1-k*sw,yt-(k-1)*sh]);p.push([x1,yt]);polys.push(p);}\n else if(rt===5){polys.push(dome(xc,yt,w*0.36,rh*0.8),R(xc-w*0.1,yt-rh*1.05,xc+w*0.1,yt-rh*0.6));}\n else if(rt===0){det.push([0,[[x0,yt+h*0.05],[x1,yt+h*0.05]]]);}\n if(!lite&&ch(0.45)){var nr_=max(1,round(h*DENS/(u*0.05)));for(var f_=1;f_<nr_;f_++)det.push([0,[[x0,yt+h*0.1+(h*0.82)*f_/nr_],[x1,yt+h*0.1+(h*0.82)*f_/nr_]]]);}\n O(z,polys,lay,t,{det:det});\n if(rt===1)O(z-0.02,[[[x0-ov,yt],[xc,yt-rh],[x1+ov,yt]]],L_ROOF,tn(3),{ang:0});\n else if(rt===3)O(z-0.02,[[[x0-ov,yt],[x0+w*0.2,yt-rh*0.6],[x1-w*0.2,yt-rh*0.6],[x1+ov,yt]]],L_ROOF,tn(3),{ang:PI/2});\n else if(rt===4)O(z-0.02,[dome(xc,yt,w*0.24,w*0.28)],L_ROOF,tn(2),{ang:0});\n else if(rt===0)O(z-0.02,[R(x0-ov*0.5,yt-w*0.04,x1+ov*0.5,yt)],-1,0);\n if(!lite){var hd=min(h*0.3,u*0.04),dw=min(w*0.16,u*0.014);\n  if(ch(0.55)&&hd>3)O(z-0.06,[[[xc-dw,yb],[xc-dw,yb-hd+dw]].concat(arc(xc,yb-hd+dw,dw,dw,PI,TAU,8).slice(1,-1),[[xc+dw,yb-hd+dw],[xc+dw,yb]])],0,4,{ang:-PI/4});\n  if(ch(0.16)&&hd>3)O(z-0.07,[[[x0+w*0.12,yb-hd*1.15],[x1-w*0.12,yb-hd*1.15],[x1+w*0.03,yb-hd*0.8],[x0-w*0.03,yb-hd*0.8]]],L_ROOF,3,{ang:PI/2});\n  if((rt===1||rt===3)&&ch(0.5))O(z-0.015,[R(xc+w*0.17,yt-rh*0.75,xc+w*0.29,yt)],-1,0);}\n if(!lite||ch(0.5))wins(z-0.05,x0+w*0.06,yt+h*0.1,x1-w*0.06,yb-h*0.08,max(1,round(w*DENS/(u*0.034))),max(1,round(h*DENS/(u*0.05))),ar);\n return yt;}\nfunction finial(xc,y,l,z){Ln(z-0.03,0,[[xc,y],[xc,y-l]]);Ln(z-0.03,0,arc(xc,y-l*0.45,l*0.14,l*0.14,0,TAU,8));}\nfunction tower(xc,yb,w,h,z,lay,cap){var y=yb,tw=w,polys=[],n=I(2,4),hh=h*0.68/n,t=tn(1);\n for(var k=0;k<n;k++){var th=hh*U(0.8,1.2);polys.push(R(xc-tw/2,y-th,xc+tw/2,y),R(xc-tw*0.58,y-th-tw*0.07,xc+tw*0.58,y-th));\n  wins(z-0.05,xc-tw*0.42,y-th*0.8,xc+tw*0.42,y-th*0.2,1,1,true);y-=th+tw*0.07;tw*=U(0.7,0.88);}\n O(z,polys,lay,t);var ch_=max(tw*0.8,y-(yb-h));\n if(cap===0)O(z-0.02,[[[xc-tw*0.56,y],[xc,y-ch_],[xc+tw*0.56,y]]],L_ROOF,tn(3),{ang:PI/2});\n else if(cap===1)O(z-0.02,[dome(xc,y,tw*0.55,min(ch_,tw*0.75))],L_ROOF,tn(2),{ang:0});\n else if(cap===2){var p=[],m=14;for(var i=0;i<=m;i++){var f=i/m,hw=tw*0.5*(0.55+0.75*sin(PI*min(1,f*1.3)))*pow(1-f,0.4);p.push([xc-hw,y-ch_*f]);}for(i=m-1;i>=0;i--){var f2=i/m,hw2=tw*0.5*(0.55+0.75*sin(PI*min(1,f2*1.3)))*pow(1-f2,0.4);p.push([xc+hw2,y-ch_*f2]);}O(z-0.02,[p],L_ROOF,tn(2),{ang:0});}\n else{O(z-0.02,[R(xc-tw*0.75,y-tw*0.14,xc+tw*0.75,y),[[xc-tw*0.5,y-tw*0.14],[xc,y-ch_],[xc+tw*0.5,y-tw*0.14]]],L_ROOF,tn(3),{ang:PI/2});}\n finial(xc,y-ch_,h*0.05,z);return y-ch_;}\nfunction domehall(xc,yb,w,h,z,lay){var bh=h*U(0.36,0.48),dh=h*0.1,x0=xc-w/2,x1=xc+w/2,t=tn(1);\n O(z,[R(x0,yb-bh,x1,yb),R(xc-w*0.24,yb-bh-dh,xc+w*0.24,yb-bh)],lay,t,{det:[[0,[[x0,yb-bh*0.9],[x1,yb-bh*0.9]]]]});\n wins(z-0.05,x0+w*0.03,yb-bh*0.78,x1-w*0.03,yb-bh*0.12,max(3,round(w*DENS/(u*0.05))),1,true);\n wins(z-0.05,xc-w*0.22,yb-bh-dh*0.85,xc+w*0.22,yb-bh-dh*0.15,5,1,false);\n O(z-0.02,[dome(xc,yb-bh-dh,w*0.26,h-bh-dh-h*0.08)],L_ROOF,tn(2),{ang:0});\n [-1,1].forEach(function(s){O(z-0.02,[dome(xc+s*w*0.38,yb-bh,w*0.09,w*0.11)],L_ROOF,tn(2),{ang:0});});\n finial(xc,yb-h+h*0.08,h*0.08,z);}\nfunction temple(xc,yb,w,h,z,lay,sub){var bh=h*0.26,sh=(h-bh)*0.92,p=[],m=14,det=[],i,t=tn(1);\n for(i=0;i<=m;i++){var f=i/m;p.push([xc-(w*0.4*(1-pow(f,1.7))+w*0.05),yb-bh-sh*f]);}\n for(i=m;i>=0;i--){var f2=i/m;p.push([xc+(w*0.4*(1-pow(f2,1.7))+w*0.05),yb-bh-sh*f2]);}\n var nb=I(5,9);for(i=1;i<nb;i++)det.push([0,[[xc-w*0.5,yb-bh-sh*i/nb],[xc+w*0.5,yb-bh-sh*i/nb]]]);\n det.push([0,[[xc-w*0.5,yb-bh],[xc+w*0.5,yb-bh]]]);\n O(z,[R(xc-w/2,yb-bh,xc+w/2,yb),p],lay,t,{det:det});\n O(z-0.02,[arc(xc,yb-bh-sh,w*0.1,h*0.035,0,TAU,12).slice(0,-1)],L_ROOF,3);\n if(!sub){Ln(z-0.03,0,[[xc,yb-bh-sh],[xc,yb-h-h*0.1]]);O(z-0.03,[[[xc,yb-h-h*0.1],[xc+w*0.22,yb-h-h*0.06],[xc,yb-h-h*0.02]]],L_ROOF,3);\n  wins(z-0.05,xc-w*0.12,yb-bh*0.85,xc+w*0.12,yb,1,1,true);\n  if(ch(0.6)){temple(xc-w*0.62,yb,w*0.42,h*0.5,z+0.1,lay,true);temple(xc+w*0.62,yb,w*0.42,h*0.5,z+0.1,lay,true);}}}\nfunction crenel(x0,x1,yt,yb,cw){var p=[[x0,yb],[x0,yt]],n=max(2,round((x1-x0)/cw)),s=(x1-x0)/n,d=s*0.45;\n for(var k=0;k<n;k++){var a=x0+k*s;p.push([a+s*0.5,yt],[a+s*0.5,yt+d],[a+s,yt+d]);if(k<n-1)p.push([a+s,yt]);}p.push([x1,yb]);return p;}\nfunction landmark(xc,yb,w,h,z){var k=I(0,3),lay=pick([L_BUILD,L_BUILD,L_ROOF]);\n if(k===0)tower(xc,yb,w*0.5,h,z,lay,I(0,3));\n else if(k===1){domehall(xc,yb,w*1.25,h*0.72,z,lay);if(ch(0.6)){tower(xc-w*0.78,yb,w*0.14,h,z+0.2,lay,3);tower(xc+w*0.78,yb,w*0.14,h,z+0.2,lay,3);}}\n else if(k===2)temple(xc,yb,w*0.85,h*0.9,z,lay);\n else{house(xc,yb,w*1.1,h*0.42,z,lay,pick([1,3,0]));tower(xc+pick([-1,1])*w*0.3,yb,w*0.34,h,z+0.2,lay,I(0,2));}\n REFL.push([xc-w*0.3,xc+w*0.3,lay,h]);}\nfunction tree(x,yb,h,z){var r=h*0.3,cy=yb-h*0.62,polys=[],n=I(3,5);\n for(var k=0;k<n;k++){var a=U(0,TAU),d=r*U(0.2,0.7);polys.push(circ(x+d*cos(a),cy+d*sin(a)*0.8,r*U(0.55,0.85)));}\n O(z,polys,L_VEG,tn(2),{ang:U(0,PI)});O(z+0.01,[R(x-h*0.025,cy,x+h*0.025,yb)],-1,0);}\nfunction conifer(x,yb,h,z){var w=h*0.36,p=[];for(var k=0;k<3;k++){var b=yb-h*0.12-k*h*0.24,ww_=w*(1-k*0.24);p.push([[x-ww_,b],[x,b-h*0.42],[x+ww_,b]]);}\n O(z,p,L_VEG,tn(3),{ang:PI/2});O(z+0.01,[R(x-h*0.03,yb-h*0.14,x+h*0.03,yb)],-1,0);}\nfunction palm(x,yb,h,lean,z){var n=10,Lp=[],Rp=[],i,tx=x+lean*h,ty=yb-h;\n for(i=0;i<=n;i++){var f=i/n,cx=x+lean*h*f*f,cy=yb-h*f,wd=h*0.024*(1.35-0.55*f);Lp.push([cx-wd,cy]);Rp.push([cx+wd,cy]);}\n var det=[];for(i=1;i<n*2;i++){var f3=i/(n*2),cx3=x+lean*h*f3*f3,wd3=h*0.03;det.push([0,[[cx3-wd3,yb-h*f3],[cx3+wd3,yb-h*f3-h*0.008]]]);}\n O(z+0.02,[Lp.concat(Rp.reverse())],L_BUILD,tn(1),{det:det});\n var nf=I(7,10),a0=U(-0.2,0.2);\n for(var k=0;k<nf;k++){var a=-PI/2+a0+((k+0.5)/nf-0.5)*PI*1.7,len=h*U(0.3,0.44),dx=cos(a),dy=sin(a),ex=tx+dx*len,ey=ty+dy*len+len*0.5,mx=tx+dx*len*0.6,my=ty+dy*len*0.6-len*0.08,A=[],B=[],mid=[],m=12;\n  for(i=0;i<=m;i++){var s=i/m,q=1-s,px=q*q*tx+2*q*s*mx+s*s*ex,py=q*q*ty+2*q*s*my+s*s*ey,gx_=2*q*(mx-tx)+2*s*(ex-mx),gy_=2*q*(my-ty)+2*s*(ey-my),gl=hyp(gx_,gy_)||1,hw=len*0.1*pow(sin(PI*s),0.7)+0.15;\n   A.push([px-gy_/gl*hw,py+gx_/gl*hw]);B.push([px+gy_/gl*hw,py-gx_/gl*hw]);mid.push([px,py]);}\n  O(z-k*0.001,[A.concat(B.reverse())],L_VEG,tn(3),{ang:a+PI/2,det:[[0,mid]]});}\n O(z-0.02,[circ(tx-h*0.02,ty+h*0.03,h*0.022),circ(tx+h*0.025,ty+h*0.035,h*0.022)],L_BUILD,3);}\nfunction boat(xc,y,len,z,type,dir){var hh=len*0.13,lay=pick([L_ROOF,L_BUILD,L_ROOF]);\n if(type===0||type===3)O(z,[arc(xc,y-hh,len/2,hh*1.1,0,PI,14)],lay,tn(3),{ang:0});\n else O(z,[[[xc-len/2,y-hh],[xc+len/2,y-hh],[xc+len*0.4,y],[xc-len*0.42,y]]],lay,tn(3),{ang:0,det:[[0,[[xc-len*0.47,y-hh*0.55],[xc+len*0.47,y-hh*0.55]]]]});\n if(type===1){var c0=xc-len*0.3,c1=xc+len*0.26,ct=y-hh-len*0.1;O(z+0.01,[R(c0,ct,c1,y-hh)],-1,0);wins(z,c0,ct,c1,y-hh,max(3,round(len/6)),1,false);\n  O(z+0.01,[R(c0-len*0.03,ct-len*0.012,c1+len*0.03,ct)],-1,0);O(z+0.02,[R(xc-len*0.04,ct-len*0.1,xc+len*0.03,ct)],L_ROOF,3);}\n else if(type===2){Ln(z,0,[[xc,y-hh],[xc,y-hh-len*0.8]]);O(z+0.01,[[[xc+dir*len*0.03,y-hh-len*0.76],[xc+dir*len*0.03,y-hh-len*0.08],[xc+dir*len*0.42,y-hh-len*0.1]]],L_SUN,tn(1));}\n else if(type===3){O(z+0.01,[dome(xc,y-hh,len*0.22,len*0.13)],L_SUN,tn(2),{ang:PI/2});}\n else{Ln(z-0.01,0,[[xc-len*0.1,y-hh*1.3],[xc+len*0.3,y+hh*0.4]]);}\n REFL.push([xc-len*0.4,xc+len*0.4,lay,len*0.4,y]);}\nfunction cloud(cx,cy,w,z){var polys=[],n=I(3,6),h=w*0.26,r0=0,r1=0,det=[];\n for(var k=0;k<n;k++){var f=(k+0.5)/n,r=h*U(0.6,1.05)*(0.55+0.6*sin(PI*f));polys.push(circ(cx-w/2+w*f,cy-r,r));if(k>0&&k<n-1)det.push([L_SKY,arc(cx-w/2+w*f,cy-r*0.75,r*0.62,r*0.62,PI*1.08,PI*1.6,6)]);if(k===0)r0=r;r1=r;}\n polys.push(R(cx-w/2+w/(2*n),cy-min(r0,r1),cx+w/2-w/(2*n),cy));det.push([L_SKY,[[cx-w*0.25,cy-h*0.14],[cx+w*0.2,cy-h*0.14]]]);O(z,polys,-1,0,{det:det});}\nfunction ridge(z,yb,amp,lay,t,o){o=o||{};var p=[[wx0-3,wy1+3]],o1=U(0,9),o2=U(0,9),f1=U(1.5,4),f2=U(5,9);\n for(var x=wx0-3;x<=wx1+3.1;x+=1.5){var f=(x-wx0)/ww;p.push([x,yb-amp*max(0.04,0.55+0.3*sin(f*f1+o1)+0.15*sin(f*f2+o2))]);}\n p.push([wx1+3,wy1+3]);O(z,[p],lay,t,o);}\nfunction waterFn(top){return function(bb){var y=top+0.7*HK,row=0;\n while(y<wy1){var f=(y-top)/max(1,wy1-top),x=wx0-U(0,u*0.05);\n  while(x<wx1){var dl=u*U(0.03,0.12)*(0.5+1.6*f),gp=u*U(0.008,0.035)*(0.6+f);clip(L_WATER,[[x,y],[min(wx1,x+dl),y]],vis2,false);x+=dl+gp;}\n  y+=0.9*HK*(1+3.4*f*f);row++;}\n REFL.forEach(function(r){var y0=r[4]===undefined?top:r[4],xm=(r[0]+r[1])/2,wd=r[1]-r[0],dp=min(wy1-y0,r[3]*1.1)*REFLA,yy=y0+0.6;\n  while(yy<y0+dp){var g=(yy-y0)/max(1,dp),j=U(-0.25,0.25)*wd*g,hw=wd*0.5*(1-0.6*g)*U(0.5,1);\n   if(rnd()>g*0.6)clip(r[2],[[xm-hw+j,yy],[xm+hw+j,yy]],vis2,false);yy+=1.15*HK*(1+1.5*g);}});};}\nfunction dashFn(lay,dens,len,ang){return function(bb){var n=round((bb[2]-bb[0])*(bb[3]-bb[1])*dens/100),c=cos(ang||0),s=sin(ang||0);\n for(var k=0;k<n;k++){var x=U(bb[0],bb[2]),y=U(bb[1],bb[3]),l=len*U(0.5,1.4);clip(lay,[[x,y],[x+c*l,y+s*l]],vis2,false);}};}\nfunction water(z){O(z,[R(wx0-3,HY,wx1+3,wy1+3)],-1,0,{ol:-1,fn:waterFn(HY)});Ln(z-0.01,0,[[wx0,HY],[wx1,HY]]);}\nfunction boats(n,ymin,ymax){for(var k=0;k<n;k++){var f=(k+U(0.2,0.8))/n,y=ymin+(ymax-ymin)*f,len=u*(0.1+0.22*f)*U(0.8,1.15);boat(wx0+ww*U(0.15,0.85),y,len,20-10*f,I(0,3),pick([-1,1]));}}\n// ---------- sky, shared by every scene\nfunction sky(){\n var st=SUN;if(st<1||st>4)st=pick([1,2,2,3,3,4]);var sr=u*U(0.05,0.1),sxp=wx0+ww*U(0.15,0.85),syp=(titleIn?TY+TH:wy0)+(HY-wy0)*U(0.12,0.3)+sr;\n if(st>1){var rays=[],nr=I(14,26);for(var k=0;k<nr;k++){var a=k/nr*TAU,r1=sr*(k%2?1.7:1.45);rays.push([[sxp+sr*1.2*cos(a),syp+sr*1.2*sin(a)],[sxp+r1*cos(a),syp+r1*sin(a)]]);}\n  if(st===2)O(90,[circ(sxp,syp,sr)],L_SUN,3,{ang:0});\n  else if(st===3){O(90,[circ(sxp,syp,sr)],L_SUN,2,{ang:0});rays.forEach(function(q){Ln(91,L_SUN,q);});O(92,[circ(sxp,syp,sr*1.85)],-1,0,{ol:-1});}\n  else{O(90,[circ(sxp,syp,sr)],-1,0,{ol:L_SUN,det:[[L_SUN,arc(sxp,syp,sr*0.68,sr*0.68,0,TAU,20)],[L_SUN,arc(sxp,syp,sr*0.36,sr*0.36,0,TAU,14)]]});rays.forEach(function(q){Ln(91,L_SUN,q);});O(92,[circ(sxp,syp,sr*1.85)],-1,0,{ol:-1});}}\n var nc=round(CLOUDS*U(2,7));for(k=0;k<nc;k++)cloud(wx0+ww*U(0,1),wy0+(HY-wy0)*U(0.1,0.75),u*U(0.14,0.36),80+k*0.1);\n if(ch(0.35)){var xb_=wx0-U(0,u*0.2);while(xb_<wx1){var cwd_=u*U(0.25,0.45);cloud(xb_+cwd_/2,HY+cwd_*0.06,cwd_,84);xb_+=cwd_*U(0.6,1.3);}}\n var nb=round(BIRDS*U(1,9)),bx=wx0+ww*U(0.2,0.8),by=wy0+(HY-wy0)*U(0.2,0.5);\n for(k=0;k<nb;k++){var x=bx+U(-0.18,0.18)*ww,y=by+U(-0.1,0.1)*wh,s=u*U(0.012,0.024);Ln(69,0,arc(x-s,y,s,s*0.7,PI*1.15,TAU,6).concat(arc(x+s,y,s,s*0.7,PI,PI*1.85,6)));}\n var ss=SKY;if(ss<1||ss>3)ss=pick([1,2,2,3,3]);\n if(ss>1){var y2=wy0+0.6*HK,sp=1.25*HK;while(y2<HY){var f=(y2-wy0)/max(1,HY-wy0);Ln(100,L_SKY,[[wx0,y2],[wx1,y2]]);y2+=ss===2?sp*1.7:sp*(1+4.5*f*f);}}\n if(titleIn)headline(ZT,wx0+ww*0.04,TY,ww*0.92,TH,pick([4,4,3,2]));\n var ly=titleIn?TY+TH+wh*0.035:wy0+wh*0.045,lh=u*0.022,ls=pick([-1,1]);\n if(rnd()<EXTRA*0.6)plane(XC+ls*ww*0.36,ly,lh*1.1,-ls);\n if(rnd()<EXTRA*0.7)label(XC-ls*ww*0.36,ly,lh,I(3,6));\n if(rnd()<EXTRA*0.5){label(XC-ls*ww*0.36,ly+lh*2.4,lh*0.8,I(5,9));}}\n// ---------- scenes\nfunction skyline(z,yb,av,q){var x=wx0-U(0,u*0.05);while(x<wx1){var w=u*U(0.05,0.1),h=av*U(0.16,0.36);\n  if(ch(0.14))tower(x+w/2,yb,w*0.4,av*U(0.35,0.55),z-0.5,L_BUILD,I(0,3));else house(x+w/2,yb,w,h,z,pick([L_BUILD,L_SKY,L_WATER]),pick([0,0,3,4]),true);x+=w;}}\nfunction mWaterfront(){HY=wy0+wh*U(0.56,0.7);var av=HY-SKYTOP,q=u*0.022,yb=HY-q;\n if(ch(0.5))ridge(70,HY,av*U(0.25,0.5),L_VEG,tn(1));\n skyline(42,yb,av);\n var lx=wx0+ww*U(0.2,0.8),lw=u*U(0.16,0.24),x=wx0-U(0,u*0.05);\n while(x<wx1){var w=u*U(0.07,0.14)/sqrt(DENS),h=av*U(0.3,0.6);\n  if(x+w>lx-lw*0.6&&x<lx+lw*0.6){x=lx+lw*0.6;continue;}\n  if(ch(VEG*0.3)){tree(x+w/2,yb,av*U(0.25,0.42),35);x+=w*0.8;continue;}\n  var lay=hl();house(x+w/2,yb,w,h,36,lay,pick([0,1,1,2,2,3,5]));if(ch(0.4))REFL.push([x,x+w,lay,h]);x+=w;}\n landmark(lx,yb,lw,av*U(0.85,1.2),33);\n O(30,[R(wx0-3,yb,wx1+3,HY+0.2)],L_BUILD,tn(1),{ang:PI/2});people(I(1,5),wx0,wx1,yb,u*0.035,31);\n if(ch(0.35)){var by=HY+(wy1-HY)*U(0.12,0.25),n=I(2,4),th=u*0.035,ah=u*U(0.05,0.09),x0=wx0-3,x1=wx1+3,sp=(x1-x0)/n,pw=sp*0.14,p=[[x0,by-th],[x1,by-th],[x1,by+ah]];\n  for(var k=n-1;k>=0;k--){var a=x0+k*sp+pw/2,b=x0+(k+1)*sp-pw/2;p.push([b,by+ah]);p=p.concat(arc((a+b)/2,by+ah,(b-a)/2,ah*0.85,0,-PI,14).slice(1));}\n  p.push([x0,by+ah]);O(22,[p],L_BUILD,tn(2),{det:[[0,[[x0,by-th*0.3],[x1,by-th*0.3]]]]});Ln(22,0,[[wx0,by-th-u*0.02],[wx1,by-th-u*0.02]]);\n  for(var xx=wx0+u*0.02;xx<wx1;xx+=u*0.04)Ln(22,0,[[xx,by-th-u*0.02],[xx,by-th]]);\n  boats(I(1,2),by+ah+(wy1-by-ah)*0.4,wy1-u*0.06);}\n else boats(I(1,3),HY+(wy1-HY)*0.25,wy1-u*0.06);\n if(ch(0.35)){var ry=wy1-u*0.1;Ln(2,0,[[wx0,ry],[wx1,ry]]);Ln(2,0,[[wx0,ry+u*0.035],[wx1,ry+u*0.035]]);for(xx=wx0+U(0,u*0.06);xx<wx1;xx+=u*0.07)O(2,[R(xx-u*0.005,ry-u*0.012,xx+u*0.005,wy1+3)],-1,0);\n  var px=wx0+ww*pick([0.1,0.9]);O(1,[R(px-u*0.007,wy1-u*0.34,px+u*0.007,wy1+3)],0,2);O(1,[[[px-u*0.03,wy1-u*0.34],[px-u*0.022,wy1-u*0.4],[px+u*0.022,wy1-u*0.4],[px+u*0.03,wy1-u*0.34]]],L_SUN,2);O(1,[[[px-u*0.03,wy1-u*0.4],[px,wy1-u*0.44],[px+u*0.03,wy1-u*0.4]]],0,4);}\n water(50);}\nfunction mFort(){HY=wy1;var av=wy1-SKYTOP,py=SKYTOP+av*U(0.22,0.32),xa=wx0+ww*U(0.1,0.28),xb=wx0+ww*U(0.72,0.9),ya=py+av*U(0.25,0.4),yc=py+av*U(0.2,0.4),p=[[wx0-3,wy1+3]],x;\n function ss(f){f=min(1,max(0,f));return f*f*(3-2*f);}\n for(x=wx0-3;x<=wx1+3.1;x+=2){var y=x<xa?ya+(py-ya)*ss((x-wx0)/(xa-wx0)):x>xb?py+(yc-py)*ss((x-xb)/(wx1-xb)):py;p.push([x,y+sin(x*0.11)*0.4]);}\n p.push([wx1+3,wy1+3]);var hd_=[],nt_=I(4,8);for(var j_=1;j_<=nt_;j_++){var o_=U(0,9),a_=U(0.004,0.012)*av;hd_.push([L_VEG,p.slice(1,-1).map(function(q){return [q[0],q[1]+av*0.085*j_*(1+0.1*sin(q[0]*0.02+o_))+sin(q[0]*0.09+o_)*a_];})]);}\n O(55,[p],L_VEG,0,{det:hd_,fn:dashFn(pick([L_BUILD,L_VEG]),0.8*SHADE+0.25,u*0.03,2.2)});\n if(ch(0.5))ridge(70,py+av*0.3,av*U(0.1,0.25),L_SKY,tn(1));var fh=av*U(0.13,0.2),cw=u*0.032,lay=pick([L_BUILD,L_BUILD,L_SUN]);\n var crs=[];for(var c_=1;c_<5;c_++)crs.push([0,[[xa,py-fh+fh*c_/5+cw*0.5],[xb,py-fh+fh*c_/5+cw*0.5]]]);O(50,[crenel(xa,xb,py-fh,py+av*0.03,cw)],lay,tn(2),{ang:PI/2,det:crs});\n var nb=I(3,5);for(var k=0;k<nb;k++){var bx=xa+(xb-xa)*(k/(nb-1)),bwd=u*U(0.09,0.13);var bt=py-fh*U(1.2,1.5),bb_=py+av*U(0.04,0.1),bp=crenel(bx-bwd/2,bx+bwd/2,bt,bb_,cw),bd=[];bp[0][0]-=bwd*0.14;bp[bp.length-1][0]+=bwd*0.14;for(c_=1;c_<6;c_++)bd.push([0,[[bx-bwd*0.7,bt+(bb_-bt)*c_/6+cw*0.4],[bx+bwd*0.7,bt+(bb_-bt)*c_/6+cw*0.4]]]);O(49,[bp],lay,tn(1),{ang:PI/2,det:bd});O(48.9,[R(bx-bwd*0.05,bt+fh*0.35,bx+bwd*0.05,bt+fh*0.6)],0,4);if(ch(0.5)){O(48.95,[R(bx-bwd*0.3,bt-bwd*0.2,bx+bwd*0.3,bt+cw*0.5),dome(bx,bt-bwd*0.2,bwd*0.36,bwd*0.3)],L_ROOF,tn(2),{ang:0});wins(48.9,bx-bwd*0.26,bt-bwd*0.2,bx+bwd*0.26,bt,2,1,true);finial(bx,bt-bwd*0.5,bwd*0.2,48.9);}}\n var pth=[],pxx=wx0+ww*U(0.3,0.7);for(c_=0;c_<=24;c_++){var pf=c_/24;pth.push([pxx+sin(pf*PI*3)*ww*0.16*(1-pf*0.5),wy1-(wy1-py-av*0.03)*pf]);}Ln(54,0,pth);Ln(54,0,pth.map(function(q,i){return [q[0]+u*0.02*(1-i/30),q[1]];}));\n x=xa+(xb-xa)*0.12;while(x<xb-(xb-xa)*0.15){var w=u*U(0.1,0.2);if(ch(0.2))tower(x+w/2,py-fh*0.6,w*0.4,fh*U(2.2,3),51.5,lay,I(1,2));else if(ch(0.8))house(x+w/2,py-fh*0.6,w,fh*U(1.2,2.1),52,lay,pick([0,0,4,3]));x+=w;}\n var nt=round(VEG*U(5,14));for(k=0;k<nt;k++){var tx=wx0+ww*U(0.05,0.95),tf=U(0.1,0.55);tree(tx,py+av*tf,u*(0.05+0.09*tf),46-tf*10);}\n var R_=I(2,4),rowH=av*0.062,blue=ch(0.45);\n for(var r=R_-1;r>=0;r--){x=wx0-U(0,u*0.06);while(x<wx1){w=u*U(0.09,0.16)/sqrt(DENS);\n   if(ch(VEG*0.12))tree(x+w/2,wy1+2-r*rowH*1.25,rowH*U(1.6,2.4),10+r*3+1);\n   else house(x+w/2,wy1+3-r*rowH*1.25+U(-0.3,0.3)*rowH,w,rowH*U(1.3,2),10+r*3,blue?pick([L_WATER,L_WATER,L_SKY,L_BUILD]):pick([L_BUILD,L_ROOF,L_SUN,L_WATER]),pick([0,0,0,4,1,0]));x+=w*U(0.85,1);}}}\nfunction mAvenue(){var GY=wy0+wh*U(0.68,0.78);HY=GY;var av=GY-SKYTOP;\n if(ch(0.6))ridge(70,GY,av*U(0.2,0.45),L_VEG,tn(1));\n if(ch(0.5))skyline(44,GY,av*0.8);\n landmark(XC,GY,u*U(0.2,0.3),av*U(0.95,1.25),30);\n var tt=I(0,3),nk=I(2,4);\n for(var k=0;k<nk;k++){var f=k/max(1,nk-1),dx=ww*(0.2+0.11*k),y=GY+(wy1-GY)*(0.08+0.62*f),s=u*(0.16+0.16*f)*(0.6+0.6*VEG);\n  [-1,1].forEach(function(sd){var x=XC+sd*dx;if(tt===0)tree(x,y,s,28-5*k);else if(tt===1)conifer(x,y,s*1.2,28-5*k);else if(tt===2)palm(x,y,s*1.5,sd*-0.08,28-5*k);\n   else O(28-5*k,[R(x-s*0.4,y-s*0.6,x+s*0.4,y)],L_VEG,tn(2),{ang:U(0,PI)});});}\n var np_=round(I(2,7)*PEOPLE*2);for(k=0;k<np_;k++){var pf_=U(0.05,0.9);figure(XC+U(-1,1)*(u*0.05+ww*0.2*pf_),GY+(wy1-GY)*pf_,u*(0.035+0.07*pf_),40-30*pf_);}\n var pw0=u*0.05,pw1=ww*U(0.16,0.3);O(45,[[[XC-pw0,GY],[XC+pw0,GY],[XC+pw1,wy1+3],[XC-pw1,wy1+3]]],L_SUN,tn(1),{ang:0});\n O(50,[R(wx0-3,GY,wx1+3,wy1+3)],-1,0,{ol:-1,fn:dashFn(L_VEG,1.6*SHADE+0.4,u*0.03,0)});Ln(49.9,0,[[wx0,GY],[wx1,GY]]);}\nfunction mBeach(){HY=wy0+wh*U(0.5,0.6);var av=HY-SKYTOP,sd=pick([-1,1]),ex=sd>0?wx1+3:wx0-3,d=wh*0.03,fx=wx0+ww*(sd>0?U(0.5,0.75):U(0.25,0.5)),sp=ww*U(0.55,0.9),p=[],o1=U(0,9),k;\n for(k=0;k<=30;k++){var f=k/30;p.push([fx-sd*sp*pow(f,0.7)+sin(f*9+o1)*u*0.012,HY+d+(wy1+3-HY-d)*f]);}\n [2.2,5,8.5].forEach(function(of,i){Ln(41,L_WATER,p.map(function(q,j){return [q[0]-sd*of*(0.4+j/30*1.4)*u/150,q[1]];}));});\n O(40,[p.concat([[ex,wy1+3],[ex,HY+d]])],L_SUN,0,{fn:dashFn(L_SUN,3.2*SHADE+0.8,0.7,0)});\n var hrx=ww*U(0.35,0.55),hry=av*U(0.18,0.34);O(55,[arc(ex,HY+d+1,hrx,hry,PI,TAU,30)],L_VEG,tn(2));\n var cx=ex-sd*hrx*U(0.3,0.5),cyb=HY-hry*0.45,cw=u*U(0.12,0.18);house(cx,cyb,cw,cw*0.6,52,L_BUILD,1);if(ch(0.7))tower(cx+sd*cw*0.62,cyb,cw*0.28,cw*1.3,52.2,L_BUILD,I(0,2));\n var nt=round(VEG*U(2,5));for(k=0;k<nt;k++)tree(ex-sd*hrx*U(0.05,0.85),HY-hry*U(0,0.25),u*U(0.06,0.1),53);\n var np=I(2,4);for(k=0;k<np;k++){var f2=k/max(1,np-1),px=sd>0?wx1-ww*(0.12+0.5*f2*U(0.7,1)):wx0+ww*(0.12+0.5*f2*U(0.7,1));palm(px,wy1-(wy1-HY)*(0.1+0.55*f2),wh*(0.6-0.3*f2)*U(0.85,1.05),-sd*U(0.05,0.22),5+k*8);}\n var nr=I(1,4);for(k=0;k<nr;k++){var rx=ex-sd*ww*U(0.08,0.5),ry=wy1-u*U(0.01,0.1),rr=u*U(0.025,0.05);O(3,[arc(rx,ry,rr*1.4,rr,PI,TAU,10)],L_BUILD,tn(2));\n  for(var g=0;g<5;g++)Ln(3.5,L_VEG,[[rx+rr*1.6,ry],[rx+rr*1.6+(g-2)*rr*0.5,ry-rr*U(1,1.8)]]);}\n var nsh=I(0,3);for(k=0;k<nsh;k++)shell(ex-sd*ww*U(0.1,0.6),wy1-u*U(0.02,0.08),u*U(0.03,0.055),2.5,I(0,1));\n var npb=round(I(0,2)*PEOPLE*2);for(k=0;k<npb;k++)figure(ex-sd*ww*U(0.08,0.3),wy1-(wy1-HY)*U(0.35,0.6),u*0.045,30);\n boat(sd>0?wx0+ww*U(0.15,0.4):wx1-ww*U(0.15,0.4),HY+(wy1-HY)*U(0.1,0.3),u*U(0.1,0.16),45,pick([2,2,0,3]),sd);\n water(60);}\nfunction mMountain(){HY=wy0+wh*U(0.5,0.6);var av=HY-SKYTOP,n=I(3,5),k;\n for(k=0;k<n;k++){var px=wx0+ww*(k+U(0.2,0.8))/n,ph=av*U(0.65,1.2),hw=ph*U(0.6,0.95),py=HY-ph,sx=px+hw*U(-0.2,0.2),z=75+k*0.5;\n  O(z,[[[px-hw,HY+1],[px,py],[sx,HY+1]]],-1,0);O(z,[[[px,py],[px+hw,HY+1],[sx,HY+1]]],pick([L_WATER,L_SKY]),tn(2),{ang:1.05});\n  O(z-0.1,[[[px-ph*0.16,py+ph*0.2],[px,py],[px+ph*0.14,py+ph*0.18],[px+ph*0.05,py+ph*0.13],[px-ph*0.03,py+ph*0.24],[px-ph*0.09,py+ph*0.15]]],-1,0);}\n ridge(66,HY,av*U(0.12,0.24),L_VEG,tn(1));\n var x=wx0;while(x<wx1){if(ch(0.35+0.5*VEG))conifer(x,HY+0.5,u*U(0.05,0.11),58);x+=u*U(0.025,0.05);}\n var sd=pick([-1,1]),nc=I(2,3),lay=pick([L_BUILD,L_ROOF]);\n for(k=0;k<nc;k++){var s=[1,0.6,0.38][k],w=u*0.36*s,h=u*0.2*s,cx=sd>0?wx1-w*0.42-[0,0.47,0.8][k]*u:wx0+w*0.42+[0,0.47,0.8][k]*u,yb=HY+(wy1-HY)*[0.52,0.2,0.05][k],yt=yb-h,z2=20+k*4;\n  O(z2,[R(cx-w/2,yt,cx+w/2,yb)],lay,tn(3),{det:[[0,[[cx-w/2,yb-h*0.3],[cx+w/2,yb-h*0.3]]]]});\n  O(z2-0.02,[[[cx-w*0.62,yt+h*0.06],[cx,yt-h*0.5],[cx+w*0.62,yt+h*0.06],[cx+w*0.62,yt-h*0.06],[cx,yt-h*0.66],[cx-w*0.62,yt-h*0.06]]],-1,0);\n  O(z2-0.01,[[[cx-w*0.5,yt],[cx,yt-h*0.45],[cx+w*0.5,yt]]],lay,tn(2),{ang:PI/2});\n  wins(z2-0.05,cx-w*0.42,yt+h*0.1,cx+w*0.42,yb-h*0.36,max(2,round(4*s+1)),1,true);\n  O(z2-0.01,[R(cx-w*0.56,yb,cx+w*0.56,yb+h*0.09)],L_ROOF,3);REFL.push([cx-w/2,cx+w/2,lay,h*1.4,yb+h*0.09]);}\n boat(sd>0?wx0+ww*U(0.2,0.45):wx1-ww*U(0.2,0.45),wy1-u*U(0.04,0.1),u*U(0.22,0.32),8,pick([0,0,3]),sd);\n if(ch(0.4)){var ns=I(30,80);for(k=0;k<ns;k++){var fx=U(wx0,wx1),fy=U(wy0,wy1),fr=u*0.004+0.25;Ln(0.2,0,[[fx-fr,fy],[fx,fy-fr],[fx+fr,fy],[fx,fy+fr]],true);}}\n water(60);}\nfunction mSteps(){HY=wy0+wh*U(0.56,0.66);var av=HY-SKYTOP,sd=pick([-1,1]),E=ww*U(0.62,0.88),step=u*0.07,Rn=max(2,floor(av*0.8/step)),r,x;\n ridge(72,HY,av*U(0.05,0.14),L_SKY,tn(1));\n for(r=Rn;r>=0;r--){var d=0;while(d<1){var w=u*U(0.07,0.14)/sqrt(DENS),hm=av*pow(1-d,0.8);\n   if(hm>r*step+step*0.6){var xc=sd>0?wx1+2-d*E-w/2:wx0-2+d*E+w/2,yb=HY-r*step*U(0.9,1.1)+(r===0?0:step*0.3),h=step*U(1.1,2),lay=hl(),z=20+r*3;\n    if(ch(0.18)&&r>0){if(ch(0.5))temple(xc,yb,w*0.9,h*U(1.8,2.6),z,pick([L_ROOF,L_BUILD]),true);else tower(xc,yb,w*0.5,h*U(1.8,2.6),z,lay,I(0,2));}\n    else house(xc,yb,w,h,z,lay,pick([0,0,0,4,1,3]),r>2);\n    if(r===0&&ch(0.6))REFL.push([xc-w/2,xc+w/2,lay,h*1.5]);}\n   d+=w/E*U(0.9,1.05);}}\n var ns=I(3,5),sw=E*U(0.5,0.8),sh=u*0.018;for(var k=0;k<ns;k++){var a=sd>0?wx1+3-sw*(1+k*0.12):wx0-3,b=sd>0?wx1+3:wx0-3+sw*(1+k*0.12);O(15-k,[R(a,HY-sh*0.5+k*sh,b,HY+sh*0.5+k*sh)],L_SUN,tn(1),{ang:0});}\n people(I(1,5),sd>0?wx1-sw:wx0,sd>0?wx1:wx0+sw,HY-sh*0.5,u*0.035,14.5-ns);\n var nt=round(VEG*U(0,3));for(k=0;k<nt;k++)tree(sd>0?wx1-E*U(0.2,0.9):wx0+E*U(0.2,0.9),HY,u*U(0.1,0.16),18);\n boats(I(2,4),HY+(wy1-HY)*0.2,wy1-u*0.05);water(60);}\nfunction mTower(){HY=wy0+wh*U(0.5,0.62);var av=HY-SKYTOP,sd=pick([-1,1]),q=u*0.012,k;\n ridge(70,HY,av*U(0.2,0.45),L_VEG,tn(1));skyline(44,HY-q,av*0.65);O(43,[R(wx0-3,HY-q,wx1+3,HY+0.2)],L_BUILD,tn(1));\n var tw=ww*U(0.3,0.4),xc=sd>0?wx1-tw*0.52:wx0+tw*0.52,yg=wy0+wh*U(0.4,0.48),yd=yg-wh*U(0.1,0.14),lay=pick([L_BUILD,L_BUILD,L_SUN]),det=[],t1=tw*0.5,t0=tw*0.56;\n var nc=I(9,14);for(k=1;k<nc;k++){var yy=yg+(wy1+3-yg)*k/nc,hw=t1+(t0-t1)*k/nc;det.push([0,[[xc-hw,yy],[xc+hw,yy]]]);for(var b=0;b<5;b++){var bx=xc-hw+2*hw*((b+(k%2)*0.5+0.25)/5);det.push([0,[[bx,yy],[bx,yy-(wy1+3-yg)/nc*0.45]]]);}}\n O(5,[[[xc-t1,yg],[xc+t1,yg],[xc+t0,wy1+3],[xc-t0,wy1+3]]],lay,tn(1),{det:det});\n wins(4.9,xc-t1*0.75,yg+(wy1-yg)*0.12,xc+t1*0.75,yg+(wy1-yg)*0.3,3,1,true);wins(4.9,xc-t1*0.5,yg+(wy1-yg)*0.5,xc+t1*0.5,yg+(wy1-yg)*0.64,2,1,true);\n O(4.8,[R(xc-t1*1.16,yg-tw*0.05,xc+t1*1.16,yg+tw*0.03)],lay,tn(2));\n var rl=[];for(var xx=xc-t1*1.12;xx<=xc+t1*1.121;xx+=t1*0.14)rl.push(xx);rl.forEach(function(x){Ln(4.7,0,[[x,yg-tw*0.05],[x,yg-tw*0.16]]);});Ln(4.7,0,[[xc-t1*1.14,yg-tw*0.16],[xc+t1*1.14,yg-tw*0.16]]);\n O(5,[R(xc-t1*0.86,yd,xc+t1*0.86,yg-tw*0.05)],lay,tn(1));wins(4.9,xc-t1*0.8,yd+(yg-yd)*0.2,xc+t1*0.8,yg-tw*0.07,I(4,6),1,true);\n O(4.8,[R(xc-t1*0.95,yd-tw*0.03,xc+t1*0.95,yd)],-1,0);\n var ya=max(wy0+wh*0.06,yd-wh*U(0.2,0.28)),cd=[];for(k=1;k<7;k++)cd.push([0,[[xc,ya],[xc-t1*0.95+t1*1.9*k/7,yd-tw*0.03]]]);\n O(4.9,[[[xc-t1*0.95,yd-tw*0.03],[xc-t1*0.3,yd-tw*0.03-(yd-ya)*0.5],[xc,ya],[xc+t1*0.3,yd-tw*0.03-(yd-ya)*0.5],[xc+t1*0.95,yd-tw*0.03]]],L_ROOF,tn(3),{ang:PI/2,det:cd});finial(xc,ya,wh*0.035,4.9);\n boats(I(1,3),HY+(wy1-HY)*0.2,wy1-u*0.06);water(60);}\nvar mw=[3,2,2,2.2,1.6,2.2,1.6],mode=MODE;if(mode<1||mode>7){var tw=0,rr=rnd()*14.6;mode=1;for(var q=0;q<7;q++){tw+=mw[q];if(rr<tw){mode=q+1;break;}}}\n[mWaterfront,mFort,mAvenue,mBeach,mMountain,mSteps,mTower][mode-1]();\nsky();\n// small value badge in a corner of the picture\nif(ch(0.45)){var br=u*0.06,bcx=pick([wx0+br*1.5,wx1-br*1.5]),bcy=wy1-br*1.5;O(0.4,[circ(bcx,bcy,br)],-1,0,{det:[[0,arc(bcx,bcy,br*0.8,br*0.8,0,TAU,20)]]});smallText(0.3,bcx,bcy,br*0.7,2,0);}\nrender();\n// ---------- postmark: rings and wavy cancel lines over the corner of the stamp\nif(rnd()<PMARK){var pr2=SM*U(0.09,0.13),pcx=pick([wx0+ww*U(0.05,0.25),wx1-ww*U(0.05,0.25)]),pcy=pick([wy0+wh*U(0.3,0.45),wy1-wh*U(0.02,0.18)]),sdp=pcx<XC?-1:1,pl=NL>=6?L_TITLE:0;\n var inS=function(p){return p[0]>sx0+pr+1&&p[0]<sx1-pr-1&&p[1]>sy0+pr+1&&p[1]<sy1-pr-1;};\n [1,0.93,0.6].forEach(function(f){clip(pl,arc(pcx,pcy,pr2*f,pr2*f,0,TAU,48),inS,false);});\n for(var a=0;a<24;a++){var an=a/24*TAU;if(a%6<4)clip(pl,[[pcx+pr2*0.7*cos(an),pcy+pr2*0.7*sin(an)],[pcx+pr2*0.84*cos(an),pcy+pr2*0.84*sin(an)]],inS,false);}\n clip(pl,[[pcx-pr2*0.4,pcy],[pcx+pr2*0.4,pcy]],inS,false);\n for(var wv=0;wv<5;wv++){var wp=[],wy=pcy-pr2*0.5+wv*pr2*0.25;for(var t=0;t<=40;t++){var tx=pcx-sdp*pr2*(1.08+t/40*1.7);wp.push([tx,wy+sin(t*0.55)*pr2*0.05]);}clip(pl,wp,inS,false);}}\n}"
+ }
+}

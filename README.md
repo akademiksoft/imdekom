@@ -16,7 +16,7 @@ There is no account, no installation, no advertising and no tracking. Your image
 - **Generate endlessly.** Each image comes from a numeric **seed**, so any result can be reproduced exactly. **◀ Previous / Next ▶** steps back through your last 8 images (keyboard ← →).
 - **Inspect it closely.** Zoom with the mouse wheel, **+ / −**, **Fit**, **1:1** (1 mm of paper = 1 mm on screen), double-click, or two-finger pinch. Drag to move around.
 - **Set up the sheet.** Paper size (A-series or custom), orientation, margin, number of pens, ink colours (the style's own or random), and pen width.
-- **Sign it.** A small single-stroke signature, *ImDeKom – Style name – seed*, is drawn in the bottom margin with the darkest pen. It aligns to the left or right edge of the drawing. You can choose the side, or turn it off in **Options**.
+- **Sign it.** A small single-stroke signature, *ImDeKom – Style name vN – seed* (with the style's version), is drawn in the bottom margin with the darkest pen. It aligns to the left or right edge of the drawing. You can choose the side, or turn it off in **Options**.
 - **Hybrid (beta).** Combine 2–3 styles into a new one. Whole objects from each style are arranged in a new composition (landscape, centrepiece, specimen grid, rows, or one style in front of another), and their textures are exchanged.
 - **Save and reopen.** A scene can be saved as JSON, including style, version, parameters and seed, and opened again later.
 - **Arrange your styles.** Drag the style cards into the order you like. The order is remembered in your browser.
@@ -60,4 +60,6 @@ The app is a single self-contained HTML file. It needs no server code and no dat
 
 ---
 
-Version 39.2026 · © 2026 Akademik Soft
+Version 40.2026 · © 2026 Akademik Soft
+
+*“Akademik Soft” is only the name under which the author, a private individual, publishes this work. It is not a company or any other registered business entity; it is a generic identifying name.*

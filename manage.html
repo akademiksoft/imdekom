@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="ImDeKom — Generative Plotter Art Studio">
 <meta name="twitter:description" content="Free, browser-based generative art for pen plotters: layered SVG, PNG, JPG. Your outputs are yours.">
 <meta name="twitter:image" content="https://akademiksoft.github.io/imdekom/preview.png">
-<title>ImDeKom v39.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v40.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -221,7 +221,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v39.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v40.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -427,6 +427,8 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
       <dd>Outputs are produced algorithmically and contain no third-party artwork. If you add material of others (logos, photographs, text), make sure you have the right to use it.</dd>
       <dt>8. No warranty</dt>
       <dd>ImDeKom is provided “as is”, without warranty of any kind. Akademik Soft is not liable for any damage arising from its use.</dd>
+      <dt>9. About the name “Akademik Soft”</dt>
+      <dd>“Akademik Soft” is only the name under which the author, a private individual, publishes this work. It is not a company or any other registered business entity; it is a generic identifying name, and ImDeKom is not a commercial offering.</dd>
     </dl>
     <div class="row" style="margin-top:14px"><span class="small muted">© 2026 Akademik Soft</span><div class="sp"></div><button id="terms-ok" class="primary">OK</button></div>
   </div>
@@ -442,7 +444,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '39.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '40.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -1491,9 +1493,9 @@ const SIG_FONT = {
   v: '0,2 2,6 4,2', w: '0,2 1,6 2,3.6 3,6 4,2', x: '0,2 4,6|4,2 0,6', y: '0,2 2,6|4,2 1.5,8 0.5,8', z: '0,2 4,2 0,6 4,6',
   '(': '3,0 2,1 2,5 3,6', ')': '1,0 2,1 2,5 1,6', '+': '2,1.5 2,4.5|0.5,3 3.5,3', '&': '4,6 1,2 1,1 2,0 3,1 3,2 0,4 0,5 1,6 2,6 4,4', '#': '1,1 1,5|3,1 3,5|0,2 4,2|0,4 4,4'
 };
-function sigText(name, seed) {
+function sigText(name, seed, ver) {
   const nm = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[×]/g, 'x').replace(/\s+/g, ' ').trim();
-  return `ImDeKom - ${nm} - ${seed}`;
+  return `ImDeKom - ${nm}${ver ? ' v' + ver : ''} - ${seed}`;
 }
 /* polylines of a text; x0 = left edge, baseline y, unit u = cap height / 6 */
 const SIG_NARROW = new Set(['i', 'l', 'j', '.', ',', ':', "'", 'I', '1']);
@@ -1514,7 +1516,7 @@ function applySignature(sc) {
   const mode = (S.settings && S.settings.sig) || 'auto'; if (mode === 'off' || !S.style) return;
   const lay = sceneLayout(S.settings), a = lay.area, m = sc.H - a.y1;
   let seed = Number(sc.seed); if (!Number.isFinite(seed)) { if (!sc.sigNo) sc.sigNo = 1 + Math.floor(Math.random() * 99999); seed = sc.sigNo; }
-  const text = sigText(S.style.name, Math.round(seed));
+  const text = sigText(S.style.name, Math.round(seed), S.style.engine === MIX_ENGINE ? 0 : S.style.version);
   let h = clamp(m * 0.3, 1.6, 3.5), u = h / 6; const maxW = (a.x1 - a.x0);
   if (sigWidth(text, u) > maxW) { u = maxW / sigWidth(text, 1); h = u * 6; }
   const base = m >= 8 * u + 1.2 ? a.y1 + (m - 8 * u) / 2 + 6 * u : sc.H - 0.6 - 2 * u;
