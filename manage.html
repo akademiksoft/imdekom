@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="ImDeKom — Generative Plotter Art Studio">
 <meta name="twitter:description" content="Free, browser-based generative art for pen plotters: layered SVG, PNG, JPG. Your outputs are yours.">
 <meta name="twitter:image" content="https://akademiksoft.github.io/imdekom/preview.png">
-<title>ImDeKom v43.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v44.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -222,7 +222,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v43.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v44.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -346,6 +346,9 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
           <h4 style="margin-top:16px">Buy Me a Coffee</h4>
           <div class="row" style="gap:8px"><input id="cfg-bmc" placeholder="your username, or the page link" style="width:260px"><button id="cfg-bmc-save">Save</button></div>
           <p class="small muted" style="margin:6px 0 0">The yellow ☕ button appears at the top of the Generator for every visitor. Leave it empty and save to remove it.</p>
+          <h4 style="margin-top:16px">Visit counter</h4>
+          <div class="row" style="gap:8px"><input id="cfg-gc" placeholder="GoatCounter code, e.g. imdekom" style="width:260px"><button id="cfg-gc-save">Save</button><a id="cfg-gc-open" href="#" target="_blank" rel="noopener" hidden>Open statistics ↗</a></div>
+          <p class="small muted" style="margin:6px 0 0">Anonymous counts of visits, styles opened and exports, without cookies. Make a free account at goatcounter.com, then write its code here. Empty = off.</p>
         </div>
       </div>
       <div class="card">
@@ -422,7 +425,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
       <dt>4. No attribution required</dt>
       <dd>Credit is welcome but never required. The signature at the bottom of each sheet (“ImDeKom – style – seed”) can be turned off in Options, or removed afterwards.</dd>
       <dt>5. Free, with no strings attached</dt>
-      <dd>No account, no advertising, no tracking, no paywall. Generation runs in your browser; your images are not uploaded anywhere. A coffee is a voluntary thank-you, never a condition.</dd>
+      <dd>No account, no advertising, no tracking, no paywall. Generation runs in your browser; your images are not uploaded anywhere. A coffee is a voluntary thank-you, never a condition.<span id="terms-counter" hidden> The site keeps an anonymous count of visits, styles opened and exports (GoatCounter: no cookies, no personal data, nothing that identifies you).</span></dd>
       <dt>6. What remains with the author</dt>
       <dd>The ImDeKom application itself — its source code, the style generators and the name — remains © 2026 Akademik Soft. These terms cover the outputs you generate, not copying or redistributing the application.</dd>
       <dt>7. Your own additions</dt>
@@ -446,7 +449,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '43.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '44.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -1797,12 +1800,28 @@ async function siteCfgWrite(mut, msg) {
   await gh('/contents/site.json', { method: 'PUT', body: JSON.stringify(body) }); S.siteCfg = cfg; return cfg;
 }
 async function siteCfgLoad() { try { const f = await gh('/contents/site.json'); S.siteCfg = JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\s/g, ''))))); } catch (e) { } siteCfgUI(); }
+/* ---------------- anonymous visit counter (GoatCounter: no cookies, no personal data) ----------------
+   Active only when site.json has "counter": "<GoatCounter code>". Counts page visits, styles opened and exports. */
+const Stat = { on: false, q: [] };
+function gcCode(v) { v = String(v || '').trim().toLowerCase(); const m = v.match(/^(?:https?:\/\/)?([a-z0-9-]+)\.goatcounter\.com/); if (m) v = m[1]; return /^[a-z0-9-]{2,50}$/.test(v) ? v : ''; }
+function statStart(code) {
+  if (Stat.on || !code || typeof document === 'undefined') return; Stat.on = true;
+  const sc = document.createElement('script'); sc.async = true; sc.src = 'https://gc.zgo.at/count.js'; sc.setAttribute('data-goatcounter', 'https://' + code + '.goatcounter.com/count');
+  sc.onload = () => { const q = Stat.q.splice(0); q.forEach(e => statEv(e[0], e[1])); };
+  document.head.appendChild(sc);
+  const t = $('#terms-counter'); if (t) t.hidden = false;
+}
+function statEv(path, title) {
+  if (!Stat.on) return;
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title: title || path, event: true }); else Stat.q.push([path, title]); } catch (e) { }
+}
 function bmcUser(v) { v = String(v || '').trim(); const m = v.match(/buymeacoffee\.com\/([^/?#\s]+)/i); if (m) v = m[1]; v = v.replace(/^@/, ''); return /^[A-Za-z0-9_.-]{1,60}$/.test(v) ? v : ''; }
 function siteCfgUI() {
   const c = S.siteCfg || {}; if (!$('#cfg-bmc')) return;
   if (document.activeElement !== $('#cfg-bmc')) $('#cfg-bmc').value = c.bmc || '';
   $('#cfg-lock-st').textContent = c.lock && c.lock.hash ? 'Password is ON' : 'No password yet: anyone with the link can open this page';
   $('#cfg-lock-st').dataset.k = c.lock && c.lock.hash ? 'ok' : 'err'; $('#cfg-unlock').hidden = !(c.lock && c.lock.hash);
+  const g = gcCode(c.counter); if (document.activeElement !== $('#cfg-gc')) $('#cfg-gc').value = g; $('#cfg-gc-open').hidden = !g; if (g) $('#cfg-gc-open').href = 'https://' + g + '.goatcounter.com';
 }
 async function cfgSetPassword() {
   const a = $('#cfg-pw1').value, b = $('#cfg-pw2').value;
@@ -1814,6 +1833,11 @@ async function cfgSetPassword() {
   catch (e) { toast('Could not save: ' + e.message, 5000); }
 }
 async function cfgRemovePassword() { try { await siteCfgWrite(c => { delete c.lock; }, 'Manage Styles: password removed'); siteCfgUI(); toast('Password removed', 2500); } catch (e) { toast('Could not save: ' + e.message, 5000); } }
+async function cfgSaveGc() {
+  const raw = $('#cfg-gc').value, g = gcCode(raw); if (raw.trim() && !g) { toast('Use the GoatCounter code (the first part of yourcode.goatcounter.com)', 3500); return; }
+  try { await siteCfgWrite(c => { if (g) c.counter = g; else delete c.counter; }, g ? 'Visit counter: ' + g : 'Visit counter off'); siteCfgUI(); toast(g ? 'Saved. Counting starts on the site in about 1 minute.' : 'Counter off', 3500); }
+  catch (e) { toast('Could not save: ' + e.message, 5000); }
+}
 async function cfgSaveBmc() {
   const raw = $('#cfg-bmc').value, u = bmcUser(raw); if (raw.trim() && !u) { toast('Use your Buy Me a Coffee username (or the page link)', 3000); return; }
   try { await siteCfgWrite(c => { if (u) c.bmc = u; else delete c.bmc; }, u ? 'Buy Me a Coffee: ' + u : 'Buy Me a Coffee removed'); siteCfgUI(); toast(u ? 'Saved. The button shows on the Generator in about 1 minute.' : 'Button removed', 3500); }
@@ -2048,6 +2072,7 @@ function histPush() { const h = histSnap(); if (!h) return; S.hist.push(h); if (
 function histBack() { if (!S.hist.length) return; const cur = histSnap(); if (cur) S.fwd.push(cur); histRestore(S.hist.pop()); histUI(); }
 function histFwd() { if (!S.fwd.length) return; const cur = histSnap(); if (cur) { S.hist.push(cur); if (S.hist.length > HIST_MAX) S.hist.shift(); } histRestore(S.fwd.pop()); histUI(); }
 function openWorkspace(style, opts = {}) {
+  if (IS_PUBLIC) statEv(style.engine === MIX_ENGINE ? 'hybrid' : 'style/' + slug(style.name), style.engine === MIX_ENGINE ? 'Hybrid' : 'Style: ' + style.name);
   S.hist = []; S.fwd = []; Z.k = 1; Z.x = 0; Z.y = 0; histUI();
   S.style = clone(style);
   S.params = opts.params ? fillParams(style, opts.params) : clone(fillParams(style, style.params));
@@ -2718,6 +2743,7 @@ function wire() {
     download(makeZip(files), b + '_layers.zip');
   }));
   const raster = type => { if (!S.scene) return; const dpi = +$('#ex-dpi').value; const c = sceneToCanvas(S.scene, dpi, S.visible); c.toBlob(bl => download(bl, `${baseName()}_${dpi}dpi.${type === 'image/png' ? 'png' : 'jpg'}`), type, 0.93); };
+  [['#ex-png', 'png'], ['#ex-jpg', 'jpg'], ['#ex-svg', 'svg'], ['#ex-zip', 'svg-layers']].forEach(([id, k]) => $(id).addEventListener('click', () => { if (IS_PUBLIC && S.style) statEv('export/' + k, 'Export ' + k.toUpperCase() + ' · ' + S.style.name); }));
   $('#ex-png').addEventListener('click', noSig(() => raster('image/png')));
   $('#ex-jpg').addEventListener('click', noSig(() => raster('image/jpeg')));
   if (!IS_PUBLIC) {
@@ -2782,7 +2808,7 @@ async function boot() {
       const ok = got.filter(Boolean); if (ok.length) S.styles = ok;
     } catch (e) { }
     S.siteOrder = S.styles.map(st => st.id); applyPubOrder();
-    siteConfig().then(cfg => { const u = cfg && bmcUser(cfg.bmc); if (!u || $('#bmc')) return; const a = el('a', { id: 'bmc', href: 'https://buymeacoffee.com/' + u, target: '_blank', rel: 'noopener', title: 'Support ImDeKom' }, '☕ Buy me a coffee'); $('header.top').appendChild(a); const pe = $('#pop-exp .exp-nosig') || $('#pop-exp .exp-plot'); if (pe && !$('#bmc-exp')) pe.after(el('a', { id: 'bmc-exp', href: 'https://buymeacoffee.com/' + u, target: '_blank', rel: 'noopener' }, '☕ Like ImDeKom? Buy me a coffee')); });
+    siteConfig().then(cfg => { if (cfg) statStart(gcCode(cfg.counter)); const u = cfg && bmcUser(cfg.bmc); if (!u || $('#bmc')) return; const a = el('a', { id: 'bmc', href: 'https://buymeacoffee.com/' + u, target: '_blank', rel: 'noopener', title: 'Support ImDeKom' }, '☕ Buy me a coffee'); $('header.top').appendChild(a); const pe = $('#pop-exp .exp-nosig') || $('#pop-exp .exp-plot'); if (pe && !$('#bmc-exp')) pe.after(el('a', { id: 'bmc-exp', href: 'https://buymeacoffee.com/' + u, target: '_blank', rel: 'noopener' }, '☕ Like ImDeKom? Buy me a coffee')); });
     const sb = $('#style-search');
     if (sb && !$('#btn-order-reset')) {
       const rb = el('button', { id: 'btn-order-reset', class: 'small', style: 'margin-left:8px', title: 'Back to the site order' }, 'Reset order');
@@ -2803,7 +2829,7 @@ async function boot() {
   const lg = el('a', { id: 'lnk-gen', href: 'index.html', target: 'imdekom-generator', title: 'Open the Generator page (index.html at the same address); it uses this library' }, '▶ Open Generator'); $('#btn-export-public').before(lg);
   const sb = el('span', { id: 'site-badge', 'data-k': 'off', title: 'Where the Generator gets its styles from' }, ''); lg.before(sb);
   $('#site-connect').addEventListener('click', siteConnect); $('#site-pub').addEventListener('click', () => siteSync(true)); $('#site-disc').addEventListener('click', siteDisconnect);
-  $('#cfg-lock').addEventListener('click', cfgSetPassword); $('#cfg-unlock').addEventListener('click', cfgRemovePassword); $('#cfg-bmc-save').addEventListener('click', cfgSaveBmc);
+  $('#cfg-lock').addEventListener('click', cfgSetPassword); $('#cfg-unlock').addEventListener('click', cfgRemovePassword); $('#cfg-bmc-save').addEventListener('click', cfgSaveBmc); $('#cfg-gc-save').addEventListener('click', cfgSaveGc);
   siteUI(); siteCfgUI(); Site.armed = true; if (Site.token() && Site.linked()) siteCfgLoad();
   if (Site.token() && Site.linked()) { siteStatus('ok', 'connected · ' + Site.repo()); siteSyncSoon(); } else siteStatus('off', 'not connected — changes stay in this browser');
   showTab('manage');
