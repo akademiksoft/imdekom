@@ -1,5 +1,11 @@
 {
  "format": "imdecom-site",
  "bmc": "catastef",
- "counter": "imdekom"
+ "counter": "imdekom",
+ "lock": {
+  "alg": "PBKDF2-SHA256",
+  "iter": 200000,
+  "salt": "10ba012ff4bf1527d1ad512c08d41a2c",
+  "hash": "7269f37fbd8ba827df9b23941117b902db86b4d9bc34b3272f507b14d380315a"
+ }
 }
