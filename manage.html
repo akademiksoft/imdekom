@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImDeKom v32.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v33.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -201,7 +201,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v32.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v33.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -392,7 +392,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '32.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '33.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -1601,20 +1601,8 @@ async function installBuiltins() {
   }
   return n;
 }
-/* ---------------- demo styles ---------------- */
-function demoStyles() {
-  const mk = (id, name, engine, over, palette, extra = {}) => {
-    const { params, ranges } = makeParams(engine, over, 0.15); const now = '2026-12-12T00:00:00.000Z';
-    return Object.assign({ id, name, engine, version: 1, created: now, updated: now, source: 'demo', palette: palette.map(h => ({ hex: h, name: colorName(h) })), background: '#f6f1e7', pens: Math.min(palette.length, extra.pens || palette.length), penWidth: 0.35, symmetry: 'none', params, ranges }, extra);
-  };
-  return [
-    mk('demo_flow', 'Ink Currents', 'flow', { spacing: 2.2, noiseScale: 0.007, curl: 0.85, angle: 15, maxLen: 220 }, ['#14213d', '#1f4fd1', '#e34234']),
-    mk('demo_strata', 'Strata Hatch', 'strata', { bands: 14, amplitude: 18, hatch: 1.5, angleJitter: 65 }, ['#1c1b19', '#c2410c', '#0f766e', '#c8963e']),
-    mk('demo_topo', 'Topo Lines', 'contour', { levels: 26, noiseScale: 0.008, warp: 0.7 }, ['#3a2a1e', '#0f766e', '#6bb5e8']),
-    mk('demo_ridge', 'Ridgelines', 'waves', { lines: 70, amplitude: 30, focus: 0.7 }, ['#111111', '#d62828'], { background: '#f3ead7' }),
-    mk('demo_truchet', 'Truchet Weave', 'truchet', { cell: 14, lines: 4, arcRatio: 0.85, colorScale: 0.015 }, ['#14213d', '#f77f00', '#2ec4b6'])
-  ];
-}
+/* ---------------- retired demo styles ---------------- */
+const DEMO_IDS = ['demo_flow', 'demo_strata', 'demo_topo', 'demo_ridge', 'demo_truchet'];
 
 /* =====================================================================
    STORAGE — IndexedDB with in-memory fallback
@@ -1775,6 +1763,7 @@ async function sitePullFiles(files) {
   try {
     for (const fn of files) {
       let st; try { st = parseStyleFile(JSON.parse(await gh('/contents/styles/' + encodeURIComponent(fn), {}, true))); } catch (e) { continue; }
+      if (DEMO_IDS.includes(st.id)) continue;
       const cur = lib.find(x => x.id === st.id);
       if (!cur || (cur.version || 0) < st.version) { const now = new Date().toISOString(); await Store.put(Object.assign(clone(st), { created: cur ? cur.created : now, updated: now })); n++; }
     }
@@ -2662,7 +2651,8 @@ async function boot() {
   }
   await manageGate();
   await Store.init();
-  if (!(await Store.getMeta('seeded'))) { for (const d of demoStyles()) await Store.put(d); await Store.setMeta('seeded', true); }
+  /* the 5 old demo styles (Ink Currents, Strata Hatch, Topo Lines, Ridgelines, Truchet Weave) are retired: removed once from every library */
+  if (!(await Store.getMeta('demosRemoved'))) { for (const id of DEMO_IDS) if ((await Store.all()).some(x => x.id === id)) await Store.del(id); await Store.setMeta('demosRemoved', true); await Store.setMeta('seeded', true); }
   const nb = await installBuiltins();
   await loadStyles();
   const gb = $('nav.tabs [data-tab=generators]'); if (gb) gb.hidden = true;

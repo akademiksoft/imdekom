@@ -2,11 +2,6 @@
  "format": "imdecom-site-styles",
  "note": "Styles shown by the Generator (index.html), in this order. Written by Manage Styles (manage.html).",
  "styles": [
-  "ImDeKom_style_ink_currents_v1.json",
-  "ImDeKom_style_topo_lines_v1.json",
-  "ImDeKom_style_strata_hatch_v1.json",
-  "ImDeKom_style_ridgelines_v1.json",
-  "ImDeKom_style_truchet_weave_v1.json",
   "ImDeKom_style_hatchland_vistas_v2.json",
   "ImDeKom_style_bonsai_v3.json",
   "ImDeKom_style_isopolis_v3.json",
