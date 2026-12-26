@@ -10,6 +10,6 @@ Generator de imagini pentru pen plotter (SVG, SVG pe straturi de culoare, PNG, J
 - `manage.html` — Manage Styles: A · Install one style file, B · Batch style files, Export styles…, ștergere, redenumire, ordine prin drag & drop. Cu **Site (GitHub)** conectat (o singură dată, cu un token păstrat doar în browser), biblioteca — stiluri și ordine — se scrie automat în `styles/` după fiecare modificare, deci Generatorul arată exact aceste stiluri tuturor. Stilurile publicate direct din Claude (skill-ul Publish2ImDeKom) sunt preluate automat în bibliotecă. Pagina poate fi protejată cu parolă, iar Buy Me a Coffee se setează tot aici (ambele în `site.json`).
 - `styles/` — scris de Manage Styles: un fișier `.json` pe stil și `styles.json` (lista și ordinea folosite de Generator).
 
-Versiune: 36.2026
+Versiune: 37.2026
 
 © 2026 Akademik Soft
