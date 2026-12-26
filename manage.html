@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="ImDeKom — Generative Plotter Art Studio">
 <meta name="twitter:description" content="Free, browser-based generative art for pen plotters: layered SVG, PNG, JPG. Your outputs are yours.">
 <meta name="twitter:image" content="https://akademiksoft.github.io/imdekom/preview.png">
-<title>ImDeKom v41.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v42.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -202,8 +202,8 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 .lib-item[draggable=true]{cursor:grab}.lib-item.dragging{opacity:.4}.lib-item.drop-before{box-shadow:inset 0 3px 0 var(--accent)}.lib-item.drop-after{box-shadow:inset 0 -3px 0 var(--accent)}
 .mcol{display:flex;flex-direction:column;gap:inherit;min-width:0}.mcol>.card+.card{margin-top:16px}body.locked > header .tabs,body.locked > header #site-badge,body.locked > header #lnk-gen,body.locked > header #btn-export-public,body.locked > main{visibility:hidden}#bmc{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:7px;background:#ffdd00;color:#111;font-weight:700;text-decoration:none;font-size:13px;white-space:nowrap}#bmc:hover{background:#ffe84d}#cfg-lock-st[data-k=ok]{color:#3c7a37}#cfg-lock-st[data-k=err]{color:#b3401c}
 .exp-plot{display:flex;flex-direction:column;gap:6px;margin:6px -4px 0;padding:6px 8px 9px;background:#efe7da;border:1px solid #e2d6c3;border-radius:8px}.exp-plot .mh{margin-top:0}
-#bmc-exp{display:block;margin-top:8px;padding:6px 8px;border-radius:7px;text-align:center;font-size:12.5px;font-weight:600;color:#5a4a00;background:#fff6c2;text-decoration:none}#bmc-exp:hover{background:#ffec80}
-.exp-nosig{padding:2px 0 8px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+#bmc-exp{display:block;margin-top:10px;padding:6px 8px;border-radius:7px;text-align:center;font-size:12.5px;font-weight:600;color:#5a4a00;background:#fff6c2;text-decoration:none}#bmc-exp:hover{background:#ffec80}
+.exp-nosig{margin:8px 0 0 2px}
 #copyright{position:fixed;right:12px;bottom:6px;z-index:40;font-size:11.5px;color:#6b6259;background:rgba(255,255,255,.88);padding:2px 8px;border-radius:6px;letter-spacing:.02em}#copyright a{color:#9a3412;text-decoration:underline;text-underline-offset:2px}
 #terms-modal .modal-box{width:min(640px,94vw);max-height:86vh;overflow:auto}#terms-modal h2{margin:0;font-size:18px}#terms-modal dl{margin:10px 0 0}#terms-modal dt{font-weight:700;margin-top:11px}#terms-modal dd{margin:3px 0 0;color:#3d3832;line-height:1.5}#terms-modal .lead{margin:8px 0 0;font-size:13.5px;line-height:1.5}
 #site-badge{font-size:12px;padding:5px 10px;border-radius:7px;margin-right:8px;background:#2b2621;color:#cfc6bb;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis}#site-badge[data-k=ok]{color:#9fd39a}#site-badge[data-k=err]{color:#ffab91}#site-badge[data-k=busy],#site-badge[data-k=pending]{color:#f6d6bd}#site-status[data-k=ok]{color:#3c7a37}#site-status[data-k=err]{color:#b3401c}
@@ -222,7 +222,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v41.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v42.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -300,7 +300,6 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
             </div></div>
           <div class="pop" id="pop-exp"><button class="pop-btn primary">Export ▾</button>
             <div class="menu">
-              <label class="small exp-nosig" title="The preview keeps it; only the exported files are without it"><input type="checkbox" id="ex-nosig"> Export without the signature <span class="muted">(ImDeKom – style – seed)</span></label>
               <div class="mh">Image</div>
               <div class="row"><button id="ex-png" style="flex:1">PNG</button><button id="ex-jpg" style="flex:1">JPG</button>
                 <select id="ex-dpi" title="Raster resolution"><option value="96">96 dpi</option><option value="150" selected>150 dpi</option><option value="300">300 dpi</option></select></div>
@@ -310,6 +309,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
                 <button id="ex-zip">SVG 1 layer per colour (.zip)</button>
                 <label class="small"><input type="checkbox" id="ex-svgbg"> Export background color in SVG</label>
               </div>
+              <label class="small exp-nosig" title="Leaves out the line at the bottom of the sheet (ImDeKom - style - seed). The preview keeps it."><input type="checkbox" id="ex-nosig"> Export without signature</label>
             </div></div>
           <button id="btn-focus" title="Full screen preview (F) — Esc to exit">⛶</button>
         </div>
@@ -446,7 +446,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '41.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '42.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -2782,7 +2782,7 @@ async function boot() {
       const ok = got.filter(Boolean); if (ok.length) S.styles = ok;
     } catch (e) { }
     S.siteOrder = S.styles.map(st => st.id); applyPubOrder();
-    siteConfig().then(cfg => { const u = cfg && bmcUser(cfg.bmc); if (!u || $('#bmc')) return; const a = el('a', { id: 'bmc', href: 'https://buymeacoffee.com/' + u, target: '_blank', rel: 'noopener', title: 'Support ImDeKom' }, '☕ Buy me a coffee'); $('header.top').appendChild(a); const pe = $('#pop-exp .exp-plot'); if (pe && !$('#bmc-exp')) pe.after(el('a', { id: 'bmc-exp', href: 'https://buymeacoffee.com/' + u, target: '_blank', rel: 'noopener' }, '☕ Like ImDeKom? Buy me a coffee')); });
+    siteConfig().then(cfg => { const u = cfg && bmcUser(cfg.bmc); if (!u || $('#bmc')) return; const a = el('a', { id: 'bmc', href: 'https://buymeacoffee.com/' + u, target: '_blank', rel: 'noopener', title: 'Support ImDeKom' }, '☕ Buy me a coffee'); $('header.top').appendChild(a); const pe = $('#pop-exp .exp-nosig') || $('#pop-exp .exp-plot'); if (pe && !$('#bmc-exp')) pe.after(el('a', { id: 'bmc-exp', href: 'https://buymeacoffee.com/' + u, target: '_blank', rel: 'noopener' }, '☕ Like ImDeKom? Buy me a coffee')); });
     const sb = $('#style-search');
     if (sb && !$('#btn-order-reset')) {
       const rb = el('button', { id: 'btn-order-reset', class: 'small', style: 'margin-left:8px', title: 'Back to the site order' }, 'Reset order');
