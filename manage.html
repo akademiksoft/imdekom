@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImDeKom v34.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v35.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -201,7 +201,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v34.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v35.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -395,7 +395,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '34.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '35.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -1436,23 +1436,31 @@ const SIG_FONT = {
   4: '3,6 3,0 0,4 4,4', 5: '4,0 0,0 0,3 3,3 4,4 4,5 3,6 1,6 0,5', 6: '4,1 3,0 1,0 0,1 0,5 1,6 3,6 4,5 4,4 3,3 0,3', 7: '0,0 4,0 1,6',
   8: '1,3 0,2 0,1 1,0 3,0 4,1 4,2 3,3 1,3 0,4 0,5 1,6 3,6 4,5 4,4 3,3', 9: '4,3 1,3 0,2 0,1 1,0 3,0 4,1 4,5 3,6 1,6 0,5',
   '-': '1,3 3,3', '.': '1.6,5.6 2.4,5.6 2.4,6 1.6,6 1.6,5.6', ',': '2,5.4 1.4,7', ':': '1.7,1.8 2.3,1.8|1.7,5.4 2.3,5.4', "'": '2,0 2,1.6', '/': '0,6 4,0',
+  a: '4,2 4,6|4,3 3,2 1,2 0,3 0,5 1,6 3,6 4,5', b: '0,0 0,6|0,3 1,2 3,2 4,3 4,5 3,6 1,6 0,5', c: '4,3 3,2 1,2 0,3 0,5 1,6 3,6 4,5', d: '4,0 4,6|4,3 3,2 1,2 0,3 0,5 1,6 3,6 4,5',
+  e: '0,4 4,4 4,3 3,2 1,2 0,3 0,5 1,6 3,6 4,5.4', f: '3.5,0 2,0 1,1 1,6|0,2 3,2', g: '4,2 4,7 3,8 1,8 0,7.4|4,3 3,2 1,2 0,3 0,5 1,6 3,6 4,5', h: '0,0 0,6|0,3 1,2 3,2 4,3 4,6',
+  i: '2,2 2,6|2,0.5 2,1.1', j: '3,2 3,7 2,8 1,8|3,0.5 3,1.1', k: '0,0 0,6|4,2 0,5|1.5,4 4,6', l: '2,0 2,5 3,6', m: '0,6 0,2|0,3 1,2 2,3 2,6|2,3 3,2 4,3 4,6',
+  n: '0,6 0,2|0,3 1,2 3,2 4,3 4,6', o: '1,2 3,2 4,3 4,5 3,6 1,6 0,5 0,3 1,2', p: '0,2 0,8|0,3 1,2 3,2 4,3 4,5 3,6 1,6 0,5', q: '4,2 4,8|4,3 3,2 1,2 0,3 0,5 1,6 3,6 4,5',
+  r: '0,2 0,6|0,4 2,2 4,2', s: '4,2.6 3,2 1,2 0,2.8 1,3.9 3,4.1 4,4.9 4,5.4 3,6 1,6 0,5.4', t: '1,0 1,5 2,6 3,6|0,2 3,2', u: '0,2 0,5 1,6 3,6 4,5|4,2 4,6',
+  v: '0,2 2,6 4,2', w: '0,2 1,6 2,3.6 3,6 4,2', x: '0,2 4,6|4,2 0,6', y: '0,2 2,6|4,2 1.5,8 0.5,8', z: '0,2 4,2 0,6 4,6',
   '(': '3,0 2,1 2,5 3,6', ')': '1,0 2,1 2,5 1,6', '+': '2,1.5 2,4.5|0.5,3 3.5,3', '&': '4,6 1,2 1,1 2,0 3,1 3,2 0,4 0,5 1,6 2,6 4,4', '#': '1,1 1,5|3,1 3,5|0,2 4,2|0,4 4,4'
 };
 function sigText(name, seed) {
-  const nm = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[×]/g, 'X').replace(/\s+/g, ' ').trim();
-  return `IMDEKOM - ${nm} - ${seed}`;
+  const nm = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[×]/g, 'x').replace(/\s+/g, ' ').trim();
+  return `ImDeKom - ${nm} - ${seed}`;
 }
 /* polylines of a text; x0 = left edge, baseline y, unit u = cap height / 6 */
+const SIG_NARROW = new Set(['i', 'l', 'j', '.', ',', ':', "'", 'I', '1']);
+const sigAdv = ch => ch === ' ' ? 4 : SIG_NARROW.has(ch) ? 4 : 6;
 function sigPaths(text, x0, base, u) {
   const out = []; let x = x0;
   for (const ch of text) {
-    const g = SIG_FONT[ch];
-    if (g) for (const part of g.split('|')) out.push(part.trim().split(/\s+/).map(pt => { const [a, b] = pt.split(',').map(Number); return [x + a * u, base - (6 - b) * u]; }));
-    x += (ch === ' ' ? 4 : 6) * u;
+    const g = SIG_FONT[ch], dx = SIG_NARROW.has(ch) ? -1 : 0;
+    if (g) for (const part of g.split('|')) out.push(part.trim().split(/\s+/).map(pt => { const [a, b] = pt.split(',').map(Number); return [x + (a + dx) * u, base - (6 - b) * u]; }));
+    x += sigAdv(ch) * u;
   }
   return out;
 }
-const sigWidth = (text, u) => { let w = 0; for (const ch of text) w += (ch === ' ' ? 4 : 6) * u; return Math.max(0, w - 2 * u); };
+const sigWidth = (text, u) => { let w = 0; for (const ch of text) w += sigAdv(ch) * u; return Math.max(0, w - 2 * u); };
 function applySignature(sc) {
   if (!sc || !sc.layers || !sc.layers.length) return;
   if (sc.sigInfo) { const L = sc.layers[sc.sigInfo.li]; if (L) L.paths.splice(L.paths.length - sc.sigInfo.n, sc.sigInfo.n); sc.sigInfo = null; }
@@ -1462,7 +1470,7 @@ function applySignature(sc) {
   const text = sigText(S.style.name, Math.round(seed));
   let h = clamp(m * 0.3, 1.6, 3.5), u = h / 6; const maxW = (a.x1 - a.x0);
   if (sigWidth(text, u) > maxW) { u = maxW / sigWidth(text, 1); h = u * 6; }
-  const base = m >= h + 1.2 ? a.y1 + (m + h) / 2 : sc.H - 0.6;
+  const base = m >= 8 * u + 1.2 ? a.y1 + (m - 8 * u) / 2 + 6 * u : sc.H - 0.6 - 2 * u;
   /* side: where the drawing is lighter along its bottom edge (auto), or as chosen */
   let side = mode;
   if (side === 'auto') {
