@@ -1,0 +1,294 @@
+{
+ "format": "imdecom-style",
+ "formatVersion": 2,
+ "app": "ImDeKom",
+ "appVersion": "21.2026",
+ "style": {
+  "id": "im_cipher_grid",
+  "name": "Cipher Grid",
+  "engine": "code",
+  "version": 3,
+  "description": "An invented script written cell by cell on squared paper, like a fountain-pen page: every sheet gets its own alphabet of glyphs built from straight strokes on a 3x3 lattice (edges, diagonals, long crossings), with small circle terminals, bar groups, dot rows and the odd triangle; common glyphs repeat more often, like letters. Modes: 1 manuscript (rows of glyphs in paragraphs over the whole page), 2 full page in coloured zones, 3 vertical columns, 4 alphabet chart (each glyph large in a box with a 3x3 guide), 5 spiral scroll. White paper; with 2+ pens the last layer is the pale grid ink, the other layers are pen inks used per paragraph or band, so every layer is used (1 to 8 pens). Glyphs can be drawn over several cells (2x2 up to 12x12, snapped to the grid, never overlapping), more often when the page is sparse. Amount sets how many cells carry a glyph, Spacing and Row gap leave empty cells and rows. Inks follow paragraphs or shaped colour zones: straight stepped bands, circles, round blobs, waves or a swirl.",
+  "palette": [
+   {
+    "hex": "#1f4d2b",
+    "name": "green ink"
+   },
+   {
+    "hex": "#2b2f9e",
+    "name": "blue ink"
+   },
+   {
+    "hex": "#1a1a1a",
+    "name": "black ink"
+   },
+   {
+    "hex": "#6b1f2a",
+    "name": "burgundy"
+   },
+   {
+    "hex": "#0f5e66",
+    "name": "teal"
+   },
+   {
+    "hex": "#5a3a1e",
+    "name": "brown"
+   },
+   {
+    "hex": "#4b2a7a",
+    "name": "violet"
+   },
+   {
+    "hex": "#8fb8c9",
+    "name": "pale grid blue"
+   }
+  ],
+  "pens": 3,
+  "background": "#ffffff",
+  "penWidth": 0.35,
+  "paramDefs": [
+   {
+    "k": "mode",
+    "l": "Mode (0 random, 1 manuscript, 2 full page in ink regions, 3 vertical columns, 4 alphabet chart, 5 spiral scroll)",
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "scheme",
+    "l": "Ink scheme (0 random, 1 green/blue, 2 blue/green, 3 classic, 4 indigo, 5 sepia, 6 bright, 7 office, 8 royal)",
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "grid",
+    "l": "Paper (0 plain, 1 squared, 2 dotted crosses)",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "d": 1
+   },
+   {
+    "k": "cell",
+    "l": "Cell size (mm)",
+    "min": 3,
+    "max": 14,
+    "step": 0.5,
+    "d": 6
+   },
+   {
+    "k": "alphabet",
+    "l": "Alphabet size (glyphs)",
+    "min": 8,
+    "max": 64,
+    "step": 1,
+    "d": 32
+   },
+   {
+    "k": "complexity",
+    "l": "Glyph complexity",
+    "min": 0.3,
+    "max": 1.6,
+    "step": 0.05,
+    "d": 1
+   },
+   {
+    "k": "terminals",
+    "l": "Circle terminals",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.6
+   },
+   {
+    "k": "bars",
+    "l": "Bar groups",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.35
+   },
+   {
+    "k": "dots",
+    "l": "Dot rows",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.25
+   },
+   {
+    "k": "gaps",
+    "l": "Word gaps",
+    "min": 0,
+    "max": 0.4,
+    "step": 0.01,
+    "d": 0.08
+   },
+   {
+    "k": "amount",
+    "l": "Amount of glyphs (share of cells used)",
+    "min": 0.03,
+    "max": 1,
+    "step": 0.01,
+    "d": 0.85
+   },
+   {
+    "k": "spacing",
+    "l": "Empty cells between glyphs",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "rowgap",
+    "l": "Empty rows between lines",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "bigglyphs",
+    "l": "Big glyphs (share drawn over several cells; more on sparse pages)",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.45
+   },
+   {
+    "k": "bigmax",
+    "l": "Biggest glyph (cells across)",
+    "min": 2,
+    "max": 12,
+    "step": 1,
+    "d": 6
+   },
+   {
+    "k": "zones",
+    "l": "Colour zones (0 auto, 1 straight bands, 2 circles, 3 blobs, 4 waves, 5 swirl, 6 paragraphs)",
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "fill",
+    "l": "Written part of the page (1 = whole page)",
+    "min": 0.2,
+    "max": 1,
+    "step": 0.05,
+    "d": 1
+   },
+   {
+    "k": "blocks",
+    "l": "Paragraphs / ink blocks (0 auto)",
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "wobble",
+    "l": "Hand wobble",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.3
+   },
+   {
+    "k": "jitter",
+    "l": "Glyph jitter",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.3
+   },
+   {
+    "k": "margin",
+    "l": "Margin (mm)",
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "d": 12
+   }
+  ],
+  "params": {
+   "mode": 0,
+   "scheme": 0,
+   "grid": 1,
+   "cell": 6,
+   "alphabet": 32,
+   "complexity": 1,
+   "terminals": 0.6,
+   "bars": 0.35,
+   "dots": 0.25,
+   "gaps": 0.08,
+   "amount": 0.85,
+   "spacing": 0,
+   "rowgap": 0,
+   "bigglyphs": 0.45,
+   "bigmax": 6,
+   "zones": 0,
+   "fill": 1,
+   "blocks": 0,
+   "wobble": 0.3,
+   "jitter": 0.3,
+   "margin": 12
+  },
+  "ranges": {
+   "cell": [
+    4.5,
+    8
+   ],
+   "alphabet": [
+    18,
+    48
+   ],
+   "complexity": [
+    0.7,
+    1.3
+   ],
+   "terminals": [
+    0.4,
+    0.8
+   ],
+   "bars": [
+    0.2,
+    0.5
+   ],
+   "dots": [
+    0.1,
+    0.4
+   ],
+   "gaps": [
+    0.02,
+    0.15
+   ],
+   "wobble": [
+    0.15,
+    0.45
+   ],
+   "jitter": [
+    0.15,
+    0.45
+   ],
+   "amount": [
+    0.08,
+    1
+   ],
+   "bigglyphs": [
+    0.2,
+    0.8
+   ],
+   "bigmax": [
+    3,
+    8
+   ]
+  },
+  "code": "function generate(ctx){\n// Cipher Grid: an invented script written cell by cell on squared paper (fountain-pen glyphs\n// made of straight strokes, small circle terminals, bar groups and dots). Units mm, strokes only.\nvar W=ctx.W,H=ctx.H,P=ctx.p||{},NL=Math.max(1,ctx.nL||1);\nfunction gv(k,d){var v=P[k];return (v===undefined||v===null||v===''||isNaN(+v))?d:+v;}\nvar RS=Math.floor(ctx.rng.next()*4294967295)>>>0;\nfunction rnd(){RS|=0;RS=RS+0x6D2B79F5|0;var t=Math.imul(RS^RS>>>15,1|RS);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;}\nfunction U(a,b){return a+(b-a)*rnd();}function I(a,b){return Math.floor(U(a,b+1-1e-9));}function ch(p){return rnd()<p;}function pick(a){return a[Math.floor(rnd()*a.length)];}\nvar PI=Math.PI,TAU=2*PI,cos=Math.cos,sin=Math.sin,abs=Math.abs,sqrt=Math.sqrt,floor=Math.floor,min=Math.min,max=Math.max,round=Math.round;\n// ---------- parameters\nvar MODE=round(gv('mode',0)),SCH=round(gv('scheme',0)),GRID=round(gv('grid',1));\nvar MG=min(gv('margin',12),min(W,H)*0.3),FS=min(1.6,max(0.85,sqrt(min(W,H)/210)));\nvar CELL=gv('cell',6)*FS,CPLX=gv('complexity',1),TERM=gv('terminals',0.6),BARS=gv('bars',0.35),DOTS=gv('dots',0.25),GAPS=gv('gaps',0.08),FILL=gv('fill',1),AMT=gv('amount',0.85),SPC=round(gv('spacing',0)),RGP=round(gv('rowgap',0)),WOB=gv('wobble',0.3),JIT=gv('jitter',0.3),ASZ=round(gv('alphabet',32)),BLK=round(gv('blocks',0)),BIGS=gv('bigglyphs',0.45),BIGM=round(gv('bigmax',5));\nvar X0=MG,Y0=MG,X1=W-MG,Y1=H-MG,BW=X1-X0,BH=Y1-Y0;\n// ---------- inks: 7 pen inks + 1 pale grid ink per scheme\nvar SCHEMES=[\n ['#1f4d2b','#2b2f9e','#1a1a1a','#6b1f2a','#0f5e66','#5a3a1e','#4b2a7a','#8fb8c9'],\n ['#1b2a6b','#14532d','#7a1f3d','#0b5563','#3d2a14','#5b2a86','#202020','#9cc3d5'],\n ['#1a1a1a','#8a1c1c','#1e3a8a','#166534','#6b21a8','#9a3412','#0f766e','#a8b8c8'],\n ['#2f3e8f','#0e6b5a','#8e2e5a','#4a4a14','#a14a12','#2c2c54','#5c1f1f','#b3c7d6'],\n ['#3b2416','#1f4d4d','#6e1414','#2a3d66','#55621a','#6a2c70','#14213d','#c4b49a'],\n ['#14213d','#c2410c','#0369a1','#15803d','#9d174d','#4338ca','#854d0e','#9fb6cd'],\n ['#222222','#2563eb','#059669','#dc2626','#7c3aed','#d97706','#0891b2','#b0b7c3'],\n ['#3a0ca3','#1b4332','#7f1d1d','#0c4a6e','#581c87','#713f12','#134e4a','#a5b4c4']];\nvar SS=SCHEMES[(SCH>=1&&SCH<=SCHEMES.length)?SCH-1:floor(rnd()*SCHEMES.length)];\nvar gridOn=GRID>0&&NL>=2,GL=gridOn?NL-1:0,INKL=[];var nInk=gridOn?NL-1:NL;for(var q=0;q<nInk;q++)INKL.push(q);\nvar inks=[];for(var q=0;q<NL;q++)inks.push(q===GL&&gridOn?SS[7]:SS[q]);\nif(ctx.setInks)ctx.setInks(inks,'#ffffff');\n// ---------- output with clipping to the drawing area, simplification, min length\nfunction inA(p){return p[0]>=X0-0.01&&p[0]<=X1+0.01&&p[1]>=Y0-0.01&&p[1]<=Y1+0.01;}\nfunction plen(a){var l=0;for(var i=1;i<a.length;i++)l+=Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]);return l;}\nfunction out(lay,run){if(run.length<2)return;var r=[run[0]];for(var i=1;i<run.length;i++){var p=run[i],q=r[r.length-1];if(abs(p[0]-q[0])+abs(p[1]-q[1])>0.03)r.push(p);}if(r.length<2||plen(r)<0.45)return;ctx.add(lay,r);}\nfunction emit(lay,pts){var run=[];for(var i=0;i<pts.length;i++){var p=pts[i];if(inA(p)){if(run.length&&i>0&&!inA(pts[i-1])){}run.push(p);}else{out(lay,run);run=[];}}out(lay,run);}\n// clip a straight segment to the area exactly (for grid lines)\nfunction clipSeg(a,b){var t0=0,t1=1,dx=b[0]-a[0],dy=b[1]-a[1];var pp=[-dx,dx,-dy,dy],qq=[a[0]-X0,X1-a[0],a[1]-Y0,Y1-a[1]];for(var i=0;i<4;i++){if(pp[i]===0){if(qq[i]<0)return null;}else{var t=qq[i]/pp[i];if(pp[i]<0){if(t>t1)return null;if(t>t0)t0=t;}else{if(t<t0)return null;if(t<t1)t1=t;}}}return [[a[0]+dx*t0,a[1]+dy*t0],[a[0]+dx*t1,a[1]+dy*t1]];}\n// ---------- the alphabet (chosen per sheet)\nvar LP=[[0,0],[0.5,0],[1,0],[0,0.5],[0.5,0.5],[1,0.5],[0,1],[0.5,1],[1,1]];\nfunction nbrs(i){var o=[];var x=i%3,y=floor(i/3);for(var dx=-1;dx<=1;dx++)for(var dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;var nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>2||ny>2)continue;o.push(ny*3+nx);}\n // long strokes: across the cell\n if(x!==1||y!==1){var ox=2-x,oy=2-y;o.push(oy*3+ox);if(x!==1)o.push(y*3+(2-x));if(y!==1)o.push((2-y)*3+x);}return o;}\nvar diagW=U(0.3,1.2),longW=U(0.4,1.2),centerW=U(0.3,1);\nfunction walk(len){var used={},p=floor(rnd()*9);if(rnd()>centerW&&p===4)p=0;var pl=[p];for(var k=0;k<len;k++){var c=nbrs(p).filter(function(n){return !used[p+'_'+n]&&!used[n+'_'+p]&&n!==pl[pl.length-2];});if(!c.length)break;\n  var wts=c.map(function(n){var dx=abs(n%3-p%3),dy=abs(floor(n/3)-floor(p/3));var w=1;if(dx&&dy)w*=diagW;if(dx===2||dy===2)w*=longW;if(n===4)w*=centerW;return w;});var tw=0;wts.forEach(function(w){tw+=w;});var r=rnd()*tw,j=0;for(;j<c.length-1;j++){r-=wts[j];if(r<=0)break;}\n  var n=c[j];used[p+'_'+n]=1;pl.push(n);p=n;}return pl;}\nfunction makeGlyph(){var g={strokes:[],term:[],bars:null,dots:null,tri:null};var r=rnd();\n if(r<BARS*0.45){// bar group, optionally with a spine or a terminal stem\n  var o=floor(rnd()*3);g.bars={o:o,n:I(2,4),len:U(0.55,1),side:floor(rnd()*3)};var sp=rnd();\n  if(sp<0.35)g.strokes.push(o===1?[0,2]:(rnd()<0.5?[0,6]:[2,8]));else if(sp<0.55){var w=[6,4];g.strokes.push(w);g.term.push({p:4,from:6,r:U(0.09,0.13)});}\n  return g;}\n var ns=1+(rnd()<0.4*CPLX?1:0)+(rnd()<0.12*CPLX?1:0);\n for(var s=0;s<ns;s++){var w=walk(I(1,max(1,round(1+2*CPLX))));if(w.length<2)continue;g.strokes.push(w);\n  if(rnd()<TERM){var e=rnd()<0.5?0:w.length-1;g.term.push({p:w[e],from:w[e===0?1:w.length-2],r:U(0.09,0.14),fill:rnd()<0.12});}}\n if(rnd()<DOTS){// dots on the side least used by the strokes\n  var cnt=[0,0,0,0];g.strokes.forEach(function(w){w.forEach(function(i){var x=i%3,y=floor(i/3);if(y===0)cnt[0]++;if(y===2)cnt[1]++;if(x===0)cnt[2]++;if(x===2)cnt[3]++;});});var best=0;for(var k=1;k<4;k++)if(cnt[k]<cnt[best])best=k;g.dots={n:I(2,3),pos:best,v:best>=2};}\n if(rnd()<0.06*CPLX)g.tri={c:floor(rnd()*9),s:U(0.25,0.4)};\n if(!g.strokes.length)g.strokes.push([0,8]);\n return g;}\nvar NA=max(8,ASZ),ALPHA=[];for(var q=0;q<NA;q++)ALPHA.push(makeGlyph());\nvar FREQ=ALPHA.map(function(_,i){return 1/Math.pow(i+1,U(0.25,0.55));});var FT=0;FREQ.forEach(function(f){FT+=f;});\nfunction pickGlyph(){var r=rnd()*FT;for(var i=0;i<NA;i++){r-=FREQ[i];if(r<=0)return ALPHA[i];}return ALPHA[NA-1];}\n// ---------- drawing a glyph into a cell (cx,cy centre, size s, rotation a)\nfunction drawGlyph(g,cx,cy,s,a,lay,clip){var m=s*0.11,ins=s-2*m,ca=cos(a),sa=sin(a);var jr=JIT*ins*0.05,rt=(rnd()-0.5)*JIT*0.12;var cr=cos(a+rt),sr=sin(a+rt);\n var J=[];for(var i=0;i<9;i++)J.push([(rnd()-0.5)*2*jr,(rnd()-0.5)*2*jr]);\n function T(u,v){var x=(u-0.5)*ins,y=(v-0.5)*ins;return [cx+x*cr-y*sr,cy+x*sr+y*cr];}\n function TL(i){var p=LP[i];return T(p[0]+J[i][0]/ins,p[1]+J[i][1]/ins);}\n function E(pts){if(clip){var ok=true;for(var i=0;i<pts.length;i++)if(!clip(pts[i])){ok=false;break;}if(!ok)return;}emit(lay,pts);}\n function bend(a2,b2){if(WOB<=0)return [a2,b2];var mx=(a2[0]+b2[0])/2,my=(a2[1]+b2[1])/2,dx=b2[0]-a2[0],dy=b2[1]-a2[1],l=Math.hypot(dx,dy)||1,o=(rnd()-0.5)*WOB*0.06*l;return [a2,[mx-dy/l*o,my+dx/l*o],b2];}\n var tmap={};g.term.forEach(function(t){tmap[t.p]=t;});\n g.strokes.forEach(function(w,si){var pts=w.map(TL);\n  // shorten the ends that carry a terminal circle\n  [0,pts.length-1].forEach(function(e){var t=null;g.term.forEach(function(tt){if(tt.p===w[e]&&tt.from===w[e===0?1:w.length-2])t=tt;});if(!t)return;var o=pts[e===0?1:pts.length-2],p=pts[e],dx=p[0]-o[0],dy=p[1]-o[1],l=Math.hypot(dx,dy)||1,r=t.r*ins;pts[e]=[p[0]-dx/l*r,p[1]-dy/l*r];t._c=[p[0],p[1]];});\n  var pl=[pts[0]];for(var i=1;i<pts.length;i++){var b2=bend(pl[pl.length-1],pts[i]);for(var k=1;k<b2.length;k++)pl.push(b2[k]);}E(pl);});\n g.term.forEach(function(t){if(!t._c)return;var r=t.r*ins,n=max(10,round(r*TAU/0.35)),c=[];for(var i=0;i<=n;i++){var an=i/n*TAU;c.push([t._c[0]+r*cos(an),t._c[1]+r*sin(an)]);}E(c);if(t.fill){var r2=r*0.55,c2=[];for(var i=0;i<=n;i++){var an=i/n*TAU;c2.push([t._c[0]+r2*cos(an),t._c[1]+r2*sin(an)]);}E(c2);}});\n if(g.bars){var b=g.bars,k=b.n;for(var i=0;i<k;i++){var f=k===1?0.5:0.12+i/(k-1)*0.76,off=b.side===0?0:(b.side===1?(1-b.len)/2:1-b.len);\n   if(b.o===0)E([T(off,f),T(off+b.len,f)]);else if(b.o===1)E([T(f,off),T(f,off+b.len)]);else{var d=(f-0.5)*1.1;E([T(max(0,0.5+d-0.5*b.len*0.9),min(1,0.5-d+0.5*b.len*0.9)),T(min(1,0.5+d+0.5*b.len*0.9),max(0,0.5-d-0.5*b.len*0.9))]);}}}\n if(g.dots){var d=g.dots,pos=[[0.5,0.15],[0.5,0.85],[0.15,0.5],[0.85,0.5]][d.pos];for(var i=0;i<d.n;i++){var f=(i-(d.n-1)/2)*0.22;var u=d.v?pos[0]:pos[0]+f,v=d.v?pos[1]+f:pos[1];var c=T(u,v),r=ins*0.035,cc=[];for(var q=0;q<=8;q++){var an=q/8*TAU;cc.push([c[0]+r*cos(an),c[1]+r*sin(an)]);}E(cc);}}\n if(g.tri){var tc=LP[g.tri.c],ts=g.tri.s;var tp=[T(tc[0],max(0,tc[1]-ts*0.5)),T(min(1,tc[0]+ts*0.5),min(1,tc[1]+ts*0.4)),T(max(0,tc[0]-ts*0.5),min(1,tc[1]+ts*0.4))];tp.push(tp[0]);E(tp);}}\n// ---------- squared paper\nfunction gridPaper(x0,y0,x1,y1,c,kind){if(!gridOn)return;var fl=0;\n if(kind===2){for(var y=y0;y<=y1+0.01;y+=c)for(var x=x0;x<=x1+0.01;x+=c){var s=min(0.5,c*0.08);emit(GL,[[x-s,y],[x+s,y]]);emit(GL,[[x,y-s],[x,y+s]]);}return;}\n for(var y=y0;y<=y1+0.01;y+=c){var sg=clipSeg([x0,y],[x1,y]);if(sg){if(fl)sg.reverse();emit(GL,sg);fl^=1;}}\n for(var x=x0;x<=x1+0.01;x+=c){var sg=clipSeg([x,y0],[x,y1]);if(sg){if(fl)sg.reverse();emit(GL,sg);fl^=1;}}}\n// colour of a text line: paragraphs keep one ink; with more inks than paragraphs, lines are split in equal bands\nfunction inkOf(block,lineIdx,total,nb){var n=INKL.length;if(n<=1)return INKL[0];if(n<=nb)return INKL[block%n];var g=floor(lineIdx*n/max(1,total));return INKL[min(n-1,g)];}\n// ---------- which cells get a glyph: amount of the sheet covered, spread over the whole page\nfunction occupancy(nc,nr,blk){var occ=new Uint8Array(nc*nr),cand=[];for(var j=0;j<nr;j+=RGP+1)for(var i=0;i<nc;i+=SPC+1)cand.push(j*nc+i);\n var a=max(0.02,min(1,AMT));if(a>=0.6){for(var q=0;q<cand.length;q++){var ok=rnd()<a;if(ok&&!blk[cand[q]])occ[cand[q]]=1;}return occ;}\n for(var q=cand.length-1;q>0;q--){var k=floor(rnd()*(q+1)),t=cand[q];cand[q]=cand[k];cand[k]=t;}\n var target=round(cand.length*a),rr=max(1,sqrt(1/a)*0.75),got=0,rr2=rr*rr;var gi=SPC+1,gj=RGP+1;\n for(var q=0;q<cand.length&&got<target;q++){var c=cand[q],i=c%nc,j=floor(c/nc),ok=!blk[c],R=Math.ceil(rr);\n  for(var dj=-R;dj<=R&&ok;dj++)for(var di=-R;di<=R;di++){if(!di&&!dj)continue;var ii=i+di*gi,jj=j+dj*gj;if(ii<0||jj<0||ii>=nc||jj>=nr)continue;if((occ[jj*nc+ii]||blk[jj*nc+ii]===2)&&di*di+dj*dj<rr2){ok=false;break;}}\n  if(ok){occ[c]=1;got++;}}return occ;}\n// big glyphs: k x k cells, placed on the grid without overlap; more of them on sparse pages\nfunction placeBig(nc,nr){var blk=new Uint8Array(nc*nr),list=[];var eff=BIGS*(0.2+0.8*(1-min(1,AMT)));var area=nc*nr*min(1,AMT);var want=round(area*eff*(AMT<0.6?0.45:0.06));var KM=max(2,min(BIGM,floor(min(nc,nr)*0.5)));var tries=want*25+20,pad=max(SPC,RGP,AMT<0.6?1:0);\n for(var t=0;t<tries&&list.length<want;t++){var r=rnd(),k=2+floor(Math.pow(r,AMT<0.6?0.8:1.6)*(KM-1));if(k>KM)k=KM;var i0=floor(rnd()*(nc-k+1)),j0=floor(rnd()*(nr-k+1)),ok=true;\n  for(var j=j0-pad;j<j0+k+pad&&ok;j++)for(var i=i0-pad;i<i0+k+pad;i++){if(i<0||j<0||i>=nc||j>=nr)continue;if(blk[j*nc+i]){ok=false;break;}}\n  if(!ok)continue;for(var j=j0-pad;j<j0+k+pad;j++)for(var i=i0-pad;i<i0+k+pad;i++){if(i<0||j<0||i>=nc||j>=nr)continue;blk[j*nc+i]=(i>=i0&&i<i0+k&&j>=j0&&j<j0+k)?2:1;}list.push({i:i0,j:j0,k:k});}\n return {blk:blk,list:list};}\n// colour zones: straight bands, circles, blobs, waves or a swirl; the zone index picks the ink\nfunction makeZones(kind,nc,nr,c,ox,oy){var Z={kind:kind},n=I(2,5);Z.n=BLK>0?BLK:n;var w=nc*c,h=nr*c;\n Z.sl=U(-0.6,0.6);Z.cx=ox+U(0.2,0.8)*w;Z.cy=oy+U(0.2,0.8)*h;Z.cx2=ox+U(0,1)*w;Z.cy2=oy+U(0,1)*h;Z.ring=min(w,h)*U(0.12,0.26);\n Z.bl=[];for(var q=0;q<12;q++)Z.bl.push({x:ox+U(0,1)*w,y:oy+U(0,1)*h,r:min(w,h)*U(0.2,0.45)});Z.nb=I(2,6);\n Z.wa=h*U(0.03,0.09);Z.wf=TAU/(w*U(0.3,0.9));Z.wp=U(0,TAU);Z.wd=h/(Z.n+U(0,2));Z.wa2=h*U(0.01,0.04);Z.wf2=Z.wf*U(1.7,3.1);\n Z.sw=min(w,h)*U(0.1,0.2);Z.sd=ch(0.5)?1:-1;var f=max(1,INKL.length/3.5);Z.ring/=f;Z.wd/=f;Z.sw/=f;Z.nf=Z.n*f;Z.w=w;Z.h=h;Z.ox=ox;Z.oy=oy;return Z;}\nfunction zoneOf(Z,x,y){var k=0;\n if(Z.kind===1){var t=((y-Z.oy)+(x-Z.ox)*Z.sl)/(Z.h+abs(Z.sl)*Z.w)+(Z.sl<0?abs(Z.sl)*Z.w/(Z.h+abs(Z.sl)*Z.w):0);k=floor(t*Z.nf);}\n else if(Z.kind===2){var d1=Math.hypot(x-Z.cx,y-Z.cy),d2=Math.hypot(x-Z.cx2,y-Z.cy2);k=floor(min(d1,d2*1.3)/Z.ring)+(d1<d2*1.3?0:1);}\n else if(Z.kind===3){var best=-1,bv=1;for(var q=0;q<Z.nb;q++){var b=Z.bl[q],v=Math.hypot(x-b.x,y-b.y)/b.r;if(v<bv){bv=v;best=q;}}k=best<0?0:1+best+(bv>0.6?Z.nb:0)+(bv>0.3?2*Z.nb:0);}\n else if(Z.kind===4){k=floor(((y-Z.oy)+Z.wa*sin((x-Z.ox)*Z.wf+Z.wp)+Z.wa2*sin((x-Z.ox)*Z.wf2))/Z.wd);}\n else{var dx=x-Z.cx,dy=y-Z.cy,r=sqrt(dx*dx+dy*dy),th=Math.atan2(dy,dx)*Z.sd;k=floor((r+th/TAU*Z.sw*2.2)/Z.sw);}\n return k;}\nfunction inkZ(k){var n=INKL.length;return INKL[((k%n)+n)%n];}\nvar ZK=round(gv('zones',0));\n// ---------- modes\nvar mode=MODE;if(mode<1||mode>5){var mw=[3,2,1.3,1.2,1.2],tw=0;mw.forEach(function(w){tw+=w;});var r=rnd()*tw;mode=1;for(var q=0;q<5;q++){r-=mw[q];if(r<=0){mode=q+1;break;}}}\nvar gridKind=GRID===2?2:1;\nif(mode===1||mode===2||mode===3){// grid page: rows (or columns) of glyphs, big glyphs over several cells, colour by paragraph or by shaped zones\n var vert=mode===3,c=CELL,nc=floor(BW/c),nr=floor(BH/c),ox=X0+(BW-nc*c)/2,oy=Y0+(BH-nr*c)/2;gridPaper(ox,oy,ox+nc*c,oy+nr*c,c,gridKind);\n var zr=rnd(),zk=ZK>=1&&ZK<=6?ZK:(mode===2?2+floor(zr*4.999):(zr<0.55?6:2+floor((zr-0.55)/0.45*4.999)));if(zk>6)zk=6;\n if(mode===2&&ZK===0&&zr<0.15)zk=1;var Z=makeZones(zk===6?1:zk,nc,nr,c,ox,oy);\n var lines=vert?nc:nr,len=vert?nr:nc,fu=U(0.85,1.05),used=0;used=FILL>=0.999?lines:max(1,round(lines*FILL*fu));used=min(lines,used);var nb=BLK>0?BLK:I(2,5);\n var bl=[],acc=0;for(var b=0;b<nb;b++){bl.push(U(0.6,1.4));acc+=bl[b];}var starts=[],s0=0;for(var b=0;b<nb;b++){starts.push(round(s0));s0+=bl[b]/acc*used;}\n var BG=placeBig(nc,nr),indent=I(0,2);var OCC=occupancy(nc,nr,BG.blk);if(AMT<0.6||mode===2){indent=0;}\n function blockOf(L){var block=0;for(var b=0;b<nb;b++)if(L>=starts[b])block=b;return block;}\n function layAt(ci,cj,x,y){if(zk===6){var L=vert?(nc-1-ci):cj;return inkOf(blockOf(L),L,used,nb);}return inkZ(zoneOf(Z,x,y));}\n for(var L=0;L<used;L++){var block=blockOf(L);var lastOfBlock=(block<nb-1?starts[block+1]-1:used-1)===L,first=starts[block]===L;\n  var cut=U(0.25,0.85);var end=(zk===6&&mode!==2&&lastOfBlock&&AMT>=0.6&&L<used-1)?max(2,round(len*cut)):len;var st=first?indent:0;\n  for(var k=st;k<end;k++){var g=pickGlyph();if(rnd()<GAPS)continue;var ci=vert?(nc-1-L):k,cj=vert?k:L;if(!OCC[cj*nc+ci])continue;var cx=ox+ci*c+c/2,cy=oy+cj*c+c/2;drawGlyph(g,cx,cy,c,0,layAt(ci,cj,cx,cy));}}\n BG.list.forEach(function(B){var g=pickGlyph(),s=B.k*c,cx=ox+(B.i+B.k/2)*c,cy=oy+(B.j+B.k/2)*c;var ci=B.i+floor(B.k/2),cj=B.j+floor(B.k/2);if(vert?(nc-1-ci)>=used:cj>=used)return;drawGlyph(g,cx,cy,s,0,layAt(ci,cj,cx,cy));});}\nelse if(mode===4){// alphabet chart: each glyph large in a box with a 3x3 guide\n var n=NA,cols=max(3,round(sqrt(n*BW/BH))),rows=Math.ceil(n/cols),bw=BW/cols,bh=BH/rows,s=min(bw,bh)*0.8;\n for(var q=0;q<n;q++){var i=q%cols,j=floor(q/cols),cx=X0+i*bw+bw/2,cy=Y0+j*bh+bh/2;var lay=INKL[floor(q*INKL.length/n)];\n  if(gridOn){var gs=s*0.68;for(var a=0;a<=2;a++){var u=cx-gs/2+a*gs/2;emit(GL,[[u,cy-gs/2],[u,cy+gs/2]]);var v=cy-gs/2+a*gs/2;emit(GL,[[cx-gs/2,v],[cx+gs/2,v]]);}}\n  emit(0,[[cx-s/2,cy-s/2],[cx+s/2,cy-s/2],[cx+s/2,cy+s/2],[cx-s/2,cy+s/2],[cx-s/2,cy-s/2]]);var sv=JIT;drawGlyph(ALPHA[q],cx,cy,s,0,lay);}}\nelse{// spiral scroll: glyphs written along a spiral path\n var cx=W/2,cy=H/2,c=CELL*U(0.9,1.2),pitch=c*U(1.15,1.5)*(1+RGP),a=pitch/TAU,R=min(BW,BH)/2*U(0.88,0.97)-c*0.6,th=TAU*1.2,dir=ch(0.5)?1:-1;var total=0,tt=th;while(a*tt<R){tt+=c/max(a*tt,c);total++;}\n var nb=BLK>0?BLK:I(2,5),idx=0;\n if(gridOn){var gl=[];for(var t=TAU*0.95;a*t<R+c/2;t+=0.02){var r=a*t+c/2;gl.push([cx+r*cos(t*dir),cy+r*sin(t*dir)]);}emit(GL,gl);gl=[];for(var t=TAU*1.05;a*t<R+c/2;t+=0.02){var r=a*t-c/2;gl.push([cx+r*cos(t*dir),cy+r*sin(t*dir)]);}emit(GL,gl);}\n while(a*th<R){var r=a*th,x=cx+r*cos(th*dir),y=cy+r*sin(th*dir);var ang=th*dir+(dir>0?PI/2:-PI/2);var g=pickGlyph();var block=floor(idx*nb/max(1,total));var lay=inkOf(block,idx,total,nb);var keep=rnd()<max(0.05,AMT);if(rnd()>=GAPS&&keep)drawGlyph(g,x,y,c*0.95,ang,lay);th+=c*(1+SPC)/max(r,c);idx++;}}\n}"
+ }
+}
