@@ -1,0 +1,325 @@
+{
+ "format": "imdecom-style",
+ "formatVersion": 2,
+ "app": "ImDeKom",
+ "appVersion": "21.2026",
+ "style": {
+  "id": "im_neurografik_alpha",
+  "name": "Neurografik Alpha",
+  "engine": "code",
+  "version": 6,
+  "description": "Neurographic line drawing for the pen plotter, built from the published steps of the method: free lines that never repeat themselves and run from edge to edge, every intersection rounded and inked solid, lines taken into the background, colour that unites neighbouring cells (white counts as a colour), a few bold field lines across the sheet and one fixation figure. Strict method (0/1) keeps to the published rules: curved lines only, rounded outer corners, full rounding everywhere, no isolated figure, side branches run to the edge, each colour spans at least two neighbouring cells, half of the field lines reinforce lines already drawn. Seventeen compositions, among them shards and tilted grid (straight lines), lines and circles (no scribble: circles where lines meet) and timeline (one winding line across the sheet with events on it): neurolines, catharsis scribble, free forms, circle-triangle-square, blocks, neurotree, neuromandala, waves, burst, compose (two of them on one sheet), nested forms, spiral, big figure. Lines swell and thin along their length; dendrites branch off and end in beads; some small cells are inked solid. Straight-edged forms (bars, trapezoids, straight polygons, crosses, T, U, steps and Z shapes, shards, chevrons) sit beside the curved ones. Forms are uneven: blobs, bowed quadrilaterals, irregular polygons, L shapes, pebble squares, hand-drawn circles, in very different sizes; lines can be angular, with straight runs and sharp turns that the rounding softens. Rounding shrinks where lines crowd. Fills: hatch, edge shading, echo rings, crosshatch, wavy lines, stipple, rays from the cell centre, contour map. White paper; layer 1 is the outline pen, layer 2 the field-line pen, colour on the remaining layers (1 to 8 pens).",
+  "palette": [
+   {
+    "hex": "#151515",
+    "name": "black"
+   },
+   {
+    "hex": "#b8860b",
+    "name": "gold"
+   },
+   {
+    "hex": "#e2574c",
+    "name": "red"
+   },
+   {
+    "hex": "#3f9ed8",
+    "name": "blue"
+   },
+   {
+    "hex": "#f2a33a",
+    "name": "orange"
+   },
+   {
+    "hex": "#57b26b",
+    "name": "green"
+   },
+   {
+    "hex": "#8e5bc0",
+    "name": "violet"
+   },
+   {
+    "hex": "#e06aa5",
+    "name": "pink"
+   }
+  ],
+  "pens": 5,
+  "background": "#ffffff",
+  "penWidth": 0.35,
+  "paramDefs": [
+   {
+    "k": "mode",
+    "l": "Mode (0 random, 1 neurolines, 2 catharsis scribble, 3 free forms, 4 circle-triangle-square, 5 blocks, 6 neurotree, 7 neuromandala, 8 waves, 9 burst, 10 compose two, 11 nested forms, 12 spiral, 13 big figure, 14 shards, 15 tilted grid, 16 lines and circles, 17 timeline)",
+    "min": 0,
+    "max": 17,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "strict",
+    "l": "Strict method (0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "fast",
+    "l": "Fast draft: coarser rounding grid (0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "scheme",
+    "l": "Colour scheme (0 random, 1 pencil box, 2 ocean, 3 autumn, 4 violet, 5 graphite, 6 blue ink)",
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "lines",
+    "l": "Line density",
+    "min": 0.4,
+    "max": 2,
+    "step": 0.05,
+    "d": 1
+   },
+   {
+    "k": "curl",
+    "l": "Line unpredictability",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.55
+   },
+   {
+    "k": "angular",
+    "l": "Angular lines and squarish forms",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.5
+   },
+   {
+    "k": "free",
+    "l": "Free, uneven forms",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.75
+   },
+   {
+    "k": "straight",
+    "l": "Straight-edged forms",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.6
+   },
+   {
+    "k": "detail",
+    "l": "Small forms on the lines",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.4
+   },
+   {
+    "k": "dendrite",
+    "l": "Dendrites with beads",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.4
+   },
+   {
+    "k": "wvar",
+    "l": "Line weight variation",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.5
+   },
+   {
+    "k": "black",
+    "l": "Solid black cells",
+    "min": 0,
+    "max": 0.4,
+    "step": 0.02,
+    "d": 0.1
+   },
+   {
+    "k": "round",
+    "l": "Rounding radius (mm)",
+    "min": 1,
+    "max": 10,
+    "step": 0.1,
+    "d": 4
+   },
+   {
+    "k": "weight",
+    "l": "Line weight (mm)",
+    "min": 0.2,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.3
+   },
+   {
+    "k": "field",
+    "l": "Field lines",
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "d": 3
+   },
+   {
+    "k": "fieldw",
+    "l": "Field line weight (mm)",
+    "min": 0.4,
+    "max": 1.6,
+    "step": 0.1,
+    "d": 0.8
+   },
+   {
+    "k": "fix",
+    "l": "Fixation figure (0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "d": 1
+   },
+   {
+    "k": "colour",
+    "l": "Coloured area",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.6
+   },
+   {
+    "k": "blend",
+    "l": "Colour unification",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "d": 0.6
+   },
+   {
+    "k": "fill",
+    "l": "Fill (0 random, 1 hatch, 2 edge shading, 3 echo rings, 4 crosshatch, 5 wavy lines, 6 stipple, 7 rays, 8 contour map)",
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "d": 0
+   },
+   {
+    "k": "hatch",
+    "l": "Colour line spacing (mm)",
+    "min": 0.5,
+    "max": 2.5,
+    "step": 0.05,
+    "d": 1
+   },
+   {
+    "k": "frame",
+    "l": "Frame (0/1)",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "d": 1
+   },
+   {
+    "k": "margin",
+    "l": "Margin (mm)",
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "d": 12
+   }
+  ],
+  "params": {
+   "mode": 0,
+   "strict": 0,
+   "fast": 0,
+   "scheme": 0,
+   "lines": 1,
+   "curl": 0.55,
+   "angular": 0.5,
+   "free": 0.75,
+   "straight": 0.6,
+   "detail": 0.4,
+   "dendrite": 0.4,
+   "wvar": 0.5,
+   "black": 0.1,
+   "round": 4,
+   "weight": 0.3,
+   "field": 3,
+   "fieldw": 0.8,
+   "fix": 1,
+   "colour": 0.6,
+   "blend": 0.6,
+   "fill": 0,
+   "hatch": 1,
+   "frame": 1,
+   "margin": 12
+  },
+  "ranges": {
+   "lines": [
+    0.7,
+    1.4
+   ],
+   "curl": [
+    0.35,
+    0.8
+   ],
+   "angular": [
+    0.2,
+    0.85
+   ],
+   "free": [
+    0.55,
+    1
+   ],
+   "straight": [
+    0.35,
+    0.9
+   ],
+   "detail": [
+    0.15,
+    0.7
+   ],
+   "dendrite": [
+    0.15,
+    0.75
+   ],
+   "wvar": [
+    0.25,
+    0.85
+   ],
+   "black": [
+    0.04,
+    0.18
+   ],
+   "round": [
+    3,
+    5
+   ],
+   "field": [
+    2,
+    4
+   ],
+   "colour": [
+    0.4,
+    0.85
+   ],
+   "blend": [
+    0.4,
+    0.8
+   ]
+  },
+  "code": "function generate(ctx){\nvar W=ctx.W,H=ctx.H,P=ctx.p||{},NL=Math.max(1,ctx.nL||1);\nfunction gv(k,d){var v=P[k];return (v===undefined||v===null||v===''||isNaN(+v))?d:+v;}\nvar SEED=Math.floor(ctx.rng.next()*4294967295)>>>0,RS=SEED;\nfunction rnd(){RS|=0;RS=RS+0x6D2B79F5|0;var t=Math.imul(RS^RS>>>15,1|RS);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;}\nfunction U(a,b){return a+(b-a)*rnd();}function I(a,b){return Math.floor(U(a,b+1-1e-9));}function ch(p){return rnd()<p;}\nfunction pick(a){return a[Math.floor(rnd()*a.length)];}\nvar PI=Math.PI,TAU=2*PI,cos=Math.cos,sin=Math.sin,abs=Math.abs,sqrt=Math.sqrt,floor=Math.floor,min=Math.min,max=Math.max,round=Math.round,hyp=Math.hypot;\nfunction hsh(x,y){var h=Math.sin(x*127.1+y*311.7+(SEED%1000)*0.731)*43758.5453;return h-Math.floor(h);}\nfunction vn(x,y){var xi=floor(x),yi=floor(y),xf=x-xi,yf=y-yi;var u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);var a=hsh(xi,yi),b=hsh(xi+1,yi),c=hsh(xi,yi+1),d=hsh(xi+1,yi+1);return (a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v)*2-1;}\nfunction wrap(a){while(a>PI)a-=TAU;while(a<-PI)a+=TAU;return a;}\n// ---------- parameters\nvar MODE=round(gv('mode',0)),SCH=round(gv('scheme',0)),LN=gv('lines',1),CURL=gv('curl',0.55),R0=gv('round',4),LW=gv('weight',0.3),\n NF=round(gv('field',3)),FW=gv('fieldw',0.8),FIX=gv('fix',1),COL=gv('colour',0.6),BLEND=gv('blend',0.6),FILL=round(gv('fill',0)),\n HS=gv('hatch',1.0),FR=gv('frame',1),MG=gv('margin',12),ANG=gv('angular',0.5),FREE=gv('free',0.75),DET=gv('detail',0.4),DEND=gv('dendrite',0.4),WVAR=gv('wvar',0.5),BLK=gv('black',0.1),STR=gv('straight',0.6),STRICT=gv('strict',0)>0;\nif(STRICT){ANG=0;STR=0;BLK=0;if(FILL===5)FILL=1;}\nMG=min(MG,min(W,H)*0.3);\nvar X0=MG,Y0=MG,X1=W-MG,Y1=H-MG,BW=X1-X0,BH=Y1-Y0,CX=W/2,CY=H/2,MIN=min(BW,BH),DG=sqrt(BW*BW+BH*BH);\nvar SC=Math.pow(BW*BH/108000,0.35);\n// ---------- inks: [outline, field lines, 6 fill colours]\nvar SCHEMES=[\n ['#151515','#b8860b','#e2574c','#3f9ed8','#f2a33a','#57b26b','#8e5bc0','#e06aa5'],\n ['#14213d','#e76f51','#1d9bb2','#4059ad','#56b6a6','#7fb3d5','#2a6f97','#89c2a0'],\n ['#2b1d14','#7a1f1f','#d9822b','#8a9a3b','#c44536','#e3b23c','#6b4c7a','#a8623a'],\n ['#1a1423','#d4a017','#7b4fc9','#2bb5a8','#c2307e','#3d7fd9','#9a6fd6','#e0708f'],\n ['#1a1a1a','#4a4a4a','#6e7884','#a49b8f','#8a8a8a','#56606b','#9aa1a8','#7f7f86'],\n ['#1b2a5a','#c0392b','#2e86de','#f0a030','#48a9a6','#e34b6c','#6c7fd8','#3aa36a']];\nvar SS=SCHEMES[(SCH>=1&&SCH<=SCHEMES.length)?SCH-1:floor(rnd()*SCHEMES.length)];\nif(ctx.setInks)ctx.setInks(SS.slice(0,NL),'#ffffff');\nvar LF=NL>=2?1:0,FL=[];if(NL===1)FL=[0];else if(NL===2)FL=[1];else for(var q_=2;q_<NL;q_++)FL.push(q_);\n// ---------- output\nfunction rdp(pts,eps){if(pts.length<3)return pts;var keep=new Uint8Array(pts.length);keep[0]=keep[pts.length-1]=1;var st=[[0,pts.length-1]];while(st.length){var s=st.pop(),a=s[0],b=s[1];var ax=pts[a][0],ay=pts[a][1],dx=pts[b][0]-ax,dy=pts[b][1]-ay,ll=sqrt(dx*dx+dy*dy),md=-1,mi=-1;for(var i=a+1;i<b;i++){var d=ll<1e-6?hyp(pts[i][0]-ax,pts[i][1]-ay):abs((pts[i][0]-ax)*dy-(pts[i][1]-ay)*dx)/ll;if(d>md){md=d;mi=i;}}if(md>eps){keep[mi]=1;st.push([a,mi]);st.push([mi,b]);}}var o=[];for(var i=0;i<pts.length;i++)if(keep[i])o.push(pts[i]);return o;}\nfunction out(lay,run){if(run.length<2)return;ctx.add(lay,rdp(run,0.03));}\nfunction inA(x,y){return x>=X0-1e-6&&x<=X1+1e-6&&y>=Y0-1e-6&&y<=Y1+1e-6;}\nfunction clipSeg(p,q){var t=1,dx=q[0]-p[0],dy=q[1]-p[1];if(q[0]<X0)t=min(t,(X0-p[0])/dx);if(q[0]>X1)t=min(t,(X1-p[0])/dx);if(q[1]<Y0)t=min(t,(Y0-p[1])/dy);if(q[1]>Y1)t=min(t,(Y1-p[1])/dy);t=max(0,t);return [min(X1,max(X0,p[0]+dx*t)),min(Y1,max(Y0,p[1]+dy*t))];}\nfunction emit(lay,pts,keep){var run=[];for(var i=0;i<pts.length;i++){var p=pts[i],ok=inA(p[0],p[1])&&(!keep||keep(p[0],p[1]));\n  if(ok){if(!run.length&&i>0&&!keep&&inA(p[0],p[1]))run.push(clipSeg(p,pts[i-1]));run.push(p);}\n  else{if(run.length){if(!keep)run.push(clipSeg(run[run.length-1],p));out(lay,run);}run=[];}}\n out(lay,run);}\nfunction plen(p){var l=0;for(var i=1;i<p.length;i++)l+=hyp(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return l;}\n// ---------- the neurographic line: never repeats itself, turns where it is not expected, runs edge to edge\nfunction walk(x,y,h,tx,ty,o){o=o||{};var curl=o.curl===undefined?CURL:o.curl,hit=!!o.hit,pts=[[x,y]],len=0,k=0,kt=0,kl=0,ang=STRICT?false:(o.ang===undefined?ch(ANG*0.75):!!o.ang),tn=true;\n var d0=hyp(tx-x,ty-y),maxLen=max(50,d0*(1.35+2.4*curl)),minLen=d0*0.5;\n for(var it=0;it<5000;it++){\n  if(kl<=0){if(ang){tn=!tn;if(tn){var L_=U(3,8);kt=(ch(0.5)?1:-1)*U(0.9,1.9)/L_;kl=L_;}else{kt=U(-0.004,0.004);kl=U(10,55);}}else{var r=rnd(),m=r<0.42?U(0,0.012):r<0.84?U(0.015,0.05):U(0.06,0.15);kt=(ch(0.5)?1:-1)*m*(0.2+1.6*curl);kl=r<0.84?U(8,46):U(5,18);if(ch(0.12))kt=0;}}\n  k+=(kt-k)*(ang?0.6:0.22);kl-=1;\n  var dt=hyp(tx-x,ty-y),df=wrap(Math.atan2(ty-y,tx-x)-h),pr=len/maxLen;\n  var g=0.006+0.1*pr*pr*pr+(dt<26?0.14*(1-dt/26):0);if(pr>1)g=0.35;\n  h+=k+((ang&&!hit&&!tn&&pr<0.8)?0:df*min(0.5,g));\n  var bd=min(x-X0,X1-x,y-Y0,Y1-y);\n  if(bd<10&&(hit||len<minLen)&&dt>12)h+=wrap(Math.atan2(CY-y,CX-x)-h)*0.2*(1-max(0,bd)/10);\n  var nx=x+cos(h),ny=y+sin(h);len+=1;\n  if(hit&&hyp(tx-nx,ty-ny)<1.3){pts.push([tx,ty]);break;}\n  if(!inA(nx,ny)){pts.push(clipSeg([x,y],[nx,ny]));break;}\n  x=nx;y=ny;pts.push([x,y]);}\n return pts;}\nfunction edgePt(side){side=side===undefined?I(0,3):side;var t=U(0.05,0.95);\n if(side===0)return {x:X0+BW*t,y:Y0,h:PI/2,s:0};if(side===1)return {x:X1,y:Y0+BH*t,h:PI,s:1};\n if(side===2)return {x:X0+BW*t,y:Y1,h:-PI/2,s:2};return {x:X0,y:Y0+BH*t,h:0,s:3};}\nfunction perim(t){t=((t%1)+1)%1;var d=t*2*(BW+BH);if(d<BW)return {x:X0+d,y:Y0,h:PI/2,s:0};d-=BW;if(d<BH)return {x:X1,y:Y0+d,h:PI,s:1};d-=BH;if(d<BW)return {x:X1-d,y:Y1,h:-PI/2,s:2};d-=BW;return {x:X0,y:Y1-d,h:0,s:3};}\nvar GT=U(0,1);function crossLine(o){GT+=0.6180339;var a=perim(GT+U(-0.03,0.03)),b,n=0;do{b=perim(GT+U(0.28,0.72));}while(b.s===a.s&&++n<20);return walk(a.x,a.y,a.h+U(-0.7,0.7),b.x,b.y,o);}\nfunction edgeAt(x,y,a){var e=null,bs=9;for(var k=0;k<40;k++){var c=edgePt(),sc=abs(wrap(Math.atan2(c.y-y,c.x-x)-a));if(sc<bs){bs=sc;e=c;}}return e;}\nfunction edgeToward(x,y,h,flt){var best=null,bs=1e9;for(var i=0;i<14;i++){var e=edgePt();if(flt&&!flt(e))continue;var s=abs(wrap(Math.atan2(e.y-y,e.x-x)-h))+hyp(e.x-x,e.y-y)/DG*0.4;if(s<bs){bs=s;best=e;}}return best||edgePt();}\nfunction toEdge(x,y,h,o,flt){var e=edgeToward(x,y,h,flt);return walk(x,y,h,e.x,e.y,o);}\n// ---------- drawing model\nvar LINES=[],SHAPES=[],FORCE=[];\nvar LNI=0;function addLine(p,w,t){if(p&&p.length>1){var l={p:p,w:w===undefined?LW/2:w,t:t||0};if(w===undefined&&WVAR>0){var wv=new Float32Array(p.length),o=U(0,99),mx=l.w;LNI++;for(var i=0;i<p.length;i++){wv[i]=l.w*(1+WVAR*2.6*max(0,vn(i*0.03+o,LNI*7.31)-0.1));if(wv[i]>mx)mx=wv[i];}l.wv=wv;l.wm=mx;}LINES.push(l);}return p;}\nfunction circlePts(cx,cy,r,wob){var n=max(24,Math.ceil(TAU*r)),o=[],p1=U(0,TAU),p2=U(0,TAU);wob=wob===undefined?1:wob;for(var i=0;i<=n;i++){var a=i/n*TAU,rr=r*(1+wob*(0.025*sin(a*2+p1)+0.015*sin(a*3+p2)));o.push([cx+rr*cos(a),cy+rr*sin(a)]);}o[n]=o[0].slice();return o;}\nfunction polyPts(cx,cy,r,n,rot){var V=[],o=[];for(var i=0;i<n;i++){var a=rot+i/n*TAU+U(-0.12,0.12),rr=r*U(0.92,1.08);V.push([cx+rr*cos(a),cy+rr*sin(a)]);}\n for(var i=0;i<n;i++){var a=V[i],b=V[(i+1)%n],l=hyp(b[0]-a[0],b[1]-a[1]),m=max(2,Math.ceil(l));for(var k=0;k<m;k++)o.push([a[0]+(b[0]-a[0])*k/m,a[1]+(b[1]-a[1])*k/m]);}o.push(o[0].slice());return o;}\nfunction bow(V,bulge){var o=[],n=V.length;for(var i=0;i<n;i++){var a=V[i],b=V[(i+1)%n],l=hyp(b[0]-a[0],b[1]-a[1])||1,bo=U(-bulge,bulge)*l,mx=(a[0]+b[0])/2-(b[1]-a[1])/l*bo,my=(a[1]+b[1])/2+(b[0]-a[0])/l*bo,m=max(2,Math.ceil(l));for(var k=0;k<m;k++){var t=k/m,u=1-t;o.push([u*u*a[0]+2*u*t*mx+t*t*b[0],u*u*a[1]+2*u*t*my+t*t*b[1]]);}}o.push(o[0].slice());return o;}\nfunction freePts(cx,cy,r,kind){var rot=U(0,TAU),asp=U(0.42,1),c=cos(rot),s=sin(rot),V=[],i,a,rr,o=[];\n function P(x,y){return [cx+(x*c-y*asp*s)*r,cy+(x*s+y*asp*c)*r];}\n if(kind===3){var n=max(28,Math.ceil(TAU*r)),h=[];for(i=0;i<4;i++)h.push([U(0.06,0.3)/(i+1),U(0,TAU)]);for(i=0;i<n;i++){a=i/n*TAU;rr=1;for(var q=0;q<4;q++)rr+=h[q][0]*sin(a*(q+2)+h[q][1]);o.push(P(rr*cos(a),rr*sin(a)));}o.push(o[0].slice());return o;}\n if(kind===4){for(i=0;i<4;i++){a=PI/4+i*PI/2+U(-0.3,0.3);rr=U(0.8,1.35);V.push(P(rr*cos(a),rr*sin(a)));}return bow(V,0.08);}\n if(kind===5){var m=I(5,7);for(i=0;i<m;i++){a=i/m*TAU+U(-0.3,0.3);rr=U(0.6,1.3);V.push(P(rr*cos(a),rr*sin(a)));}return bow(V,0.05);}\n if(kind===6){var nx=U(-0.25,0.35),ny=U(-0.25,0.35),j=function(){return U(-0.12,0.12);};V=[[-1+j(),-1+j()],[1+j(),-1+j()],[1+j(),ny+j()],[nx+j(),ny+j()],[nx+j(),1+j()],[-1+j(),1+j()]].map(function(p){return P(p[0],p[1]);});return bow(V,0.04);}\n if(kind>=8){var J=function(v){return v+U(-0.05,0.05);},T;\n  if(kind===8){asp=U(0.22,0.85);T=[[-1,-1],[1,-1],[1,1],[-1,1]];}\n  else if(kind===9){T=[];for(i=0;i<4;i++){a=PI/4+i*PI/2+U(-0.35,0.35);rr=U(0.75,1.35);T.push([rr*cos(a),rr*sin(a)]);}}\n  else if(kind===10){T=[];var m2=I(5,8);for(i=0;i<m2;i++){a=i/m2*TAU+U(-0.3,0.3);rr=U(0.5,1.3);T.push([rr*cos(a),rr*sin(a)]);}}\n  else if(kind===11){asp=U(0.6,1);var A=U(0.25,0.45),B=U(-0.5,-0.1);T=pick([[[-A,-1],[A,-1],[A,-A],[1,-A],[1,A],[A,A],[A,1],[-A,1],[-A,A],[-1,A],[-1,-A],[-A,-A]],[[-1,-1],[1,-1],[1,B],[A,B],[A,1],[-A,1],[-A,B],[-1,B]],[[-1,-1],[-A,-1],[-A,B+0.5],[A,B+0.5],[A,-1],[1,-1],[1,1],[-1,1]],[[-1,1],[-1,0.33],[-0.33,0.33],[-0.33,-0.33],[0.33,-0.33],[0.33,-1],[1,-1],[1,1]],[[-1,-1],[0.3,-1],[0.3,0.2],[1,0.2],[1,1],[-0.3,1],[-0.3,-0.2],[-1,-0.2]]]);}\n  else if(kind===12){asp=1;T=[[1.35,U(-0.1,0.1)],[-0.7,U(0.25,0.6)],[-0.7,-U(0.25,0.6)]];}\n  else{T=[[-1,-0.2],[0,-1],[1,-0.2],[1,0.5],[0,-0.3],[-1,0.5]];}\n  return bow(T.map(function(p){return P(J(p[0]),J(p[1]));}),0);}\n var e=U(2.6,5),n2=max(28,Math.ceil(TAU*r*1.2)),p1=U(0,TAU);for(i=0;i<n2;i++){a=i/n2*TAU;var ca=cos(a),sa=sin(a);rr=Math.pow(Math.pow(abs(ca),e)+Math.pow(abs(sa),e),-1/e)*(1+0.06*sin(a*3+p1));o.push(P(rr*ca,rr*sa));}o.push(o[0].slice());return o;}\nfunction smoothClosed(p,n){var m=p.length-1,a=p.slice(0,m);for(var k=0;k<n;k++){var o=[];for(var i=0;i<m;i++){var u=a[(i+m-1)%m],v=a[i],w=a[(i+1)%m];o.push([(u[0]+2*v[0]+w[0])*0.25,(u[1]+2*v[1]+w[1])*0.25]);}a=o;}a.push(a[0].slice());return a;}\nfunction smoothOpen(p,n){for(var k=0;k<n;k++){var o=[p[0]];for(var i=1;i<p.length-1;i++)o.push([(p[i-1][0]+2*p[i][0]+p[i+1][0])*0.25,(p[i-1][1]+2*p[i][1]+p[i+1][1])*0.25]);o.push(p[p.length-1]);p=o;}return p;}\nfunction fkSt(){return pick([8,8,9,9,10,10,11,11,12,13]);}\nfunction fk(){if(rnd()<STR)return fkSt();if(rnd()>FREE)return pick([0,0,1,2]);return rnd()<ANG*0.9+0.1?pick([4,4,6,7,5]):pick([3,3,5,7]);}\nfunction fkSq(){return rnd()<STR?pick([8,8,9,11,11,10]):rnd()>FREE?2:pick([4,4,4,6,7]);}\nfunction addShape(kind,cx,cy,r,wob,soft){var p=kind===0?circlePts(cx,cy,r,wob===undefined?U(0.8,2.6):wob):kind===1?polyPts(cx,cy,r*1.15,3,U(0,TAU)):kind===2?polyPts(cx,cy,r*1.1,4,U(0,TAU)):freePts(cx,cy,r,kind);\n if(STRICT&&kind!==0&&kind!==3&&kind!==7)p=smoothClosed(p,max(3,round(R0*2)));\n for(var i=0;i<p.length;i++)if(p[i][0]<X0+2||p[i][0]>X1-2||p[i][1]<Y0+2||p[i][1]>Y1-2)return null;\n var s={k:kind,x:cx,y:cy,r:kind>=3?r*1.15:r,p:p};if(!soft)SHAPES.push(s);addLine(p);return s;}\nfunction placeShapes(n,kinds,rmin,rmax,region,ovp,pw){var tries=0,made=[];while(made.length<n&&tries<600){tries++;var r=MIN*(rmin+(rmax-rmin)*Math.pow(rnd(),pw||1.7)),x,y;\n  if(region){var q=region(r);x=q[0];y=q[1];}else{x=U(X0+r+5,X1-r-5);y=U(Y0+r+5,Y1-r-5);}\n  if(x<X0+r+3||x>X1-r-3||y<Y0+r+3||y>Y1-r-3)continue;var ok=true,ov=ch(ovp===undefined?0.2:ovp);\n  for(var i=0;i<SHAPES.length;i++){var s=SHAPES[i],d=hyp(s.x-x,s.y-y);if(ov?(d<max(s.r,r)*0.75||(d>abs(s.r-r)*0.6&&d<(s.r+r)*0.55)):d<s.r+r+5){ok=false;break;}}\n  if(ok){var sh=addShape(typeof kinds==='function'?kinds():pick(kinds),x,y,r);if(sh)made.push(sh);}}return made;}\nfunction shapeRay(s,o,flt){var i=I(0,s.p.length-2),p=s.p[i],h=Math.atan2(p[1]-s.y,p[0]-s.x)+U(-0.45,0.45);\n if(o&&o.to){var t=o.to,best=null,bd=1e9;for(var k=0;k<8;k++){var q=t.p[I(0,t.p.length-2)],d=hyp(q[0]-p[0],q[1]-p[1]);if(d<bd){bd=d;best=q;}}return walk(p[0]+cos(h),p[1]+sin(h),h,best[0],best[1],{hit:true,curl:o.curl,ang:o.ang});}\n return toEdge(p[0],p[1],h,o,flt);}\n// ---------- compositions\nfunction mLines(){var n=max(5,round(U(11,16)*LN*SC));for(var i=0;i<n;i++)addLine(crossLine());}\nfunction mCatharsis(){var cx=X0+BW*U(0.3,0.7),cy=Y0+BH*U(0.32,0.68),rad=MIN*U(0.27,0.4),n=I(8,14),a=U(0,TAU),V=[];\n for(var i=0;i<n;i++){var rr=rad*U(0.3,1);V.push([min(X1-8,max(X0+8,cx+rr*cos(a)*1.25)),min(Y1-8,max(Y0+8,cy+rr*sin(a)))]);a+=PI+U(-1.0,1.0);}\n var sc=[];for(var i=0;i<n-1;i++){var A=V[i],B=V[i+1],l=hyp(B[0]-A[0],B[1]-A[1]),bo=U(-0.14,0.14)*l,mx=(A[0]+B[0])/2-(B[1]-A[1])/l*bo,my=(A[1]+B[1])/2+(B[0]-A[0])/l*bo,m=max(3,Math.ceil(l));\n  for(var k=0;k<m;k++){var t=k/m,u=1-t;sc.push([u*u*A[0]+2*u*t*mx+t*t*B[0],u*u*A[1]+2*u*t*my+t*t*B[1]]);}}sc.push(V[n-1]);if(STRICT)sc=smoothOpen(sc,4);\n var e1=toEdge(V[0][0],V[0][1],Math.atan2(V[0][1]-V[1][1],V[0][0]-V[1][0])+U(-0.4,0.4)),e2=toEdge(V[n-1][0],V[n-1][1],Math.atan2(V[n-1][1]-V[n-2][1],V[n-1][0]-V[n-2][0])+U(-0.4,0.4));\n addLine(e1.reverse().concat(sc.slice(1),e2.slice(1)));\n var nb=max(3,round(U(6,9)*LN*SC));for(var i=0;i<nb;i++)addLine(crossLine());\n var nc=I(1,3);for(var i=0;i<nc;i++){var v=V[I(1,n-2)],r=MIN*U(0.045,0.09);addShape(0,min(X1-r-3,max(X0+r+3,(v[0]+cx)/2)),min(Y1-r-3,max(Y0+r+3,(v[1]+cy)/2)),r);}}\nfunction mShapes(kinds,q){q=q||{};var n=max(3,round((q.n||U(4,8))*sqrt(LN)*SC)),S=placeShapes(n,kinds,q.rmin||0.045,q.rmax||0.17,q.region,q.ovp,q.pw);\n S.forEach(function(s){s.con=true;var m=S.length>9?I(1,2):S.length>6?I(1,3):I(2,4);for(var i=0;i<m;i++){var t=null;if(S.length>1&&ch(q.to===undefined?0.4:q.to)){var bd_=1e9;for(var k=0;k<3;k++){var c_=pick(S);if(c_===s)continue;var d_=hyp(c_.x-s.x,c_.y-s.y);if(d_<bd_){bd_=d_;t=c_;}}}addLine(shapeRay(s,t?{to:t,ang:q.ang}:{ang:q.ang}));}});\n var nb=max(2,round(U(3,6)*LN*SC));for(var i=0;i<nb;i++)addLine(crossLine({ang:q.ang}));}\nfunction mBlocks(){var nc=I(2,3),C=[];for(var i=0;i<nc;i++)C.push([X0+BW*U(0.2,0.8),Y0+BH*U(0.2,0.8),MIN*U(0.18,0.32)]);\n mShapes(fkSq,{n:U(10,17),rmin:0.03,rmax:0.14,ovp:0.08,pw:1.5,to:0.1,ang:ch(0.8)?true:undefined,region:function(r){var c=pick(C),a=U(0,TAU),d=c[2]*sqrt(rnd());return [c[0]+d*cos(a),c[1]+d*sin(a)];}});}\nfunction mTree(){var gy=Y0+BH*U(0.7,0.78),cx=X0+BW*U(0.42,0.58),tw=MIN*U(0.1,0.14),ty=Y0+BH*U(0.42,0.5),TWd=max(LW/2,0.45);\n var up=function(e){return e.s===0||((e.s===1||e.s===3)&&e.y<ty-BH*0.04);},dn=function(e){return e.s===2||((e.s===1||e.s===3)&&e.y>gy+8);};\n var BG=[];\n [-1,1].forEach(function(sd){var bx=cx+sd*tw/2,tx=cx+sd*tw*U(0.3,0.42);\n  addLine(walk(bx+sd*2,gy,sd>0?0:PI,sd>0?X1:X0,gy+U(-8,8),{curl:0.12,ang:false}));\n  var tr=walk(bx,gy,-PI/2,tx,ty,{hit:true,curl:0.08,ang:false}),root=toEdge(bx,gy,PI/2+sd*U(0.5,0.95),{curl:CURL*0.7,ang:false},dn),br=toEdge(tx,ty,-PI/2+sd*U(0.75,1.15),{curl:CURL*0.45,ang:false},up);\n  BG.push(br);addLine(root.reverse().concat(tr.slice(1),br.slice(1)),TWd);\n  var nb=I(2,3);for(var i=0;i<nb;i++){var b=toEdge(tx,ty,-PI/2+sd*(0.55-(i+U(0,0.5))*0.42),{curl:CURL*0.5,ang:false},up);BG.push(b);addLine(b,max(LW/2,0.3));}\n  var nr=I(1,2);for(var i=0;i<nr;i++)addLine(toEdge(bx,gy,PI/2+sd*(0.3-(i+U(0,0.6))*0.45),{curl:CURL*0.8,ang:false},dn),max(LW/2,0.3));});\n var nf=round(U(5,9)*sqrt(LN)),FK=[];for(var i=0;i<nf;i++){var b=pick(i<BG.length?[BG[i]]:BG.concat(FK));if(b.length<28)continue;var ix=I(floor(b.length*0.25),floor(b.length*0.7)),p=b[ix],p0=b[ix-2],f=toEdge(p[0],p[1],Math.atan2(p[1]-p0[1],p[0]-p0[0])+(ch(0.5)?1:-1)*U(0.4,0.95),{curl:CURL*0.6,ang:false},up);FK.push(f);addLine(f);}\n if(STRICT){var nfz=I(6,11),AB=BG.concat(FK);for(var i=0;i<nfz&&AB.length;i++){var b=pick(AB),p=b[I(floor(b.length*0.3),max(floor(b.length*0.3),b.length-6))],fs=addShape(0,p[0],p[1],MIN*U(0.02,0.045));if(fs)fs.con=true;}}\n else placeShapes(I(6,12),function(){return rnd()<FREE?pick([0,3,7]):0;},0.02,0.05,function(r){return [cx+U(-0.44,0.44)*BW,U(Y0+r+4,ty-BH*0.02)];},0.05);\n FORCE.push([cx,(gy+ty)/2,4]);}\nfunction mMandala(){var Rm=MIN*U(0.4,0.47),n=pick([3,4,5,6,6,8]),mir=ch(0.4),Ri=Rm*U(0.12,0.26);\n var so=addShape(0,CX,CY,Rm,0),si=addShape(0,CX,CY,Ri,0);if(ch(0.6))addShape(0,CX,CY,Rm*U(0.5,0.75),0.6);\n var nb=max(1,round(U(1.6,3.2)*sqrt(LN)));\n for(var b=0;b<nb;b++){var a0=U(0,TAU),a1=a0+U(-1.5,1.5),c=walk(CX+Ri*cos(a0),CY+Ri*sin(a0),a0+U(-0.6,0.6),CX+Rm*cos(a1),CY+Rm*sin(a1),{hit:true}),cl=[];\n  for(var i=0;i<c.length;i++){var r=hyp(c[i][0]-CX,c[i][1]-CY);if(r>Rm){var pr_=c[i-1],r0=hyp(pr_[0]-CX,pr_[1]-CY),t=(Rm-r0)/(r-r0);cl.push([pr_[0]+(c[i][0]-pr_[0])*t,pr_[1]+(c[i][1]-pr_[1])*t]);break;}cl.push(c[i]);}\n  if(cl.length<4)continue;\n  for(var k=0;k<n;k++)for(var m=0;m<(mir?2:1);m++){if(ch(0.12*FREE))continue;var ro=k*TAU/n+U(-0.16,0.16)*FREE;addLine(cl.map(function(p){var dx=p[0]-CX,dy=p[1]-CY,an=Math.atan2(dy,dx),rr=hyp(dx,dy);if(m)an=2*a0-an;an+=ro;return [CX+rr*cos(an),CY+rr*sin(an)];}));}}\n var no=n*(n<=4?2:1),ao=U(0,TAU);for(var i=0;i<no;i++){var a=ao+i*TAU/no+U(-0.25,0.25),e=edgeAt(CX,CY,a);addLine(walk(CX+Rm*cos(a),CY+Rm*sin(a),a+U(-0.4,0.4),e.x,e.y,{curl:CURL*0.7}));}\n si.con=so.con=true;SHAPES=[si,so];}\nfunction mWaves(){var n=max(4,round(U(7,11)*LN*SC)),o0=U(0,1);for(var i=0;i<n;i++){var t=(i+U(0.15,0.85))/n;addLine(walk(X0,Y0+BH*t,U(-0.5,0.5),X1,Y0+BH*min(0.97,max(0.03,t+U(-0.18,0.18))),{curl:CURL*0.55}));}\n var m=I(2,4);for(var i=0;i<m;i++){var t=(i+U(0.2,0.8))/m;addLine(walk(X0+BW*t,Y0,PI/2+U(-0.4,0.4),X0+BW*min(0.95,max(0.05,t+U(-0.25,0.25))),Y1,{}));}\n placeShapes(I(2,5),fk,0.04,0.15,null,0.3);}\nfunction mBurst(){var r=MIN*U(0.05,0.1),fx=X0+BW*U(0.3,0.7),fy=Y0+BH*U(0.3,0.7),c=addShape(FREE>rnd()?pick([3,7,4]):0,fx,fy,r)||addShape(0,fx,fy,r*0.8,1);c.con=true;\n var n=max(7,round(U(11,17)*sqrt(LN)*SC)),ao=U(0,TAU);for(var i=0;i<n;i++){var a=ao+(i+U(-0.35,0.35))/n*TAU,e=edgeAt(fx,fy,a),p=c.p[floor(((a%TAU+TAU)%TAU)/TAU*(c.p.length-1))];addLine(walk(p[0],p[1],a+U(-0.3,0.3),e.x,e.y,{}));}\n [U(1.9,2.6),U(3.4,4.6)].forEach(function(k){var o_=addShape(FREE>rnd()?pick([3,7,5]):0,fx+U(-0.3,0.3)*r,fy+U(-0.3,0.3)*r,r*k);if(o_)o_.con=true;});\n placeShapes(I(2,5),fk,0.03,0.09,null,0.3);}\nfunction mNested(){var S=placeShapes(max(2,round(U(3,5)*SC)),fk,0.13,0.25,null,0.15,1);\n function nest(s,d){var m=I(1,3);for(var i=0;i<m;i++){var r=s.r*U(0.28,0.52),a=U(0,TAU),o=s.r*U(0,0.36),c=addShape(fk(),s.x+o*cos(a),s.y+o*sin(a),r);if(c&&d>0&&r>7)nest(c,d-1);}}\n S.forEach(function(s){nest(s,2);});\n S.forEach(function(s){s.con=true;var m=I(2,3);for(var i=0;i<m;i++){var t=S.length>1&&ch(0.4)?pick(S):null;if(t===s)t=null;addLine(shapeRay(s,t?{to:t}:{}));}});\n var nb=max(2,round(U(3,5)*LN*SC));for(var i=0;i<nb;i++)addLine(crossLine());}\nfunction mSpiral(){var fx=X0+BW*U(0.35,0.65),fy=Y0+BH*U(0.35,0.65),pp=MIN*U(0.07,0.12),a=pp/TAU,dir=ch(0.5)?1:-1,o1=U(0,9),run=[],th0=U(0,TAU),last=null;\n var c=addShape(0,fx,fy,a*2.3,0.3);if(c)c.con=true;\n for(var th=2.3;a*th<DG;th+=1/max(3,a*th)){var r=a*th*(1+0.07*vn(th*0.35+o1,3.3)*min(1,(th-2.3)*0.5)),x=fx+r*cos(th0+dir*th),y=fy+r*sin(th0+dir*th);\n  if(x>X0&&x<X1&&y>Y0&&y<Y1){if(!run.length&&last)run.push(clipSeg([x,y],last));run.push([x,y]);}else if(run.length){run.push(clipSeg(run[run.length-1],[x,y]));addLine(run);run=[];}last=[x,y];}\n if(run.length>1)addLine(run);\n var n=max(4,round(U(5,9)*sqrt(LN))),ao=U(0,TAU);for(var i=0;i<n;i++){var an=ao+(i+U(-0.3,0.3))/n*TAU,e=edgeAt(fx,fy,an);addLine(walk(fx+a*2.3*cos(an),fy+a*2.3*sin(an),an+U(-0.3,0.3),e.x,e.y,{}));}\n placeShapes(I(2,4),fk,0.03,0.09,null,0.3);}\nfunction mFigure(){var r=MIN*U(0.3,0.38),s=null;for(var t=0;t<12&&!s;t++)s=addShape(rnd()<STR?pick([10,9,11,10,8]):pick([3,3,5,7,4]),CX+U(-0.08,0.08)*BW,CY+U(-0.08,0.08)*BH,r*(1-t*0.04));if(!s)s=addShape(0,CX,CY,MIN*0.3,1);s.con=true;\n var n=s.p.length-1,m=max(5,round(U(8,13)*LN));for(var i=0;i<m;i++){var p=s.p[I(0,n-1)],q=s.p[I(0,n-1)];if(hyp(p[0]-q[0],p[1]-q[1])<s.r*0.5)continue;var h=Math.atan2(s.y-p[1],s.x-p[0])+U(-0.7,0.7);addLine(walk(p[0]+cos(h),p[1]+sin(h),h,q[0],q[1],{hit:true}));}\n var k=I(3,6);for(var i=0;i<k;i++){var a=U(0,TAU),d=s.r*0.55*sqrt(rnd());addShape(fk(),s.x+d*cos(a),s.y+d*sin(a),MIN*U(0.03,0.07));}\n k=I(3,5);for(var i=0;i<k;i++)addLine(shapeRay(s,{}));var nb=STRICT?max(4,round(U(5,8)*LN*SC)):I(1,3);for(var i=0;i<nb;i++)addLine(crossLine());}\nfunction chord(px,py,an){var c=cos(an),s=sin(an),t0=-1e9,t1=1e9;if(abs(c)>1e-6){var a=(X0-px)/c,b=(X1-px)/c;t0=max(t0,min(a,b));t1=min(t1,max(a,b));}if(abs(s)>1e-6){var a2=(Y0-py)/s,b2=(Y1-py)/s;t0=max(t0,min(a2,b2));t1=min(t1,max(a2,b2));}return [[px+c*t0,py+s*t0],[px+c*t1,py+s*t1]];}\nfunction sline(A,B,kinks){var V=[A],l=hyp(B[0]-A[0],B[1]-A[1])||1;for(var i=1;i<=kinks;i++){var t=(i+U(-0.25,0.25))/(kinks+1),o=U(-0.1,0.1)*l;V.push([min(X1-3,max(X0+3,A[0]+(B[0]-A[0])*t-(B[1]-A[1])/l*o)),min(Y1-3,max(Y0+3,A[1]+(B[1]-A[1])*t+(B[0]-A[0])/l*o))]);}V.push(B);var o2=[];for(var i=0;i<V.length-1;i++){var a=V[i],b=V[i+1],m=max(2,Math.ceil(hyp(b[0]-a[0],b[1]-a[1])));for(var k=0;k<m;k++)o2.push([a[0]+(b[0]-a[0])*k/m,a[1]+(b[1]-a[1])*k/m]);}o2.push(B);return o2;}\nfunction mShards(){var n=max(5,round(U(9,14)*LN*SC));for(var i=0;i<n;i++){GT+=0.6180339;var a=perim(GT+U(-0.03,0.03)),b,q=0;do{b=perim(GT+U(0.28,0.72));}while(b.s===a.s&&++q<20);addLine(STRICT?walk(a.x,a.y,a.h+U(-0.5,0.5),b.x,b.y,{curl:CURL*0.5}):sline([a.x,a.y],[b.x,b.y],I(0,2)));}\n placeShapes(max(3,round(U(4,8)*SC)),fkSt,0.04,0.16,null,0.3);}\nfunction mGrid(){var tilt=U(-0.3,0.3),nh=max(3,round(U(4,7)*LN*SC)),nv=max(3,round(U(4,7)*LN*SC));\n for(var i=0;i<nh;i++){var c=chord(CX,Y0+BH*(i+U(0.15,0.85))/nh,tilt+U(-0.07,0.07));addLine(STRICT?walk(c[0][0],c[0][1],Math.atan2(c[1][1]-c[0][1],c[1][0]-c[0][0]),c[1][0],c[1][1],{curl:CURL*0.4}):sline(c[0],c[1],I(0,1)));}\n for(var i=0;i<nv;i++){var c=chord(X0+BW*(i+U(0.15,0.85))/nv,CY,tilt+PI/2+U(-0.07,0.07));addLine(STRICT?walk(c[0][0],c[0][1],Math.atan2(c[1][1]-c[0][1],c[1][0]-c[0][0]),c[1][0],c[1][1],{curl:CURL*0.4}):sline(c[0],c[1],I(0,1)));}\n placeShapes(max(3,round(U(5,10)*SC)),function(){return pick([8,8,9,11,11]);},0.03,0.12,null,0.25);}\nfunction mAVN(){var n=max(5,round(U(7,10)*LN*SC)),L1=LINES.length;for(var i=0;i<n;i++)addLine(crossLine({curl:CURL*0.7,ang:false}));\n var Hh={},X=[];for(var q=L1;q<LINES.length;q++){var p=LINES[q].p;for(var i=0;i<p.length;i++){var k=floor(p[i][0]/2.5)+'_'+floor(p[i][1]/2.5);if(Hh[k]===undefined)Hh[k]=q;else if(Hh[k]!==q&&Hh[k]!==-1){X.push(p[i]);Hh[k]=-1;}}}\n var m=I(4,8),made=0,tr=0;while(made<m&&tr<200&&X.length){tr++;var c=pick(X),r=MIN*U(0.03,0.085),ok=true;for(var i=0;i<SHAPES.length;i++)if(hyp(SHAPES[i].x-c[0],SHAPES[i].y-c[1])<SHAPES[i].r+r+4){ok=false;break;}if(!ok)continue;var s=addShape(0,c[0],c[1],r);if(s){s.con=true;made++;}}}\nfunction mTimeline(){var k=I(4,7),hz=BW>=BH||ch(0.5),TW_=max(LW/2,0.4);\n var P0=hz?[X0,Y0+BH*U(0.3,0.7)]:[X0+BW*U(0.3,0.7),Y1],P1=hz?[X1,Y0+BH*U(0.3,0.7)]:[X0+BW*U(0.3,0.7),Y0],WP=[];\n for(var i=1;i<=k;i++){var t=(i+U(-0.3,0.3))/(k+1),a=(i%2?1:-1)*U(0.15,0.4);WP.push(hz?[X0+BW*t,min(Y1-10,max(Y0+10,CY+BH*a))]:[min(X1-10,max(X0+10,CX+BW*a)),Y1-BH*t]);}\n var cur=P0,h=hz?0:-PI/2,line=[P0];WP.forEach(function(w){var s=walk(cur[0],cur[1],h,w[0],w[1],{hit:true,curl:CURL*0.6,ang:false});line=line.concat(s.slice(1));cur=s[s.length-1];var b=s[max(0,s.length-4)];h=Math.atan2(cur[1]-b[1],cur[0]-b[0]);});\n var e=walk(cur[0],cur[1],h,P1[0],P1[1],{curl:CURL*0.4,ang:false});line=line.concat(e.slice(1));addLine(line,TW_);\n var m=I(4,8),E_=[];for(var i=0;i<m;i++){var ix=floor(line.length*(i+U(0.2,0.8))/m),p=line[ix],s=addShape(i%3===0?fk():0,p[0],p[1],MIN*U(0.025,0.08));if(s){s.con=true;E_.push(s);}}\n E_.forEach(function(s){var r=I(1,2);for(var i=0;i<r;i++)addLine(shapeRay(s,{}));});\n var nb=max(2,round(U(2,4)*LN*SC));for(var i=0;i<nb;i++)addLine(crossLine());}\nfunction mCompose(){var B=[function(){mShapes(fk,{n:U(4,7),rmin:0.035,rmax:0.22,ovp:0.35,pw:2.2});},mBlocks,mWaves,mBurst,mLines,mNested,mSpiral,mShards,mGrid],i=I(0,B.length-1),j;do{j=I(0,B.length-1);}while(j===i);var L_=LN;LN=L_*0.6;B[i]();B[j]();LN=L_;}\nvar mw=[2,1.2,3,0.8,2.2,1.2,0.5,1.3,1.2,2.6,1.6,1,1.6,STRICT?0:2,STRICT?0:1.8,1.5,1.2],mode=MODE;if(mode<1||mode>17){var tw_=0;mw.forEach(function(w){tw_+=w;});var rr_=rnd()*tw_;mode=1;for(var q=0;q<17;q++){rr_-=mw[q];if(rr_<=0){mode=q+1;break;}}}\nif(mode===1)mLines();else if(mode===2)mCatharsis();else if(mode===3)mShapes(fk,{n:U(6,11),rmin:0.035,rmax:0.26,ovp:0.35,pw:2.3});else if(mode===4)mShapes([0,0,1,2]);else if(mode===5)mBlocks();else if(mode===6)mTree();else if(mode===7)mMandala();else if(mode===8)mWaves();else if(mode===9)mBurst();else if(mode===10)mCompose();else if(mode===11)mNested();else if(mode===12)mSpiral();else if(mode===13)mFigure();else if(mode===14)mShards();else if(mode===15)mGrid();else if(mode===16)mAVN();else mTimeline();\n// strict method: no isolated figure, every form is tied into the drawing\nif(STRICT)SHAPES.slice().forEach(function(s){if(!s.con){addLine(shapeRay(s,{}));addLine(shapeRay(s,{}));}});\n// stylisation: small forms threaded on the lines\nvar nd=round(DET*U(9,17)*SC),L0=LINES.length;for(var i=0;i<nd&&L0;i++){var l_=LINES[I(0,L0-1)].p,p=l_[I(0,l_.length-1)];addShape(rnd()<STR?pick([8,9,10,12]):rnd()<FREE?pick([3,4,7,5]):0,p[0],p[1],U(1.6,4.8),undefined,true);}\n// dendrites: short side branches that end in a bead\nfunction sprout(x,y,h,len){var pts=[[x,y]],k=0,kt=0,kl=0;for(var i=0;i<len;i++){if(kl<=0){kt=U(-0.13,0.13);kl=U(4,14);}kl--;k+=(kt-k)*0.3;h+=k;x+=cos(h);y+=sin(h);if(x<X0+6||x>X1-6||y<Y0+6||y>Y1-6)break;pts.push([x,y]);}return pts;}\nif(STRICT){var nde=round(DEND*U(4,8)*SC);for(var i=0;i<nde&&L0;i++){var l_=LINES[I(0,L0-1)].p;if(l_.length<20)continue;var ix=I(3,l_.length-4),p=l_[ix],p0=l_[ix-2];addLine(toEdge(p[0],p[1],Math.atan2(p[1]-p0[1],p[0]-p0[0])+(ch(0.5)?1:-1)*U(0.7,1.5),{}));}}\nvar ndn=STRICT?0:round(DEND*U(8,16)*SC);for(var i=0;i<ndn&&L0;i++){var l_=LINES[I(0,L0-1)].p;if(l_.length<20)continue;var ix=I(3,l_.length-4),p=l_[ix],p0=l_[ix-2],hh=Math.atan2(p[1]-p0[1],p[0]-p0[0])+(ch(0.5)?1:-1)*U(0.7,1.5),sp_=sprout(p[0],p[1],hh,U(12,50));if(sp_.length<8)continue;addLine(sp_);\n var e=sp_[sp_.length-1],e0=sp_[sp_.length-3],ha=Math.atan2(e[1]-e0[1],e[0]-e0[0]),br=U(1.2,3.2);if(!addShape(rnd()<FREE*0.5?pick([3,7]):0,e[0]+cos(ha)*br,e[1]+sin(ha)*br,br,undefined,true))addShape(0,e[0],e[1],1.2,undefined,true);\n if(ch(0.4)&&sp_.length>16){var j=I(5,sp_.length-6),s2=sprout(sp_[j][0],sp_[j][1],ha+(ch(0.5)?1:-1)*U(0.6,1.2),U(8,26));if(s2.length>6){addLine(s2);var e2=s2[s2.length-1];addShape(0,e2[0],e2[1],U(1,2.2),undefined,true);}}}\n// field lines: a few bold lines across the whole sheet\nvar NFe=mode===6?min(NF,2):NF,CAND=[];if(STRICT)LINES.forEach(function(l){var p=l.p,onB=function(q){return min(q[0]-X0,X1-q[0],q[1]-Y0,Y1-q[1])<0.6;};if(!l.t&&p.length>MIN*0.6&&onB(p[0])&&onB(p[p.length-1]))CAND.push(l);});\nfor(var i=0;i<NFe;i++){if(STRICT&&CAND.length&&i%2===0){var c_=CAND.splice(I(0,CAND.length-1),1)[0];addLine(c_.p,FW/2,1);}else addLine(crossLine({curl:CURL*0.45,ang:false}),FW/2,1);}\n// fixation: one figure outlined with the field-line pen\nif(FIX>0){if(SHAPES.length){var s_=mode===7?SHAPES[ch(0.6)?0:1]:pick(SHAPES);addLine(s_.p,FW/2,1);}\n else{var smp=[];LINES.forEach(function(l){for(var i=0;i<l.p.length;i+=5)smp.push(l.p[i]);});var best=null,bs=-1,fr=MIN*U(0.07,0.12);\n  for(var c=0;c<40;c++){var x=U(X0+BW*0.18,X1-BW*0.18),y=U(Y0+BH*0.18,Y1-BH*0.18),sc_=0;for(var i=0;i<smp.length;i++){var dx=smp[i][0]-x,dy=smp[i][1]-y;if(dx*dx+dy*dy<fr*fr*2.2)sc_++;}if(sc_>bs){bs=sc_;best=[x,y];}}\n  addLine(circlePts(best[0],best[1],fr),FW/2,1);}}\nif(FR>0){var fp=[],cs_=[[X0,Y0],[X1,Y0],[X1,Y1],[X0,Y1],[X0,Y0]];for(var i=0;i<4;i++){var a=cs_[i],b=cs_[i+1],m=Math.ceil(hyp(b[0]-a[0],b[1]-a[1])/2);for(var k=0;k<m;k++)fp.push([a[0]+(b[0]-a[0])*k/m,a[1]+(b[1]-a[1])*k/m]);}fp.push([X0,Y0]);addLine(fp);}\n// ---------- distance field of all lines\nvar FAST=gv('fast',0)>0,res=FAST?min(0.7,max(0.3,sqrt(W*H/0.85e6))):min(0.45,max(0.2,sqrt(W*H/2.0e6))),gx=Math.ceil(W/res)+2,gy=Math.ceil(H/res)+2,NG=gx*gy;\nvar D=new Float32Array(NG),OW=new Uint8Array(NG);D.fill(99);\nvar RMAX=R0*1.4;\nvar DC=12,dgx=Math.ceil(W/DC)+2,dgy=Math.ceil(H/DC)+2,DEN=new Float32Array(dgx*dgy);\nLINES.forEach(function(l){var p=l.p;for(var i=1;i<p.length;i++){var ci=floor(p[i][0]/DC),cj=floor(p[i][1]/DC);if(ci>=0&&cj>=0&&ci<dgx&&cj<dgy)DEN[cj*dgx+ci]+=hyp(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);}});\nfunction dfac(x,y){if(STRICT)return 1;var fx=x/DC-0.5,fy=y/DC-0.5,i=max(0,min(dgx-2,floor(fx))),j=max(0,min(dgy-2,floor(fy))),u=min(1,max(0,fx-i)),v=min(1,max(0,fy-j)),id=j*dgx+i,d=DEN[id]*(1-u)*(1-v)+DEN[id+1]*u*(1-v)+DEN[id+dgx]*(1-u)*v+DEN[id+dgx+1]*u*v;return min(1.15,max(0.3,1.15-(d-22)/60));}\nLINES.forEach(function(l){var p=l.p,w=l.w,wv=l.wv,bnd=(l.wm||w)+RMAX+2*res;for(var s=0;s<p.length-1;s++){if(wv)w=(wv[s]+wv[s+1])*0.5;var ax=p[s][0],ay=p[s][1],bx=p[s+1][0],by=p[s+1][1],dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy||1e-9;\n  var i0=max(0,floor((min(ax,bx)-bnd)/res)),i1=min(gx-1,Math.ceil((max(ax,bx)+bnd)/res)),j0=max(0,floor((min(ay,by)-bnd)/res)),j1=min(gy-1,Math.ceil((max(ay,by)+bnd)/res));\n  for(var j=j0;j<=j1;j++){var py=j*res,row=j*gx;for(var i=i0;i<=i1;i++){var px=i*res,t=((px-ax)*dx+(py-ay)*dy)/l2;t=t<0?0:t>1?1:t;var ex=px-ax-dx*t,ey=py-ay-dy*t,e2=ex*ex+ey*ey,lim=D[row+i]+w;if(lim<=0||e2>lim*lim*1.0001+1e-6)continue;var v=sqrt(e2)-w;if(v<D[row+i]){D[row+i]=v;OW[row+i]=l.t;}}}}});\n// ---------- rounding of every intersection: morphological closing of the ink (dilate by R, erode by R)\nvar INF=1e10;\nfunction edt(f){var n=max(gx,gy),v=new Int32Array(n),z=new Float64Array(n+1),g=new Float64Array(n);\n function pass(off,stride,len){for(var q=0;q<len;q++)g[q]=f[off+q*stride];var k=0;v[0]=0;z[0]=-1e30;z[1]=1e30;\n  for(var q=1;q<len;q++){var p=v[k],s=((g[q]+q*q)-(g[p]+p*p))/(2*q-2*p);while(s<=z[k]){k--;p=v[k];s=((g[q]+q*q)-(g[p]+p*p))/(2*q-2*p);}k++;v[k]=q;z[k]=s;z[k+1]=1e30;}\n  k=0;for(var q=0;q<len;q++){while(z[k+1]<q)k++;var p=v[k];f[off+q*stride]=(q-p)*(q-p)+g[p];}}\n for(var i=0;i<gx;i++)pass(i,gx,gy);for(var j=0;j<gy;j++)pass(j*gx,1,gx);}\nvar BLT=null;function blur(A){var T=BLT||(BLT=new Float32Array(NG));for(var j=0;j<gy;j++){var r=j*gx;T[r]=A[r];T[r+gx-1]=A[r+gx-1];for(var i=1;i<gx-1;i++)T[r+i]=(A[r+i-1]+2*A[r+i]+A[r+i+1])*0.25;}\n for(var j=1;j<gy-1;j++){var r=j*gx;for(var i=0;i<gx;i++)A[r+i]=(T[r+i-gx]+2*T[r+i]+T[r+i+gx])*0.25;}}\nvar VNX=floor(gx*res*0.014)+3,VNY=floor(gy*res*0.014)+3,VNH=new Float64Array(VNX*VNY);for(var yy=0;yy<VNY;yy++)for(var xx=0;xx<VNX;xx++)VNH[yy*VNX+xx]=hsh(xx,yy);\nfunction vnF(x,y){var xi=floor(x),yi=floor(y),xf=x-xi,yf=y-yi;var u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),o=yi*VNX+xi;var a=VNH[o],b=VNH[o+1],c=VNH[o+VNX],d=VNH[o+VNX+1];return (a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v)*2-1;}\nvar F=new Float32Array(NG),f=new Float64Array(NG),NX=new Float32Array(NG),NY=new Float32Array(NG),E1=new Float32Array(NG),SG=new Float32Array(NG);\nfor(var j=0;j<gy;j++)for(var i=0;i<gx;i++){var idx=j*gx+i,d=D[idx],rl=0;if(d<RMAX)rl=R0*dfac(i*res,j*res)*(1+0.2*vnF(i*res*0.014,j*res*0.014));F[idx]=rl;SG[idx]=d-rl;E1[idx]=1e6;}\nfor(var j=1;j<gy-1;j++)for(var i=1;i<gx-1;i++){var idx=j*gx+i,sg=SG[idx];if(abs(sg)<1.5*res){var g1=SG[idx+1]-SG[idx-1],g2=SG[idx+gx]-SG[idx-gx],gl=sqrt(g1*g1+g2*g2)||1e-6;NX[idx]=i*res-g1/gl*sg;NY[idx]=j*res-g2/gl*sg;E1[idx]=abs(sg);}}\nfunction rlx(idx,n,x,y){if(E1[n]>=1e6)return;var dx=x-NX[n],dy=y-NY[n],c=sqrt(dx*dx+dy*dy);if(c<E1[idx]){E1[idx]=c;NX[idx]=NX[n];NY[idx]=NY[n];}}\nfor(var j=1;j<gy-1;j++){var y=j*res;for(var i=1;i<gx-1;i++){var idx=j*gx+i;if(SG[idx]>=0)continue;var x=i*res;rlx(idx,idx-1,x,y);rlx(idx,idx-gx,x,y);rlx(idx,idx-gx-1,x,y);rlx(idx,idx-gx+1,x,y);}for(var i=gx-2;i>=1;i--){var idx=j*gx+i;if(SG[idx]<0)rlx(idx,idx+1,i*res,y);}}\nfor(var j=gy-2;j>=1;j--){var y=j*res;for(var i=gx-2;i>=1;i--){var idx=j*gx+i;if(SG[idx]>=0)continue;var x=i*res;rlx(idx,idx+1,x,y);rlx(idx,idx+gx,x,y);rlx(idx,idx+gx+1,x,y);rlx(idx,idx+gx-1,x,y);}for(var i=1;i<gx-1;i++){var idx=j*gx+i;if(SG[idx]<0)rlx(idx,idx-1,i*res,y);}}\nfor(var idx=0;idx<NG;idx++)F[idx]=SG[idx]<0?min(50,E1[idx])-F[idx]:-SG[idx]-F[idx];\nNX=NY=E1=SG=null;blur(F);\n// ---------- cells = connected regions without ink\nvar ia0=Math.ceil((X0+0.01)/res),ia1=floor((X1-0.01)/res),ja0=Math.ceil((Y0+0.01)/res),ja1=floor((Y1-0.01)/res);\nvar BT=res*0.8,BR=new Uint8Array(NG);for(var idx=0;idx<NG;idx++)BR[idx]=(F[idx]>0||D[idx]<BT)?1:0;\nvar LB=new Int32Array(NG),stack=new Int32Array(NG),nlab=0,cnt=[0],sx=[0],sy=[0];\nfor(var j=ja0;j<=ja1;j++)for(var i=ia0;i<=ia1;i++){var idx=j*gx+i;if(LB[idx]||BR[idx])continue;nlab++;var sp=0,c=0,ax_=0,ay_=0;LB[idx]=nlab;stack[sp++]=idx;\n while(sp){var p=stack[--sp],pi=p%gx,pj=(p-pi)/gx;c++;ax_+=pi;ay_+=pj;\n  if(pi>ia0&&!LB[p-1]&&!BR[p-1]){LB[p-1]=nlab;stack[sp++]=p-1;}if(pi<ia1&&!LB[p+1]&&!BR[p+1]){LB[p+1]=nlab;stack[sp++]=p+1;}\n  if(pj>ja0&&!LB[p-gx]&&!BR[p-gx]){LB[p-gx]=nlab;stack[sp++]=p-gx;}if(pj<ja1&&!LB[p+gx]&&!BR[p+gx]){LB[p+gx]=nlab;stack[sp++]=p+gx;}}\n cnt.push(c);sx.push(ax_/c*res);sy.push(ay_/c*res);}\n// distance from ink, for insets, edge shading and echo rings\nfor(var j=0;j<gy;j++)for(var i=0;i<gx;i++){var idx=j*gx+i;f[idx]=(BR[idx]||(FR>0&&(i<ia0||i>ia1||j<ja0||j>ja1)))?0:INF;}\nedt(f);var E=new Float32Array(NG);for(var idx=0;idx<NG;idx++)E[idx]=min(99,sqrt(f[idx])*res-0.5*res);f=null;blur(E);\n// ---------- archetyping: colour unites neighbouring cells; white is a colour too\nvar cc=new Int8Array(nlab+1),cs=new Int8Array(nlab+1),nfl=FL.length,fq=1/(40+170*BLEND),KB=U(1.6,2.8),oA=U(0,50),oB=U(0,50);\nvar gst=[];for(var q=0;q<max(1,nfl);q++)gst.push(pick([1,1,2,2,3,4,5,5,6,7,8]));\nvar colT=NL===1?COL*0.55:COL;\nfor(var L=1;L<=nlab;L++){cc[L]=-1;if(cnt[L]*res*res<5)continue;var x=sx[L],y=sy[L];\n var cn=min(1,max(0,0.5+vn(x*fq*1.6+oA,y*fq*1.6+oB)*0.9)),t=rnd()*(1-BLEND)+cn*BLEND;if(t>=colT)continue;\n var u=(vn(x*fq+oB,y*fq+oA)+1)/2,ci=floor(((u*KB)%1)*nfl);if(rnd()>BLEND+0.15)ci=I(0,nfl-1);ci=min(nfl-1,max(0,ci));\n cc[L]=ci;cs[L]=(FILL>=1&&FILL<=8)?FILL:(ch(0.25)?pick([1,2,3,4,5,6,7,8]):gst[ci]);}\nfunction pip(poly,x,y){var c=false;for(var i=0,j=poly.length-1;i<poly.length;j=i++){var xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}\nif(mode!==7)for(var L=1;L<=nlab;L++){if(cnt[L]*res*res<5)continue;for(var q=0;q<SHAPES.length;q++){var sh=SHAPES[q];if(abs(sx[L]-sh.x)<sh.r*1.4&&abs(sy[L]-sh.y)<sh.r*1.4&&pip(sh.p,sx[L],sy[L])){if(ch(0.8)){if(cc[L]<0)cc[L]=I(0,nfl-1);cs[L]=(FILL>=1&&FILL<=8)?FILL:pick([1,4,4,3,2,6,7,8,5]);}break;}}}\nFORCE.forEach(function(fp){var L=LB[round(fp[1]/res)*gx+round(fp[0]/res)];if(L){if(cc[L]<0)cc[L]=I(0,nfl-1);cs[L]=fp[2];}});\nif(STRICT){var NB=[],Gp=Math.ceil(3.2/res);for(var L=0;L<=nlab;L++)NB.push(null);\n var lk=function(a,b){(NB[a]||(NB[a]={}))[b]=1;(NB[b]||(NB[b]={}))[a]=1;};\n for(var j=ja0;j<=ja1;j++){var last=0,gap=0;for(var i=ia0;i<=ia1;i++){var L=LB[j*gx+i];if(L){if(last&&L!==last&&gap<=Gp)lk(L,last);last=L;gap=0;}else gap++;}}\n for(var i=ia0;i<=ia1;i++){var last=0,gap=0;for(var j=ja0;j<=ja1;j++){var L=LB[j*gx+i];if(L){if(last&&L!==last&&gap<=Gp)lk(L,last);last=L;gap=0;}else gap++;}}\n for(var L=1;L<=nlab;L++){if(cc[L]<0||!NB[L])continue;var same=false,best=0;for(var kk in NB[L]){var k=+kk;if(cnt[k]*res*res<5)continue;if(cc[k]===cc[L]){same=true;break;}if(!best||cnt[k]>cnt[best])best=k;}\n  if(same||!best)continue;if(cc[best]<0){cc[best]=cc[L];cs[best]=cs[L];}else cc[L]=cc[best];}\n for(var L=1;L<=nlab;L++)if(cs[L]===5)cs[L]=1;}\nvar bk=new Uint8Array(nlab+1),anyB=false;if(BLK>0)for(var L=1;L<=nlab;L++){var ar=cnt[L]*res*res;if(cc[L]<0&&ar>=5&&ar<500&&rnd()<BLK){bk[L]=1;anyB=true;}}\n// ---------- marching squares on the grid\nfunction sampD(x,y){var fx=x/res,fy=y/res,i=floor(fx),j=floor(fy);if(i<0||j<0||i>=gx-1||j>=gy-1)return 99;var u=fx-i,v=fy-j,id=j*gx+i;return D[id]*(1-u)*(1-v)+D[id+1]*u*(1-v)+D[id+gx]*(1-u)*v+D[id+gx+1]*u*v;}\nvar M1=new Int32Array(2*NG+2),M2=new Int32Array(2*NG+2);\nfunction msq(G,lev,list,cb){var sa=[],sb=[];{for(var q=0,nq=list.length;q<nq;q++){var id=list[q];var a=G[id]>lev,b=G[id+1]>lev,c=G[id+gx+1]>lev,d=G[id+gx]>lev,k=(a?8:0)|(b?4:0)|(c?2:0)|(d?1:0);if(k===0||k===15)continue;\n   var T=2*id,B=2*(id+gx),Lf=2*id+1,R=2*(id+1)+1;\n   switch(k){case 1:case 14:sa.push(Lf);sb.push(B);break;case 2:case 13:sa.push(B);sb.push(R);break;case 3:case 12:sa.push(Lf);sb.push(R);break;case 4:case 11:sa.push(T);sb.push(R);break;case 6:case 9:sa.push(T);sb.push(B);break;case 7:case 8:sa.push(Lf);sb.push(T);break;case 5:sa.push(Lf);sb.push(T);sa.push(B);sb.push(R);break;case 10:sa.push(T);sb.push(R);sa.push(Lf);sb.push(B);break;}}}\n var n=sa.length;if(!n)return;for(var s=0;s<n;s++){var k=sa[s];if(M1[k])M2[k]=s+1;else M1[k]=s+1;k=sb[s];if(M1[k])M2[k]=s+1;else M1[k]=s+1;}\n function pt(k){var id=k>>1,i=id%gx,j=(id-i)/gx,a=G[id],b=(k&1)?G[id+gx]:G[id+1],t=(lev-a)/(b-a);if(!(t>=0&&t<=1))t=0.5;return (k&1)?[i*res,(j+t)*res]:[(i+t)*res,j*res];}\n var used=new Uint8Array(n);for(var s=0;s<n;s++){if(used[s])continue;used[s]=1;var keys=[sa[s],sb[s]];\n  for(var dir=0;dir<2;dir++){var go=true;while(go){go=false;var e=dir?keys[0]:keys[keys.length-1],c=M1[e]-1;if(c<0||used[c])c=M2[e]-1;if(c<0||used[c])break;used[c]=1;var nk=sa[c]===e?sb[c]:sa[c];if(dir)keys.unshift(nk);else keys.push(nk);go=true;}}\n  var pl=keys.map(pt),closed=keys.length>3&&keys[0]===keys[keys.length-1];\n  for(var it=0;it<2;it++){var o=[],m=pl.length;for(var i=0;i<m;i++){var a,b;if(i===0||i===m-1){if(!closed){o.push(pl[i]);continue;}a=pl[m-2];b=pl[1];}else{a=pl[i-1];b=pl[i+1];}o.push([(a[0]+2*pl[i][0]+b[0])*0.25,(a[1]+2*pl[i][1]+b[1])*0.25]);}pl=o;}\n  cb(pl);}\n for(var s=0;s<n;s++){M1[sa[s]]=0;M1[sb[s]]=0;M2[sa[s]]=0;M2[sb[s]]=0;}}\n// ---------- 1. the lines themselves, thick and thin\nLINES.forEach(function(l){var p=l.p,w=l.w,wv=l.wv,wm=l.wm||w,lay=l.t?LF:0,m=p.length,cl=hyp(p[0][0]-p[m-1][0],p[0][1]-p[m-1][1])<1e-6;\n emit(lay,p);if(wm<=0.32)return;var n=max(2,Math.ceil((2*wm-0.3)/0.3)+1);\n for(var q=0;q<n;q++){var f=-1+2*q/(n-1);if(abs(f)<1e-6)continue;var o=[];\n  for(var i=0;i<m;i++){var wi=(wv?wv[i]:w)-0.15;if(wi<0.07){if(o.length>1)emit(lay,o);o=[];continue;}var a=p[i>0?i-1:(cl?m-2:0)],b=p[i<m-1?i+1:(cl?1:m-1)],dx=b[0]-a[0],dy=b[1]-a[1],ll=sqrt(dx*dx+dy*dy)||1,d=f*wi;o.push([p[i][0]-dy/ll*d,p[i][1]+dx/ll*d]);}\n  if(o.length>1)emit(lay,o);}});\n// ---------- 2. rounded corners, inked solid with nested outlines\nvar ZF=new Uint8Array(NG),mxF=0;for(var j=ja0-1;j<=ja1;j++)for(var i=ia0-1;i<=ia1;i++){var idx=j*gx+i;if(D[idx]>-res&&D[idx]<90&&F[idx]>-2*res){ZF[idx]=1;if(F[idx]>mxF&&D[idx]>0.2)mxF=F[idx];}}\nvar ZL=[];for(var j=0;j<gy-1;j++){var row=j*gx;for(var i=0;i<gx-1;i++)if(ZF[row+i])ZL.push(row+i);}\nvar keepF=function(x,y){return sampD(x,y)>0.22;};\nfor(var lv=0.02,nl=0;lv<mxF&&nl<60;lv+=0.3,nl++)msq(F,lv,ZL,function(pl){if(pl.length<3)return;var run=[];\n var flush=function(){if(run.length>1&&plen(run)>0.9){var mp=run[run.length>>1],o=OW[round(mp[1]/res)*gx+round(mp[0]/res)];out(o?LF:0,run);}run=[];};\n for(var i=0;i<pl.length;i++){var p=pl[i];if(inA(p[0],p[1])&&keepF(p[0],p[1]))run.push(p);else flush();}flush();});\n// ---------- 3. colour\nvar INS=0.45,RD=U(2.4,5),A0=U(0,PI);\nfunction hatchPass(lay,ang,sp,off,test){var c=cos(ang),s=sin(ang),Rr=DG/2+2,st=res*0.9,fl=0,UA=[];for(var uu=-Rr;uu<=Rr+st;uu+=st)UA.push(uu);var nu=UA.length;\n for(var v=-Rr+off;v<=Rr;v+=sp){var runs=[],run=null,lo=-1e9,hi=1e9,q1,q2;if(abs(c)>1e-9){q1=(X0-CX+v*s)/c;q2=(X1-CX+v*s)/c;lo=max(lo,min(q1,q2));hi=min(hi,max(q1,q2));}if(abs(s)>1e-9){q1=(Y0-CY-v*c)/s;q2=(Y1-CY-v*c)/s;lo=max(lo,min(q1,q2));hi=min(hi,max(q1,q2));}var k0=max(0,floor((lo+Rr)/st)-2),k1=min(nu-1,Math.ceil((hi+Rr)/st)+2);for(var ku=k0;ku<=k1;ku++){var u=UA[ku];var x=CX+u*c-v*s,y=CY+u*s+v*c,ok=false;if(x>X0&&x<X1&&y>Y0&&y<Y1){ok=test(round(y/res)*gx+round(x/res));}\n   if(ok){if(!run)run=[x,y,x,y];else{run[2]=x;run[3]=y;}}else if(run){runs.push(run);run=null;}}if(run)runs.push(run);\n  if(fl)runs.reverse();runs.forEach(function(r){if(hyp(r[2]-r[0],r[3]-r[1])<0.6)return;ctx.add(lay,fl?[[r[2],r[3]],[r[0],r[1]]]:[[r[0],r[1]],[r[2],r[3]]]);});if(runs.length)fl=1-fl;}}\nfunction wavyPass(lay,ang,sp,test){var c=cos(ang),s=sin(ang),Rr=DG/2+2,WA=sp*U(0.8,2.2),WF=TAU/U(9,26),ph=U(0,TAU),fl=0;for(var v=-Rr;v<=Rr;v+=sp){var run=[],runs=[];for(var u=-Rr;u<=Rr;u+=0.6){var d=WA*sin(u*WF+ph+0.5*sin(v*0.07)),x=CX+u*c-(v+d)*s,y=CY+u*s+(v+d)*c,ok=x>X0&&x<X1&&y>Y0&&y<Y1&&test(round(y/res)*gx+round(x/res));if(ok)run.push([x,y]);else if(run.length){runs.push(run);run=[];}}if(run.length)runs.push(run);if(fl)runs.reverse();runs.forEach(function(r){if(r.length<3)return;if(fl)r.reverse();out(lay,r);});if(runs.length)fl=1-fl;}}\nif(anyB)hatchPass(0,A0+0.6,0.42,0.2,function(id){var L=LB[id];return L&&bk[L]&&E[id]>0.25;});\nFL.forEach(function(lay,q){var ang=A0+q*1.13,any=[0,0,0,0,0,0,0,0,0];for(var L=1;L<=nlab;L++)if(cc[L]===q)any[cs[L]]=1;\n if(any[1]||any[2]||any[4])hatchPass(lay,ang,HS,HS*0.5,function(id){var L=LB[id];if(!L||cc[L]!==q)return false;var s=cs[L],e=E[id];return e>INS&&(s===1||s===4||(s===2&&e<RD));});\n if(any[2])hatchPass(lay,ang,HS,0,function(id){var L=LB[id];return L&&cc[L]===q&&cs[L]===2&&E[id]>INS&&E[id]<RD*0.42;});\n if(any[4])hatchPass(lay,ang+PI/2,HS*1.15,HS*0.5,function(id){var L=LB[id];return L&&cc[L]===q&&cs[L]===4&&E[id]>INS;});\n if(any[5])wavyPass(lay,ang+0.5,HS*1.05,function(id){var L=LB[id];return L&&cc[L]===q&&cs[L]===5&&E[id]>INS;});\n if(any[6]){var g=HS*1.45;for(var y=Y0;y<Y1;y+=g)for(var x=X0;x<X1;x+=g){var px=x+U(0,g),py=y+U(0,g);if(px>=X1||py>=Y1)continue;var id=round(py/res)*gx+round(px/res),L=LB[id];if(!L||cc[L]!==q||cs[L]!==6)continue;var e=E[id],r=U(0.28,0.55);if(e<INS+r+0.1||rnd()>0.3+0.7*Math.exp(-e/RD))continue;var o=[];for(var k=0;k<=6;k++)o.push([px+r*cos(k*TAU/6),py+r*sin(k*TAU/6)]);ctx.add(lay,o);}}\n if(any[7])for(var L=1;L<=nlab;L++){if(cc[L]!==q||cs[L]!==7)continue;var R_=sqrt(cnt[L]*res*res),nrr=min(240,max(12,round(R_*2.2/HS))),a0=U(0,TAU),rmx=R_*2.5+10;for(var k=0;k<nrr;k++){var a=a0+k*TAU/nrr,ca=cos(a),sa=sin(a),run=null;for(var r=HS*(k%4===0?1.2:k%2===0?3:6);r<rmx;r+=res*0.9){var x=sx[L]+r*ca,y=sy[L]+r*sa;if(x<=X0||x>=X1||y<=Y0||y>=Y1)break;var id=round(y/res)*gx+round(x/res),ok=LB[id]===L&&E[id]>INS;if(ok){if(!run)run=[x,y,x,y];else{run[2]=x;run[3]=y;}}else if(run){if(hyp(run[2]-run[0],run[3]-run[1])>0.8)ctx.add(lay,[[run[0],run[1]],[run[2],run[3]]]);run=null;}}if(run&&hyp(run[2]-run[0],run[3]-run[1])>0.8)ctx.add(lay,[[run[0],run[1]],[run[2],run[3]]]);}}});\nvar nr=I(3,6),gap=HS*U(0.8,1.15),any3=false,any8=false;for(var L=1;L<=nlab;L++)if(cc[L]>=0){if(cs[L]===3)any3=true;if(cs[L]===8)any8=true;}\nvar EL=[],E8=[];if(any3||any8)for(var j=0;j<gy-1;j++){var row=j*gx;for(var i=0;i<gx-1;i++){var id=row+i,L=LB[id]||LB[id+1]||LB[id+gx]||LB[id+gx+1];if(L&&cc[L]>=0){if(cs[L]===8){EL.push(id);E8.push(id);}else if(cs[L]===3)EL.push(id);}}}\nif(any3||any8)for(var k=0;k<(any8?14:nr);k++){(function(k){msq(E,INS+0.15+gap*(Math.pow(1.2,k)-1)/0.2,k<nr?EL:E8,function(pl){if(pl.length<4||plen(pl)<2)return;var mp=pl[pl.length>>1],id=round(mp[1]/res)*gx+round(mp[0]/res),L=LB[id];if(!L||cc[L]<0)return;emit(FL[cc[L]],pl);});})(k);}\n}"
+ }
+}
