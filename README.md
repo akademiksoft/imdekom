@@ -29,7 +29,7 @@ There is no account, no installation, no advertising and no tracking. Your image
 | **SVG** | All layers in one file, for plotter software or vector editors |
 | **SVG 1 layer per colour (.zip)** | One SVG file per pen. Plot one colour, change the pen, plot the next. |
 
-Options: **Export background color in SVG** (off by default; plotters do not need it) and **optimize pen paths** (simplifies, joins and sorts the lines to reduce pen-up travel).
+Options: **Export without the signature** (the preview keeps it; only the files are clean), **Export background color in SVG** (off by default; plotters do not need it) and **optimize pen paths** (simplifies, joins and sorts the lines to reduce pen-up travel).
 
 ## Your outputs are yours — free for any use
 
@@ -60,6 +60,6 @@ The app is a single self-contained HTML file. It needs no server code and no dat
 
 ---
 
-Version 40.2026 · © 2026 Akademik Soft
+Version 41.2026 · © 2026 Akademik Soft
 
 *“Akademik Soft” is only the name under which the author, a private individual, publishes this work. It is not a company or any other registered business entity; it is a generic identifying name.*
