@@ -3,7 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImDeKom v38.2026 — Generative Plotter Art Studio</title>
+<meta name="description" content="Free generative art studio for pen plotters, in your browser: a growing library of styles, SVG export with one layer per pen colour, PNG and JPG. No account, nothing to install.">
+<meta name="theme-color" content="#1f1d1a">
+<link rel="canonical" href="https://akademiksoft.github.io/imdekom/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231f1d1a%27/%3E%3Cg fill=%27none%27 stroke=%27%23e8915a%27 stroke-width=%272.2%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M8 10h16M7 16h18M8 22h16%27/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ImDeKom">
+<meta property="og:title" content="ImDeKom — Generative Plotter Art Studio">
+<meta property="og:description" content="Free, browser-based generative art for pen plotters. Pick a style, press Generate, export layered SVG (one layer per pen colour), PNG or JPG. Everything you make is yours to use freely, commercially included.">
+<meta property="og:url" content="https://akademiksoft.github.io/imdekom/">
+<meta property="og:image" content="https://akademiksoft.github.io/imdekom/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ImDeKom: generated pen-plotter drawings in several styles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ImDeKom — Generative Plotter Art Studio">
+<meta name="twitter:description" content="Free, browser-based generative art for pen plotters: layered SVG, PNG, JPG. Your outputs are yours.">
+<meta name="twitter:image" content="https://akademiksoft.github.io/imdekom/preview.png">
+<title>ImDeKom v39.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -186,7 +203,8 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 .mcol{display:flex;flex-direction:column;gap:inherit;min-width:0}.mcol>.card+.card{margin-top:16px}body.locked > header .tabs,body.locked > header #site-badge,body.locked > header #lnk-gen,body.locked > header #btn-export-public,body.locked > main{visibility:hidden}#bmc{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:7px;background:#ffdd00;color:#111;font-weight:700;text-decoration:none;font-size:13px;white-space:nowrap}#bmc:hover{background:#ffe84d}#cfg-lock-st[data-k=ok]{color:#3c7a37}#cfg-lock-st[data-k=err]{color:#b3401c}
 .exp-plot{display:flex;flex-direction:column;gap:6px;margin:6px -4px 0;padding:6px 8px 9px;background:#efe7da;border:1px solid #e2d6c3;border-radius:8px}.exp-plot .mh{margin-top:0}
 #bmc-exp{display:block;margin-top:8px;padding:6px 8px;border-radius:7px;text-align:center;font-size:12.5px;font-weight:600;color:#5a4a00;background:#fff6c2;text-decoration:none}#bmc-exp:hover{background:#ffec80}
-#copyright{position:fixed;right:12px;bottom:6px;z-index:40;font-size:11.5px;color:#6b6259;background:rgba(255,255,255,.82);padding:2px 8px;border-radius:6px;pointer-events:none;letter-spacing:.02em}
+#copyright{position:fixed;right:12px;bottom:6px;z-index:40;font-size:11.5px;color:#6b6259;background:rgba(255,255,255,.88);padding:2px 8px;border-radius:6px;letter-spacing:.02em}#copyright a{color:#9a3412;text-decoration:underline;text-underline-offset:2px}
+#terms-modal .modal-box{width:min(640px,94vw);max-height:86vh;overflow:auto}#terms-modal h2{margin:0;font-size:18px}#terms-modal dl{margin:10px 0 0}#terms-modal dt{font-weight:700;margin-top:11px}#terms-modal dd{margin:3px 0 0;color:#3d3832;line-height:1.5}#terms-modal .lead{margin:8px 0 0;font-size:13.5px;line-height:1.5}
 #site-badge{font-size:12px;padding:5px 10px;border-radius:7px;margin-right:8px;background:#2b2621;color:#cfc6bb;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis}#site-badge[data-k=ok]{color:#9fd39a}#site-badge[data-k=err]{color:#ffab91}#site-badge[data-k=busy],#site-badge[data-k=pending]{color:#f6d6bd}#site-status[data-k=ok]{color:#3c7a37}#site-status[data-k=err]{color:#b3401c}
 #lnk-gen{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:7px;background:#f4efe6;color:#1d1a17;font-weight:600;text-decoration:none;font-size:13px;margin-right:8px}#lnk-gen:hover{background:#fff}
 .lib-item .lt{width:78px;aspect-ratio:10/13;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff}
@@ -203,7 +221,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v38.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v39.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -387,7 +405,32 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
     <div class="row" style="margin-top:12px"><span class="small" id="mix-msg" style="color:#b3401c"></span><div class="sp"></div><button id="mix-cancel">Cancel</button><button id="mix-go" class="primary" disabled>Create hybrid</button></div>
   </div>
 </div>
-<div id="copyright">© 2026 Akademik Soft</div>
+<div id="copyright">© 2026 Akademik Soft · <a href="#" id="lnk-terms">Free to use: terms</a></div>
+<div id="terms-modal" class="modal" hidden>
+  <div class="modal-box">
+    <div class="row"><h2>Free to use — terms for what you create</h2><div class="sp"></div><button id="terms-close" class="ghost">✕</button></div>
+    <p class="lead">ImDeKom is made for the community, in the spirit of free software and open creative tools. <b>Everything you generate with it is yours, without conditions.</b></p>
+    <dl>
+      <dt>1. Ownership of outputs</dt>
+      <dd>The images and files you generate (SVG, SVG with one layer per colour, PNG, JPG, scene JSON) belong to you. Akademik Soft claims no copyright, licence, royalty or any other right in them. To the extent possible under law, Akademik Soft waives all copyright and related rights in these outputs, in the spirit of the CC0 1.0 public-domain dedication.</dd>
+      <dt>2. Any use, anywhere, permanently</dt>
+      <dd>You may use, modify, plot, print, publish, exhibit and distribute your outputs in any personal or professional project, worldwide and without time limit. The permission cannot be revoked.</dd>
+      <dt>3. Commercial use is allowed</dt>
+      <dd>You may earn money from what you make: prints, plots, products, designs, client work or anything else. No fee or share of revenue is owed.</dd>
+      <dt>4. No attribution required</dt>
+      <dd>Credit is welcome but never required. The signature at the bottom of each sheet (“ImDeKom – style – seed”) can be turned off in Options, or removed afterwards.</dd>
+      <dt>5. Free, with no strings attached</dt>
+      <dd>No account, no advertising, no tracking, no paywall. Generation runs in your browser; your images are not uploaded anywhere. A coffee is a voluntary thank-you, never a condition.</dd>
+      <dt>6. What remains with the author</dt>
+      <dd>The ImDeKom application itself — its source code, the style generators and the name — remains © 2026 Akademik Soft. These terms cover the outputs you generate, not copying or redistributing the application.</dd>
+      <dt>7. Your own additions</dt>
+      <dd>Outputs are produced algorithmically and contain no third-party artwork. If you add material of others (logos, photographs, text), make sure you have the right to use it.</dd>
+      <dt>8. No warranty</dt>
+      <dd>ImDeKom is provided “as is”, without warranty of any kind. Akademik Soft is not liable for any damage arising from its use.</dd>
+    </dl>
+    <div class="row" style="margin-top:14px"><span class="small muted">© 2026 Akademik Soft</span><div class="sp"></div><button id="terms-ok" class="primary">OK</button></div>
+  </div>
+</div>
 <div id="toast"></div>
 
 <script>
@@ -399,7 +442,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '38.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '39.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -416,7 +459,7 @@ const OWN_SOURCE = (() => {
   if (css.indexOf(MARK) < 0) { css = ''; for (const st of document.querySelectorAll('style')) if ((st.textContent || '').indexOf(MARK) >= 0) { css = st.textContent; break; } }
   if (!css) for (const sh of document.styleSheets) { try { const t = [...sh.cssRules].map(r => r.cssText).join('\n'); if (t.indexOf('--accent') >= 0 && t.indexOf('.paperwrap') >= 0) { css = MARK + '\n' + t; break; } } catch (e) { } }
   const parts = [];
-  for (const sel of ['header.top', 'body > main', 'body > input[type=file]', '#exp-modal', '#mix-modal', '#copyright', '#toast']) document.querySelectorAll(sel).forEach(n => { if (!parts.includes(n)) parts.push(n); });
+  for (const sel of ['header.top', 'body > main', 'body > input[type=file]', '#exp-modal', '#mix-modal', '#copyright', '#terms-modal', '#toast']) document.querySelectorAll(sel).forEach(n => { if (!parts.includes(n)) parts.push(n); });
   const body = parts.map(n => { const c = n.cloneNode(true); c.querySelectorAll('script').forEach(x => x.remove()); return c.outerHTML; }).join('\n');
   let js = document.currentScript ? document.currentScript.textContent : '';
   if (js.indexOf('const APP = {') < 0) for (const sc of document.querySelectorAll('script')) if ((sc.textContent || '').indexOf('const APP = {') >= 0) { js = sc.textContent; break; }
@@ -2554,7 +2597,7 @@ function buildPublicHTML(styles) {
     doc.querySelectorAll(sel).forEach(n => n.remove());
   const safe = x => JSON.stringify(x).replace(/</g, '\\u003c');
   const endTag = '<' + '/script>';
-  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n' +
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n' + '<meta name="description" content="Free generative art studio for pen plotters, in your browser: a growing library of styles, SVG export with one layer per pen colour, PNG and JPG. No account, nothing to install.">\n<meta name="theme-color" content="#1f1d1a">\n<link rel="canonical" href="https://akademiksoft.github.io/imdekom/">\n<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231f1d1a%27/%3E%3Cg fill=%27none%27 stroke=%27%23e8915a%27 stroke-width=%272.2%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M8 10h16M7 16h18M8 22h16%27/%3E%3C/g%3E%3C/svg%3E">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="ImDeKom">\n<meta property="og:title" content="ImDeKom — Generative Plotter Art Studio">\n<meta property="og:description" content="Free, browser-based generative art for pen plotters. Pick a style, press Generate, export layered SVG (one layer per pen colour), PNG or JPG. Everything you make is yours to use freely, commercially included.">\n<meta property="og:url" content="https://akademiksoft.github.io/imdekom/">\n<meta property="og:image" content="https://akademiksoft.github.io/imdekom/preview.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="ImDeKom: generated pen-plotter drawings in several styles">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="ImDeKom — Generative Plotter Art Studio">\n<meta name="twitter:description" content="Free, browser-based generative art for pen plotters: layered SVG, PNG, JPG. Your outputs are yours.">\n<meta name="twitter:image" content="https://akademiksoft.github.io/imdekom/preview.png">\n' +
     `<title>ImDeKom v${APP.version} — Generative Plotter Art Studio</title>\n<style id="imdecom-css">${OWN_SOURCE.css}</style>\n</head>\n<body class="public">\n` + doc.body.innerHTML +
     `\n<script>\nconst PUBLIC_BUILD = ${safe({ app: APP.name, version: APP.version, built: new Date().toISOString(), styles: styles.length })};\nconst PUBLIC_STYLES = ${safe(styles)};\n` + endTag +
     '\n<script>' + js + endTag + '\n</body>\n</html>\n';
@@ -2593,6 +2636,11 @@ function wire() {
   $('#chk-stats').addEventListener('change', e => { Prefs.set('stats', e.target.checked ? '1' : '0'); $('#ws-stats').classList.toggle('off', !e.target.checked); });
   $('#btn-back').addEventListener('click', goHome);
   $('#btn-prev').addEventListener('click', histBack);
+  { const tm = $('#terms-modal'), hide = () => tm.hidden = true;
+    $('#lnk-terms').addEventListener('click', e => { e.preventDefault(); tm.hidden = false; });
+    $('#terms-close').addEventListener('click', hide); $('#terms-ok').addEventListener('click', hide);
+    tm.addEventListener('click', e => { if (e.target === tm) hide(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tm.hidden) hide(); }); }
   $('#btn-mix').addEventListener('click', openMix); $('#mix-go').addEventListener('click', doMix);
   $('#mix-close').addEventListener('click', () => $('#mix-modal').hidden = true); $('#mix-cancel').addEventListener('click', () => $('#mix-modal').hidden = true);
   ['#mix-subj', '#mix-bg', '#mix-tex'].forEach(q => $(q).addEventListener('change', mixUI));

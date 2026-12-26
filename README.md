@@ -1,15 +1,63 @@
-# ImDeKom
+# ImDeKom — Generative Plotter Art Studio
 
-**▶ [Generator](https://akademiksoft.github.io/imdekom/)** · **▶ [Manage Styles](https://akademiksoft.github.io/imdekom/manage.html)**
+**▶ Open the app: [akademiksoft.github.io/imdekom](https://akademiksoft.github.io/imdekom/)**
 
-(linkurile merg după ce GitHub Pages este pornit: Settings → Pages → Deploy from a branch → main / root)
+![ImDeKom: generated pen-plotter drawings in several styles](preview.png)
 
-Generator de imagini pentru pen plotter (SVG, SVG pe straturi de culoare, PNG, JPG).
+ImDeKom is a free generative art studio for **pen plotters** that runs entirely in your browser. You pick a style and press **Generate**, and every press draws a new composition. You then export it as **SVG with one layer per pen colour**, ready to plot, or as PNG/JPG.
 
-- `index.html` — Generatorul. Ia stilurile din `styles/` (lista și ordinea sunt în `styles/styles.json`), deci toți vizitatorii văd aceleași stiluri; un stil nou pus în `styles/` și în listă apare la toată lumea. În fiecare stil: zoom pe imagine (rotița mouse-ului, + / −, Fit, 1:1, dublu-click, tragi cu mouse-ul ca să te miști), numele lângă Generate, ◀ Previous / Next ▶ până la 8 generări înapoi (și tastele ← →). Fiecare vizitator își aranjează stilurile prin drag & drop; ordinea rămâne în browserul lui (Reset order revine la ordinea site-ului). **✦ Hybrid**: un stil nou din 2–3 stiluri: obiecte întregi din fiecare, așezate împreună într-o compoziție nouă (peisaj, piesă centrală, planșă-catalog, rânduri sau „stilul 1 în fața stilului 2”), cu texturile schimbate între ele. Butonul ☕ Buy me a coffee apare dacă e setat în Manage.
-- `manage.html` — Manage Styles: A · Install one style file, B · Batch style files, Export styles…, ștergere, redenumire, ordine prin drag & drop. Cu **Site (GitHub)** conectat (o singură dată, cu un token păstrat doar în browser), biblioteca — stiluri și ordine — se scrie automat în `styles/` după fiecare modificare, deci Generatorul arată exact aceste stiluri tuturor. Stilurile publicate direct din Claude (skill-ul Publish2ImDeKom) sunt preluate automat în bibliotecă. Pagina poate fi protejată cu parolă, iar Buy Me a Coffee se setează tot aici (ambele în `site.json`).
-- `styles/` — scris de Manage Styles: un fișier `.json` pe stil și `styles.json` (lista și ordinea folosite de Generator).
+There is no account, no installation, no advertising and no tracking. Your images are generated on your own computer and are never uploaded.
 
-Versiune: 38.2026
+---
 
-© 2026 Akademik Soft
+## What you can do
+
+- **Choose a style.** A growing library of hand-built generators: architectural scenes, botanical drawings, isometric cities, ornamental tiles, landscapes, neurographic patterns, and more. Every style has its own parameters, with sensible ranges.
+- **Generate endlessly.** Each image comes from a numeric **seed**, so any result can be reproduced exactly. **◀ Previous / Next ▶** steps back through your last 8 images (keyboard ← →).
+- **Inspect it closely.** Zoom with the mouse wheel, **+ / −**, **Fit**, **1:1** (1 mm of paper = 1 mm on screen), double-click, or two-finger pinch. Drag to move around.
+- **Set up the sheet.** Paper size (A-series or custom), orientation, margin, number of pens, ink colours (the style's own or random), and pen width.
+- **Sign it.** A small single-stroke signature, *ImDeKom – Style name – seed*, is drawn in the bottom margin with the darkest pen. It aligns to the left or right edge of the drawing. You can choose the side, or turn it off in **Options**.
+- **Hybrid (beta).** Combine 2–3 styles into a new one. Whole objects from each style are arranged in a new composition (landscape, centrepiece, specimen grid, rows, or one style in front of another), and their textures are exchanged.
+- **Save and reopen.** A scene can be saved as JSON, including style, version, parameters and seed, and opened again later.
+- **Arrange your styles.** Drag the style cards into the order you like. The order is remembered in your browser.
+
+## Export
+
+| Export | Use |
+|---|---|
+| **PNG / JPG** (96, 150 or 300 dpi) | Screen, web, print previews |
+| **SVG** | All layers in one file, for plotter software or vector editors |
+| **SVG 1 layer per colour (.zip)** | One SVG file per pen. Plot one colour, change the pen, plot the next. |
+
+Options: **Export background color in SVG** (off by default; plotters do not need it) and **optimize pen paths** (simplifies, joins and sorts the lines to reduce pen-up travel).
+
+## Your outputs are yours — free for any use
+
+Everything you generate with ImDeKom belongs to you, without conditions:
+
+- **Ownership.** Akademik Soft claims no copyright, licence, royalty or other right in the images and files you generate. To the extent possible under law, all such rights are waived, in the spirit of the [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) public-domain dedication.
+- **Any use, permanently.** Personal or professional, worldwide, without time limit, and the permission cannot be revoked.
+- **Commercial use is allowed.** Sell prints and plots, use the outputs in products, designs or client work. No fee or revenue share is owed.
+- **No attribution required.** Credit is welcome, never required. The signature can be turned off.
+
+The ImDeKom application itself (source code, style generators, name) remains © 2026 Akademik Soft. These terms cover what you generate, not copying or redistributing the application. ImDeKom is provided "as is", without warranty of any kind. The full terms are in the app, under **Free to use: terms** at the bottom of the page.
+
+## Support
+
+ImDeKom is made for the community and stays free. If it is useful to you, you can [buy me a coffee ☕](https://buymeacoffee.com/catastef). It is voluntary and never a condition.
+
+## How the site is organised
+
+| Path | Content |
+|---|---|
+| `index.html` | The Generator, the public app |
+| `styles/` | One `.json` file per style, plus `styles.json`, the list and order the Generator shows |
+| `manage.html` | Style management for the site owner (install, remove, reorder, publish) |
+| `site.json` | Site settings (Buy Me a Coffee link, optional password for `manage.html`) |
+| `preview.png` | The image shown when the link is shared |
+
+The app is a single self-contained HTML file. It needs no server code and no database, and it works offline once loaded. New styles are added to `styles/` and appear for every visitor.
+
+---
+
+Version 39.2026 · © 2026 Akademik Soft
