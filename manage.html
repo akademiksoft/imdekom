@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImDeKom v35.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v36.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -201,7 +201,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v35.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v36.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -310,7 +310,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
           <label class="small">Token <input id="site-token" type="password" autocomplete="off" style="width:300px" placeholder="github_pat_…"></label>
           <button class="primary" id="site-connect">Connect</button></div>
           <p class="small muted" style="margin:8px 0 0">Token: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">create one here</a> (GitHub → Settings → Developer settings → Fine-grained tokens) → Repository access: <b>Only select repositories</b> → this repository → Permissions → <b>Contents: Read and write</b>. It is kept only in this browser (never written to a file or to the site).</p>
-          <p class="note" style="margin-top:10px">After <b>Connect</b>, this panel also shows <b>Password for this page</b> and <b>Buy Me a Coffee</b>. The token stays only in the browser where you paste it: in another browser or on another computer, connect again.</p>
+          <p class="note" style="margin-top:10px">Without a token this page still <b>reads</b> every style published on the site, so the library here matches what visitors see; the token is needed only to <b>change</b> the site. After <b>Connect</b>, this panel also shows <b>Password for this page</b> and <b>Buy Me a Coffee</b>. The token stays only in the browser where you paste it: in another browser or on another computer, connect again.</p>
         </div>
         <div id="site-on" hidden>
           <p class="muted" style="margin:4px 0 8px">Connected to <b class="mono" id="site-repo-l"></b>. Every change here is published automatically; the Generator shows it in about a minute (Ctrl+F5).</p>
@@ -395,7 +395,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '35.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '36.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -1819,6 +1819,27 @@ async function siteSync(manual) {
   } finally { Site.busy = false; if (Site.again) { Site.again = false; clearTimeout(Site.t); Site.t = setTimeout(() => siteSync(false), 2500); } }
 }
 /* first connection in a browser: styles already on the site that this library lacks (or has in a lower version) are added here first, so nothing on the site is lost */
+/* styles deleted in this library are remembered, so reading the site does not bring them back */
+async function markDeleted(id) { const d = (await Store.getMeta('deletedIds')) || []; if (!d.includes(id)) { d.push(id); await Store.setMeta('deletedIds', d); } }
+/* read the styles published on the site (same address, no token needed) and add to this library the ones it lacks or has in a lower version */
+async function siteReadPublic() {
+  if (typeof location === 'undefined' || !/^https?:$/.test(location.protocol)) return 0;
+  let man; try { const r = await fetch('styles/styles.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return 0; man = await r.json(); } catch (e) { return 0; }
+  const files = (man.styles || []).map(x => typeof x === 'string' ? x : x.file).filter(Boolean), lib = await Store.all(), del = (await Store.getMeta('deletedIds')) || [];
+  const got = await Promise.all(files.map(fn => fetch('styles/' + encodeURIComponent(fn) + '?t=' + Date.now(), { cache: 'no-store' }).then(q => q.ok ? q.json() : null).then(j => { try { return j ? parseStyleFile(j) : null; } catch (e) { return null; } }).catch(() => null)));
+  let n = 0; const was = Site.armed; Site.armed = false;
+  try {
+    for (const st of got) {
+      if (!st || DEMO_IDS.includes(st.id)) continue;
+      const cur = lib.find(x => x.id === st.id);
+      if (!cur && del.includes(st.id)) continue;
+      if (!cur || (cur.version || 0) < st.version) { const now = new Date().toISOString(); await Store.put(Object.assign(clone(st), { created: cur ? cur.created : now, updated: now })); n++; }
+    }
+    /* a library that never chose its own order follows the site order */
+    if (n && !(Site.token() && Site.linked())) { const ids = got.filter(Boolean).map(st => st.id), all = await Store.all(), rest = all.map(x => x.id).filter(id => !ids.includes(id)); await Store.setMeta('order', ids.filter(id => all.some(x => x.id === id)).concat(rest)); }
+  } finally { Site.armed = was; }
+  return n;
+}
 async function sitePullFiles(files) {
   const lib = await Store.all();
   let n = 0; const was = Site.armed; Site.armed = false;
@@ -2240,7 +2261,7 @@ function renderLibrary() {
     const acts = el('div', { class: 'acts' });
     const bDup = el('button', {}, 'Duplicate'); bDup.addEventListener('click', async () => { const c = clone(st); c.id = uid(); c.name = st.name + ' copy'; c.version = 1; c.created = new Date().toISOString(); c.source = st.source; await saveStyle(c); renderLibrary(); toast('Duplicated'); });
     const bExp = el('button', {}, 'Export'); bExp.addEventListener('click', () => download(new Blob([JSON.stringify({ format: 'imdecom-style', formatVersion: APP.styleFormat, app: APP.name, appVersion: APP.version, exported: new Date().toISOString(), style: st }, null, 1)], { type: 'application/json' }), `ImDeKom_style_${slug(st.name)}_v${st.version}.json`));
-    const bDel = el('button', { class: 'danger' }, 'Delete'); bDel.addEventListener('click', () => armDanger(bDel, 'Confirm delete', async () => { await Store.del(st.id); await loadStyles(); renderLibrary(); toast('Style deleted'); }));
+    const bDel = el('button', { class: 'danger' }, 'Delete'); bDel.addEventListener('click', () => armDanger(bDel, 'Confirm delete', async () => { await markDeleted(st.id); await Store.del(st.id); await loadStyles(); renderLibrary(); toast('Style deleted'); }));
     acts.append(bDup, bExp, bDel);
     it.append(th, mid, acts); box.appendChild(it);
   }
@@ -2717,6 +2738,7 @@ async function boot() {
   /* the 5 old demo styles (Ink Currents, Strata Hatch, Topo Lines, Ridgelines, Truchet Weave) are retired: removed once from every library */
   if (!(await Store.getMeta('demosRemoved'))) { for (const id of DEMO_IDS) if ((await Store.all()).some(x => x.id === id)) await Store.del(id); await Store.setMeta('demosRemoved', true); await Store.setMeta('seeded', true); }
   const nb = await installBuiltins();
+  const nSite = await siteReadPublic(); if (nSite) setTimeout(() => toast(`${nSite} style${nSite === 1 ? '' : 's'} from the site added to this library`, 3500), 600);
   await loadStyles();
   const gb = $('nav.tabs [data-tab=generators]'); if (gb) gb.hidden = true;
   const lg = el('a', { id: 'lnk-gen', href: 'index.html', target: 'imdekom-generator', title: 'Open the Generator page (index.html at the same address); it uses this library' }, '▶ Open Generator'); $('#btn-export-public').before(lg);
