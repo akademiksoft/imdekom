@@ -1,4 +1,5 @@
 {
  "format": "imdecom-site",
- "bmc": "catastef"
+ "bmc": "catastef",
+ "counter": "imdekom"
 }
