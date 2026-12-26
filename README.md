@@ -60,6 +60,6 @@ The app is a single self-contained HTML file. It needs no server code and no dat
 
 ---
 
-Version 42.2026 · © 2026 Akademik Soft
+Version 43.2026 · © 2026 Akademik Soft
 
 *“Akademik Soft” is only the name under which the author, a private individual, publishes this work. It is not a company or any other registered business entity; it is a generic identifying name.*

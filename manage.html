@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="ImDeKom — Generative Plotter Art Studio">
 <meta name="twitter:description" content="Free, browser-based generative art for pen plotters: layered SVG, PNG, JPG. Your outputs are yours.">
 <meta name="twitter:image" content="https://akademiksoft.github.io/imdekom/preview.png">
-<title>ImDeKom v42.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v43.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -222,7 +222,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v42.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v43.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -241,7 +241,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
         <input type="text" id="style-search" placeholder="Search styles…" style="width:200px;margin-left:8px">
         <span id="order-hint" class="muted" hidden>drag the cards to arrange them</span>
         <div class="sp"></div>
-        <button id="btn-mix" class="primary" title="Make a new hybrid style from 2 or 3 styles">✦ Hybrid</button>
+        <button id="btn-mix" class="primary" title="Make a new hybrid style from 2 or 3 styles. Still experimental: results vary between styles.">✦ Hybrid <span style="font-weight:500;opacity:.85">(Beta)</span></button>
       </div>
       <div id="style-grid" class="grid"></div>
     </div>
@@ -397,7 +397,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 </div>
 <div id="mix-modal" class="modal" hidden>
   <div class="modal-box">
-    <div class="row"><h2 style="margin:0;font-size:17px">Hybrid style</h2><div class="sp"></div><button id="mix-close" class="ghost">✕</button></div>
+    <div class="row"><h2 style="margin:0;font-size:17px">Hybrid style <span class="small muted" style="font-weight:500">(Beta)</span></h2><div class="sp"></div><button id="mix-close" class="ghost">✕</button></div>
     <p class="muted" style="margin:6px 0 10px">A new style made from 2 or 3 styles. Each Generate takes <b>whole objects</b> from them (a tree, a house, a capsule, a planet…) and arranges them together in a new composition: a landscape on a ground line, a centrepiece, a specimen grid or rows. Textures are exchanged between the styles, so the objects of one are drawn with the hatching of the other.</p>
     <div class="fld" style="grid-template-columns:130px 1fr"><span><b>Style 1</b></span><select id="mix-subj"></select></div>
     <div class="row" style="justify-content:flex-end;margin:-2px 0 2px"><button id="mix-swap" class="ghost small" title="Swap style 1 and style 2">⇅ swap</button></div>
@@ -446,7 +446,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '42.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '43.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
