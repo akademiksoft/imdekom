@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ImDeKom v33.2026 — Generative Plotter Art Studio</title>
+<title>ImDeKom v34.2026 — Generative Plotter Art Studio</title>
 <style id="imdecom-css">
 /*IMDECOM-CSS*/
 :root{
@@ -201,7 +201,7 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
 <header class="top">
   <div class="brand" id="brand" title="Back to all styles" style="cursor:pointer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a27a" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M4 12h16M6 8h12M6 16h12M8.5 4.8h7M8.5 19.2h7"/></svg>
-    <b>ImDeKom</b><span class="ver">v33.2026</span><span class="tag">generative plotter art studio</span>
+    <b>ImDeKom</b><span class="ver">v34.2026</span><span class="tag">generative plotter art studio</span>
   </div>
   <nav class="tabs">
     <button data-tab="generators" class="active">Generators</button>
@@ -273,6 +273,9 @@ h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07e
               <label title="Simplify, join and sort paths to cut pen travel"><input type="checkbox" id="chk-opt"> optimize pen paths</label>
               <label title="If the style draws fewer colours than you chose, split its lines into colour regions"><input type="checkbox" id="chk-spread"> use all chosen colours</label>
               <label><input type="checkbox" id="chk-stats"> show statistics bar</label>
+              <div class="mh">Signature in the bottom margin</div>
+              <label title="IMDEKOM - STYLE NAME - SEED, drawn with the darkest pen, aligned to the left or right edge of the drawing">
+                <select id="set-sig" style="width:100%"><option value="auto">auto: left or right</option><option value="left">left</option><option value="right">right</option><option value="off">off</option></select></label>
             </div></div>
           <div class="pop" id="pop-exp"><button class="pop-btn primary">Export ▾</button>
             <div class="menu">
@@ -392,7 +395,7 @@ try { if (typeof localStorage !== 'undefined') ['apiKey', 'model', 'rounds', 'ma
    ImDeKom — generative plotter art studio
    Single-file app: no server, no database. Styles live in IndexedDB.
    ===================================================================== */
-const APP = { name: 'ImDeKom', version: '33.2026', sceneFormat: 2, styleFormat: 2 };
+const APP = { name: 'ImDeKom', version: '34.2026', sceneFormat: 2, styleFormat: 2 };
 const IS_PUBLIC = typeof PUBLIC_STYLES !== 'undefined';
 /* UI preferences, kept in this browser */
 const Prefs = {
@@ -1421,6 +1424,57 @@ function spreadLayers(layers, L, seed) {
   });
   return out;
 }
+/* ---------------- Signature: "IMDEKOM - STYLE NAME - SEED" in the bottom margin, drawn with a single-stroke font ----------------
+   It stays inside the vertical edges of the drawing area (aligned to its left or right edge) and is plotted with the darkest pen. */
+const SIG_FONT = {
+  A: '0,6 0,2 2,0 4,2 4,6|0,4 4,4', B: '0,6 0,0 3,0 4,1 4,2 3,3 0,3|3,3 4,4 4,5 3,6 0,6', C: '4,1 3,0 1,0 0,1 0,5 1,6 3,6 4,5', D: '0,0 0,6 2,6 4,4 4,2 2,0 0,0',
+  E: '4,0 0,0 0,6 4,6|0,3 3,3', F: '4,0 0,0 0,6|0,3 3,3', G: '4,1 3,0 1,0 0,1 0,5 1,6 3,6 4,5 4,3 2,3', H: '0,0 0,6|4,0 4,6|0,3 4,3', I: '1,0 3,0|2,0 2,6|1,6 3,6',
+  J: '4,0 4,5 3,6 1,6 0,5', K: '0,0 0,6|4,0 0,4|1,3 4,6', L: '0,0 0,6 4,6', M: '0,6 0,0 2,3 4,0 4,6', N: '0,6 0,0 4,6 4,0', O: '1,0 3,0 4,1 4,5 3,6 1,6 0,5 0,1 1,0',
+  P: '0,6 0,0 3,0 4,1 4,2 3,3 0,3', Q: '1,0 3,0 4,1 4,5 3,6 1,6 0,5 0,1 1,0|2,4 4,6', R: '0,6 0,0 3,0 4,1 4,2 3,3 0,3|2,3 4,6', S: '4,1 3,0 1,0 0,1 0,2 1,3 3,3 4,4 4,5 3,6 1,6 0,5',
+  T: '0,0 4,0|2,0 2,6', U: '0,0 0,5 1,6 3,6 4,5 4,0', V: '0,0 2,6 4,0', W: '0,0 1,6 2,3 3,6 4,0', X: '0,0 4,6|4,0 0,6', Y: '0,0 2,3 4,0|2,3 2,6', Z: '0,0 4,0 0,6 4,6',
+  0: '1,0 3,0 4,1 4,5 3,6 1,6 0,5 0,1 1,0|1,5 3,1', 1: '1,1 2,0 2,6|1,6 3,6', 2: '0,1 1,0 3,0 4,1 4,2 0,6 4,6', 3: '0,1 1,0 3,0 4,1 4,2 3,3 2,3|3,3 4,4 4,5 3,6 1,6 0,5',
+  4: '3,6 3,0 0,4 4,4', 5: '4,0 0,0 0,3 3,3 4,4 4,5 3,6 1,6 0,5', 6: '4,1 3,0 1,0 0,1 0,5 1,6 3,6 4,5 4,4 3,3 0,3', 7: '0,0 4,0 1,6',
+  8: '1,3 0,2 0,1 1,0 3,0 4,1 4,2 3,3 1,3 0,4 0,5 1,6 3,6 4,5 4,4 3,3', 9: '4,3 1,3 0,2 0,1 1,0 3,0 4,1 4,5 3,6 1,6 0,5',
+  '-': '1,3 3,3', '.': '1.6,5.6 2.4,5.6 2.4,6 1.6,6 1.6,5.6', ',': '2,5.4 1.4,7', ':': '1.7,1.8 2.3,1.8|1.7,5.4 2.3,5.4', "'": '2,0 2,1.6', '/': '0,6 4,0',
+  '(': '3,0 2,1 2,5 3,6', ')': '1,0 2,1 2,5 1,6', '+': '2,1.5 2,4.5|0.5,3 3.5,3', '&': '4,6 1,2 1,1 2,0 3,1 3,2 0,4 0,5 1,6 2,6 4,4', '#': '1,1 1,5|3,1 3,5|0,2 4,2|0,4 4,4'
+};
+function sigText(name, seed) {
+  const nm = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[×]/g, 'X').replace(/\s+/g, ' ').trim();
+  return `IMDEKOM - ${nm} - ${seed}`;
+}
+/* polylines of a text; x0 = left edge, baseline y, unit u = cap height / 6 */
+function sigPaths(text, x0, base, u) {
+  const out = []; let x = x0;
+  for (const ch of text) {
+    const g = SIG_FONT[ch];
+    if (g) for (const part of g.split('|')) out.push(part.trim().split(/\s+/).map(pt => { const [a, b] = pt.split(',').map(Number); return [x + a * u, base - (6 - b) * u]; }));
+    x += (ch === ' ' ? 4 : 6) * u;
+  }
+  return out;
+}
+const sigWidth = (text, u) => { let w = 0; for (const ch of text) w += (ch === ' ' ? 4 : 6) * u; return Math.max(0, w - 2 * u); };
+function applySignature(sc) {
+  if (!sc || !sc.layers || !sc.layers.length) return;
+  if (sc.sigInfo) { const L = sc.layers[sc.sigInfo.li]; if (L) L.paths.splice(L.paths.length - sc.sigInfo.n, sc.sigInfo.n); sc.sigInfo = null; }
+  const mode = (S.settings && S.settings.sig) || 'auto'; if (mode === 'off' || !S.style) return;
+  const lay = sceneLayout(S.settings), a = lay.area, m = sc.H - a.y1;
+  let seed = Number(sc.seed); if (!Number.isFinite(seed)) { if (!sc.sigNo) sc.sigNo = 1 + Math.floor(Math.random() * 99999); seed = sc.sigNo; }
+  const text = sigText(S.style.name, Math.round(seed));
+  let h = clamp(m * 0.3, 1.6, 3.5), u = h / 6; const maxW = (a.x1 - a.x0);
+  if (sigWidth(text, u) > maxW) { u = maxW / sigWidth(text, 1); h = u * 6; }
+  const base = m >= h + 1.2 ? a.y1 + (m + h) / 2 : sc.H - 0.6;
+  /* side: where the drawing is lighter along its bottom edge (auto), or as chosen */
+  let side = mode;
+  if (side === 'auto') {
+    const y0 = a.y1 - (a.y1 - a.y0) * 0.15, mid = (a.x0 + a.x1) / 2; let l = 0, r = 0;
+    for (const L of sc.layers) for (const p of L.paths) for (let i = 0; i < p.length; i += 2) { const [x, y] = p[i]; if (y >= y0) { if (x < mid) l++; else r++; } }
+    side = l < r * 0.9 ? 'left' : 'right';
+  }
+  const w = sigWidth(text, u), x0 = side === 'left' ? a.x0 : a.x1 - w;
+  /* the darkest pen */
+  let li = 0, best = 1e9; sc.layers.forEach((L, i) => { const [R, G, B] = hexToRgb(L.color); const lum = 0.2126 * R + 0.7152 * G + 0.0722 * B; if (lum < best) { best = lum; li = i; } });
+  const ps = sigPaths(text, x0, base, u); sc.layers[li].paths.push(...ps); sc.sigInfo = { li, n: ps.length, side, text };
+}
 function finalizeScene(layers, L, settings, seed, t0) {
   if (settings.spread !== false) layers = spreadLayers(layers, L, seed);
   const area = L.area, clipR = { x0: area.x0 - 1e-6, y0: area.y0 - 1e-6, x1: area.x1 + 1e-6, y1: area.y1 + 1e-6 };
@@ -1895,7 +1949,7 @@ function goHome() {
 
 /* ---------- workspace ---------- */
 function defaultSettings(style) {
-  return { spread: true, paper: 'A3', customW: 300, customH: 400, orient: 'portrait', margin: 15, pens: style.pens, palette: clone(style.palette), background: style.background || '#ffffff', penWidth: style.penWidth || 0.35, symmetry: 'none', optimize: true, vary: true, pensMode: Prefs.get('pensMode', 'fixed'), palMode: Prefs.get('palMode', 'style') };
+  return { sig: 'auto', spread: true, paper: 'A3', customW: 300, customH: 400, orient: 'portrait', margin: 15, pens: style.pens, palette: clone(style.palette), background: style.background || '#ffffff', penWidth: style.penWidth || 0.35, symmetry: 'none', optimize: true, vary: true, pensMode: Prefs.get('pensMode', 'fixed'), palMode: Prefs.get('palMode', 'style') };
 }
 /* ---------- generation history: up to 8 images back, per opened style ---------- */
 const HIST_MAX = 8;
@@ -1977,7 +2031,7 @@ function renderSettings() {
   $('#custom-row').hidden = st.paper !== 'Custom';
   $('#set-cw').value = st.customW; $('#set-ch').value = st.customH; $('#set-orient').value = st.orient; $('#set-margin').value = st.margin;
   $('#set-pens').value = st.pens; $('#set-pens').max = 8; $('#set-penw').value = st.penWidth; $('#set-bg').value = st.background;
-  $('#chk-opt').checked = !!st.optimize; $('#chk-spread').checked = st.spread !== false; $('#chk-vary').checked = !!st.vary; $('#seed').value = S.seed;
+  $('#chk-opt').checked = !!st.optimize; $('#chk-spread').checked = st.spread !== false; $('#chk-vary').checked = !!st.vary; $('#seed').value = S.seed; $('#set-sig').value = st.sig || 'auto';
   syncQuickBar();
   renderPens();
 }
@@ -2038,7 +2092,7 @@ async function regenerate() {
   try { sc = await generateSceneAsync(S.style, S.params, S.settings, S.seed); }
   catch (e) { if (tok === genToken) { console.error(e); showBusy(false); toast('Generation error: ' + e.message, 6000); } return; }
   if (tok !== genToken) return;
-  S.scene = sc; showBusy(false);
+  S.scene = sc; applySignature(sc); showBusy(false);
   if (S.visible.length !== S.scene.layers.length) S.visible = S.scene.layers.map(() => true);
   drawScene();
 }
@@ -2521,6 +2575,7 @@ function wire() {
   });
   $('#btn-rerender').addEventListener('click', () => { const v = parseInt($('#seed').value, 10); if (isFinite(v)) S.seed = Math.abs(v) % 2147483647; $('#seed').value = S.seed; regenerate(); });
   $('#chk-vary').addEventListener('change', e => { S.settings.vary = e.target.checked; });
+  $('#set-sig').addEventListener('change', e => { S.settings.sig = e.target.value; if (S.scene) { applySignature(S.scene); drawScene(); } });
   $('#chk-opt').addEventListener('change', e => { S.settings.optimize = e.target.checked; scheduleRegen(); });
   $('#chk-spread').addEventListener('change', e => { S.settings.spread = e.target.checked; scheduleRegen(); });
   const setPaper = v => { S.settings.paper = v; $('#set-paper').value = v; $('#custom-row').hidden = v !== 'Custom'; syncQuickBar(); scheduleRegen(); if (v === 'Custom') { setPanel(true); const d = document.querySelector('#ws-panel details[data-k=paper]'); d.open = true; } };
