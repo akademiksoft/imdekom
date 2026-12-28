@@ -12,7 +12,7 @@ There is no account, no installation, no advertising and no tracking. Your image
 
 ## What you can do
 
-- **Choose a style.** A growing library of hand-built generators: architectural scenes, botanical drawings, isometric cities, ornamental tiles, landscapes, neurographic patterns, and more. Every style has its own parameters, with sensible ranges.
+- **Choose a style.** A growing library of generators, each made individually for one style (not one algorithm with different presets): architectural scenes, botanical drawings, isometric cities, ornamental tiles, landscapes, neurographic patterns, and more. Every style has its own parameters, with sensible ranges.
 - **Generate endlessly.** Each image comes from a numeric **seed**, so any result can be reproduced exactly. **◀ Previous / Next ▶** steps back through your last 8 images (keyboard ← →).
 - **Inspect it closely.** Zoom with the mouse wheel, **+ / −**, **Fit**, **1:1** (1 mm of paper = 1 mm on screen), double-click, or two-finger pinch. Drag to move around.
 - **Set up the sheet.** Paper size (A-series or custom), orientation, margin, number of pens, ink colours (the style's own or random), and pen width.
@@ -20,6 +20,10 @@ There is no account, no installation, no advertising and no tracking. Your image
 - **Hybrid (beta).** Combine 2–3 styles into a new one. Whole objects from each style are arranged in a new composition (landscape, centrepiece, specimen grid, rows, or one style in front of another), and their textures are exchanged.
 - **Save and reopen.** A scene can be saved as JSON, including style, version, parameters and seed, and opened again later.
 - **Arrange your styles.** Drag the style cards into the order you like. The order is remembered in your browser.
+
+## How the styles are made
+
+Each style is made individually, as its own generator. The generators are not hand-coded line by line: each style's code was written with an AI assistant, working from 2–3 reference images and my directions, and I reviewed, corrected and curated the results. The reference images only describe the look of a style; they are not stored or copied into the drawings. Styles are versioned and improved over time.
 
 ## Export
 
