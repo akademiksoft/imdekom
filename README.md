@@ -35,6 +35,17 @@ Each style is made individually, as its own generator. The generators are not ha
 
 Options: **Export without signature** (the preview keeps it; only the files are clean), **Export background color in SVG** (off by default; plotters do not need it) and **optimize pen paths** (simplifies, joins and sorts the lines to reduce pen-up travel).
 
+### Path optimisation
+
+It runs on each colour layer separately and is on by default (Options → *optimize pen paths*):
+
+- **Simplification:** removes redundant points from each line (Ramer–Douglas–Peucker, 0.03 mm tolerance), with no visible change.
+- **Ordering:** after each line, the next one is the line whose nearest end is closest to the pen, reversed if needed, so the pen doesn't keep crossing the sheet.
+- **Merging:** lines whose ends meet (within 0.12 mm) are joined into one continuous path, so the pen lifts less often.
+- **Clean-up:** fragments shorter than 0.04 mm are dropped.
+
+The status bar shows pen-down length, pen-up travel and the estimated plot time, so you can see the effect. It doesn't yet do a full global optimisation (TSP / 2-opt) or loop re-starting like [vpype](https://github.com/abey79/vpype); that's next on the list.
+
 ## Your outputs are yours — free for any use
 
 Everything you generate with ImDeKom belongs to you, without conditions:
